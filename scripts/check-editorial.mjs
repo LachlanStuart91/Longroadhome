@@ -55,6 +55,20 @@ for (const [route, html] of pages) {
   console.log(`ok   ${route}: headings, anchors, assets, completed-event removal and punctuation`);
 }
 const home = pages.get('/');
+const team = home.match(/<section\b[^>]*id="team"[\s\S]*?<\/section>/)?.[0];
+assert(team, 'Homepage has the team section');
+assert.equal((team.match(/data-team-member=/g) || []).length, 5, 'Five team places, including Lachlan');
+assert.equal((team.match(/data-status="revealed"/g) || []).length, 2, 'Lachlan and Kelly are announced');
+assert.equal((team.match(/data-status="unannounced"/g) || []).length, 3, 'Three honest announcement placeholders');
+assert(team.includes('Lachlan Stuart') && team.includes('Dr Kelly Stewart') && team.includes('To be announced'), 'Known members and announcement labels render');
+assert.equal((team.match(/<img\b/g) || []).length, 3, 'Only approved Lachlan and Kelly photography renders');
+assert(team.includes('Advanced Sports Dietitian') && team.includes('Senior Lecturer at QUT') && team.includes('fifth Australian Grand Prix'), 'Kelly profile includes her role, work and life beyond work');
+assert(team.includes('zero chance of me saying no') && team.includes('666 young men'), 'Kelly profile includes her approved reasons for joining');
+assert(team.includes('https://www.physiquescience.com.au/') && team.includes('https://www.linkedin.com/in/kelly-stewart-qut/'), 'Kelly profile includes both approved links');
+assert(team.includes('<details') && /Why I(?:'|&#39;)m here/.test(team), 'Approved profile opens without JavaScript');
+assert(!/href="#"|<button\b|<form\b/.test(team), 'Team placeholders are not fake links, buttons or data-collection forms');
+assert(home.indexOf('id="track-record"') < home.indexOf('id="team"') && home.indexOf('id="team"') < home.indexOf('id="top-blokes"'), 'Team follows the existing story and precedes the beneficiary');
+for (const [route, html] of pages) assert(html.includes('href="/#team"'), `${route}: footer links to the team`);
 assert(home.includes('$162,802 raised for Mental Awareness Foundation'), 'Exact 2025 fundraising total remains attributed to Mental Awareness Foundation');
 assert(home.includes('$500,000 for Top Blokes Foundation'), 'Current fundraising goal remains separate from the 2025 total');
 assert(home.includes('A goal of 100 km a day'), 'Daily distance remains a goal');

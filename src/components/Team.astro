@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+import { team } from '../data/team';
+---
+<section id="team" class="team surface-green" aria-labelledby="team-title">
+  <div class="wrap">
+    <header class="team__intro">
+      <div>
+        <p class="eyebrow">{team.eyebrow}</p>
+        <h2 id="team-title" class="editorial-title">{team.heading}</h2>
+      </div>
+      <p class="team__invitation">{team.introduction}</p>
+    </header>
+
+    <ol class="team__lineup" role="list" aria-label="The five-person team">
+      {team.members.map((member, index) => (
+        <li class:list={['member', { 'member--revealed': member.status === 'revealed' }]} data-team-member={member.id} data-status={member.status}>
+          {member.status === 'revealed' ? (
+            <article aria-labelledby={`team-name-${member.id}`}>
+              <div class="member__top">
+                <div class="member__portrait">
+                  <Image
+                    src={member.photo}
+                    alt={member.photoAlt}
+                    widths={[320, 560, 840]}
+                    sizes="(max-width: 38rem) 100vw, (max-width: 56.25rem) 42vw, 250px"
+                    format="webp"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="member__copy">
+                  <p class="member__role">{member.role}</p>
+                  <h3 id={`team-name-${member.id}`}>{member.name}</h3>
+                  <p class="member__introduction">{member.introduction}</p>
+                  <ul class="member__socials" role="list" aria-label={`${member.name}'s social profiles`}>
+                    {member.socials.map(social => (
+                      <li>
+                        <a href={social.url} target="_blank" rel="noopener noreferrer">
+                          {social.label}<span aria-hidden="true"> ↗</span>
+                          <span class="visually-hidden"> for {member.name}, opens in a new tab</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <details class="member__story">
+                <summary>Meet {member.firstName}</summary>
+                <div class:list={['member__story-layout', { 'member__story-layout--with-photo': member.detailPhoto }]}>
+                  <div class="member__bio">
+                    {member.story.map(section => (
+                      <div class="member__story-section">
+                        <h4>{section.heading}</h4>
+                        {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+                      </div>
+                    ))}
+                  </div>
+                  {member.detailPhoto && (
+                    <figure class="member__detail-photo">
+                      <Image
+                        src={member.detailPhoto}
+                        alt={member.detailPhotoAlt ?? ''}
+                        widths={[480, 720, 960]}
+                        sizes="(max-width: 56.25rem) 100vw, 360px"
+                        format="webp"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      {member.detailCaption && <figcaption>{member.detailCaption}</figcaption>}
+                    </figure>
+                  )}
+                </div>
+              </details>
+            </article>
+          ) : (
+            <div class="member__waiting">
+              <div class="member__portrait member__portrait--waiting" aria-hidden="true">
+                <span>{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <div class="member__copy">
+                <p class="member__role">Team member {String(index + 1).padStart(2, '0')}</p>
+                <h3>To be announced</h3>
+              </div>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .team { padding-block: var(--editorial-space); }
+  .team__intro { display: grid; grid-template-columns: 1fr .75fr; align-items: end; gap: 1.5rem 4rem; margin-bottom: 2.5rem; }
+  .team h2 { max-width: 16ch; }
+  .team__invitation { color: var(--on-green-2); max-width: 29ch; margin: 0 0 .2rem; }
+  .team__lineup { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: 2rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+  .member { min-width: 0; }
+  .member--revealed { grid-column: span 6; }
+  .member:not(.member--revealed) { grid-column: span 4; }
+  .member--revealed:has(.member__story[open]) { grid-column: 1 / -1; }
+  .member--revealed article { border: 1px solid color-mix(in srgb, var(--road) 22%, transparent); background: color-mix(in srgb, var(--pine) 78%, transparent); }
+  .member__top { display: grid; grid-template-columns: minmax(11rem, .78fr) minmax(0, 1.22fr); gap: 1.5rem; align-items: start; }
+  .member__portrait { background: #19310c; }
+  .member__portrait :global(img) { display: block; width: 100%; height: auto; }
+  .member__portrait--waiting { aspect-ratio: 4549 / 5686; display: grid; place-items: center; }
+  .member__portrait--waiting span { font: 400 clamp(4rem, 7vw, 6.5rem)/1 var(--font-display); color: #6b815b; }
+  .member--revealed .member__copy { padding: 1.5rem 1.5rem 1.25rem 0; }
+  .member:not(.member--revealed) .member__copy { padding-top: 1.1rem; }
+  .member__role { color: var(--on-green-2); font-size: .8125rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 .35rem; }
+  .member h3 { font: 600 clamp(1.35rem, 2vw, 1.75rem)/1.15 var(--font-support); margin: 0; }
+  .member__introduction { color: var(--on-green-2); font-size: .9375rem; margin: .9rem 0 0; }
+  .member__socials { display: flex; flex-wrap: wrap; gap: 0 .75rem; list-style: none; margin: .5rem 0 0; padding: 0; }
+  .member__socials a, .member__story summary { color: var(--road); font-size: .875rem; text-underline-offset: .25em; }
+  .member__socials a { display: inline-block; padding-block: .5rem; }
+  .member__story { border-top: 1px solid color-mix(in srgb, var(--road) 18%, transparent); }
+  .member__story summary { cursor: pointer; padding: 1rem 1.5rem; }
+  .member__story summary:hover, .member__socials a:hover { color: var(--gold); }
+  .member__story-layout { padding: .5rem 1.5rem 1.5rem; }
+  .member__story-layout--with-photo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(13rem, .9fr); gap: 1.5rem; align-items: start; }
+  .member__bio { font-size: .875rem; }
+  .member__story-section + .member__story-section { margin-top: 1.5rem; }
+  .member__bio p { color: var(--on-green-2); }
+  .member__bio p:last-child { margin-bottom: 0; }
+  .member__bio h4 { margin: 0 0 .5rem; font-size: .875rem; font-weight: 600; }
+  .member__detail-photo { margin: 0; }
+  .member__detail-photo :global(img) { display: block; width: 100%; height: auto; }
+  .member__detail-photo figcaption { color: var(--on-green-2); font-size: .75rem; margin-top: .55rem; }
+
+  @media (max-width: 56.25rem) {
+    .member--revealed { grid-column: 1 / -1; }
+    .member--revealed .member__top { grid-template-columns: minmax(13rem, .7fr) minmax(0, 1.3fr); }
+    .team__intro { gap: 1.5rem 2rem; }
+  }
+
+  @media (max-width: 38rem) {
+    .team__intro { grid-template-columns: 1fr; margin-bottom: 2rem; }
+    .team__invitation { max-width: 34ch; }
+    .team__lineup { gap: 1.75rem; }
+    .member:not(.member--revealed) { grid-column: 1 / -1; }
+    .member--revealed .member__top { grid-template-columns: 1fr; }
+    .member--revealed .member__copy { padding: 1.25rem; }
+    .member__story-layout--with-photo { grid-template-columns: 1fr; }
+    .member__portrait--waiting { aspect-ratio: 4 / 3; }
+    .member__portrait--waiting span { font-size: 4rem; }
+    .member:not(.member--revealed) .member__copy { padding-top: .75rem; }
+    .member h3 { font-size: 1.3125rem; }
+  }
+</style>

@@ -547,6 +547,7 @@ export const navigation: readonly NavItem[] = [
   { label: 'The Run', href: '#the-run' },
   { label: 'Capable of More', href: links.communityChallenge },
   { label: 'My Story', href: '#why' },
+  { label: 'The team', href: '#team' },
   { label: 'Top Blokes', href: '#top-blokes' },
   { label: 'Email updates', href: '#follow' },
 ];

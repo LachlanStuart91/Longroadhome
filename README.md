@@ -161,6 +161,24 @@ slider enhancement. The website loads no external maps, fonts or D3 scripts.
 The map and chart remain visible without JavaScript. `npm run check:route`
 checks provenance, valid coordinates, continuity, sampling and interpolation.
 
+## Team introductions
+
+The homepage has five team places at `/#team`, including Lachlan. Public,
+approved profile content lives in `src/data/team.ts`. Lachlan and Kelly Stewart
+are announced, with Kelly's two supplied photographs used in her profile. Three
+entries are explicitly unannounced, with no names, roles, portraits or social links invented for them.
+Unannounced places are not clickable. Native disclosure controls let visitors
+read revealed profiles without JavaScript.
+
+For each reveal, replace one unannounced entry using the same stable ID. Add the
+member-approved name, role, short introduction, reason for joining, original
+portrait and HTTPS social profile URLs. Use the photograph's full composition:
+the component resizes for delivery but does not crop, filter or retouch it.
+Publish each reveal only after Lachlan's approval. Keep questionnaire responses,
+unapproved bios, unreleased identities and photo-permission notes out of this
+public repository. Update the announcement-count assertions in
+`scripts/check-editorial.mjs` deliberately as members are unveiled.
+
 ## Original photographs
 
 The four photographs supplied on 22 October and the desert running photo supplied
