@@ -1,8 +1,8 @@
 # Active task: UX-007 production release
 
 **Task ID:** UX-007
-**Status:** Owner authorised production implementation and launch on 23 November 2026
-**Implementation:** Clean production port on `codex/ux-007-production`
+**Status:** Live and verified on 23 November 2026
+**Implementation:** Production `main`, release commit `f73888b1d3f06aea1d70e406a3b6203df8eaf5a9`
 **Reviewer:** Codex
 **Deliverable type:** Production release, excluding every `/prototype/*` route
 
@@ -13,6 +13,9 @@ production implementation must preserve the approved layout, interaction and
 factual safeguards without merging the prototype commit. Release requires the
 full `npm run verify` gate, responsive browser QA and a post-deployment check of
 the canonical domain and fundraising endpoint.
+
+The release is now complete. Post-launch field monitoring is the active backlog
+item; further experience changes require a new scoped task.
 
 ## Prototype review decision — 17 November 2026
 

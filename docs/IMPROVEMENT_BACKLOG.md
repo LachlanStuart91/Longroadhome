@@ -5,8 +5,8 @@
 
 | Order | Item | Impact | Evidence | Status | Dependency |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | UX-007 campaign story system production release | High | Independent review passed keyboard access, mobile visibility, motion timing, facts and regressions | Active; launch authorised | Full release gate |
-| 2 | Post-launch field monitoring | High | New homepage, team profiles, partnership page and fundraising progress are shipping together | Next | Production deployment |
+| 1 | UX-007 campaign story system production release | High | Release gate, responsive QA and production smoke tests passed | Complete; live 23 November 2026 | None |
+| 2 | Post-launch field monitoring | High | New homepage, team profiles, partnership page and fundraising progress shipped together | Active | Production traffic and owner feedback |
 | 3 | Email value proposition and end-to-end subscription QA | High | Provider form visually integrated; real double opt-in remains untested | Backlog | Owner-approved test email; MailerLite limits |
 | 4 | Capable of More external signup continuity | High | On-site dialog hands off to Raisely | Backlog | Raisely account owner |
 | 5 | Sponsor contribution stories | High | Production has a scalable partner space without invented sponsors | Blocked for content | Approved partner, logo, contribution and URL |
@@ -27,8 +27,8 @@
 - Do not label a hypothesis as a conversion improvement until it is measured.
 - External account work stays separate from repository implementation.
 
-## Next review gate
+## Active review gate
 
-The full release gate and responsive browser QA must pass on the clean production
-branch. After deployment, verify the canonical domain, primary navigation,
-donation destination, team profiles, partnership page and fundraising endpoint.
+Monitor the canonical production experience for real-user feedback, broken
+destinations and field performance. Do not reopen the completed launch scope for
+unmeasured visual changes.

@@ -2,15 +2,13 @@
 
 **Report date:** 23 November 2026
 **Scope:** Baseline audit, prototype reviews and clean UX-007 production release
-**Result:** Production implementation in release verification
+**Result:** Production release live and verified
 
 ## UX-007 production release
 
-Lachie authorised launch on 23 November 2026. The implementation is being
-ported cleanly from the approved prototype into production components and
-routes. The prototype commit is not being merged, and no `/prototype/*` route
-is present in the production build. Final verification and post-deployment
-results are recorded below.
+Lachie authorised launch on 23 November 2026. The approved prototype was ported
+cleanly into production components and routes. The prototype commit was not
+merged, and no `/prototype/*` route is present in the production build.
 
 ### Release gate
 
@@ -35,8 +33,25 @@ results are recorded below.
 - Lachlan, Kelly, Paul and partnership pages each rendered one H1, correct
   canonical metadata and no horizontal overflow at 390 px.
 
-The production release is approved for deployment. A post-deployment domain and
-fundraising endpoint check remains required.
+### Production verification
+
+- Vercel reported a successful deployment for production commit
+  `f73888b1d3f06aea1d70e406a3b6203df8eaf5a9`.
+- The canonical homepage, partners page, all three team profiles, Capable of
+  More, privacy, sitemap, robots and fundraising endpoint returned HTTP 200.
+- The superseded `/prototype/ux-007-story-system` route returned HTTP 404.
+- `www.thelongroadhome.com.au` and `thelongroadhome.run` returned permanent
+  redirects to `https://thelongroadhome.com.au/`.
+- The live fundraising component resolved to $21,555 of the $500,000 goal from
+  the approved Raisely aggregate endpoint.
+- The live experience retained one H1, no horizontal overflow at 390 or 1440
+  pixels, a visible mobile Donate action and the accessible 4,426 km odometer.
+- A selector collision between reading progress and fundraising progress was
+  detected during the live console review, corrected, protected by an editorial
+  assertion and redeployed. The final mobile and desktop passes logged no
+  warnings or errors.
+
+The UX-007 release is live and the launch gate is complete.
 
 ## Change scope
 
