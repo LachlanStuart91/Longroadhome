@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import { campaign, links, partner } from '../data/campaign';
+import { campaignPartnership as copy } from '../data/campaign-partners';
+---
+
+<Base
+  title="Campaign Partnerships | The Long Road Home"
+  description="Support The Long Road Home campaign and help Lachlan Stuart’s run across Australia raise funds for Top Blokes Foundation."
+>
+
+  <article class="partner-page">
+    <header class="partner-page__hero surface-dark">
+      <div class="wrap wrap--wide partner-page__hero-layout">
+        <div>
+          <p class="eyebrow">{copy.eyebrow}</p>
+          <h1>{copy.heading}</h1>
+        </div>
+        <div>
+          <p class="partner-page__lead">{copy.introduction}</p>
+          <p>{copy.pageIntroduction}</p>
+          <a class="btn btn--gold" href={links.partnerEmail} data-analytics="partnership-email">{copy.contactLabel}</a>
+          <span class="partner-page__contact">{partner.name}, {partner.organisation}</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="partner-page__mission surface-light" aria-labelledby="partner-mission-title">
+      <div class="wrap partner-page__mission-layout">
+        <div>
+          <p class="eyebrow">The mission</p>
+          <h2 id="partner-mission-title">A crossing with a clear purpose.</h2>
+        </div>
+        <dl>
+          <div><dt>{campaign.planningMetric}</dt><dd>approximately, coast to coast</dd></div>
+          <div><dt>{campaign.dailyGoalMetric}</dt><dd>with no rest days planned</dd></div>
+          <div><dt>{campaign.fundraisingTarget}</dt><dd>fundraising goal for {campaign.beneficiary}</dd></div>
+          <div><dt>{campaign.plannedStart}</dt><dd>planned start</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="partner-page__principles surface-dark" aria-labelledby="partner-principles-title">
+      <div class="wrap wrap--wide partner-page__principles-layout">
+        <div>
+          <p class="eyebrow">The approach</p>
+          <h2 id="partner-principles-title">Contribution before decoration.</h2>
+        </div>
+        <div class="partner-page__principle-grid">
+          <article><h3>A clear role</h3><p>Every confirmed partner should be connected to the part of the journey they genuinely help make possible.</p></article>
+          <article><h3>A useful story</h3><p>Partners should be introduced through contribution and shared purpose, rather than a wall of unexplained logos.</p></article>
+          <article><h3>Credible alignment</h3><p>Every public description, logo and destination should be confirmed before it appears on the campaign website.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="partner-page__close surface-light" aria-labelledby="partner-close-title">
+      <div class="wrap partner-page__close-layout">
+        <div>
+          <p class="eyebrow">Start the conversation</p>
+          <h2 id="partner-close-title">Interested in supporting the run?</h2>
+          <p>If your business would like to support The Long Road Home, Jason can talk through what a credible partnership could look like.</p>
+        </div>
+        <div>
+          <a class="btn btn--dark" href={links.partnerEmail} data-analytics="partnership-email">Email Jason Greenhalgh</a>
+          <a class="partner-page__back" href="/#partners">Back to the campaign</a>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .partner-page__hero { padding-block: clamp(4.5rem, 8vw, 8rem); background: radial-gradient(circle at 80% 20%, rgba(84,135,30,.22), transparent 26rem), var(--forest); }
+  .partner-page__hero-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(20rem, .8fr); gap: 3rem 7rem; align-items: end; }
+  .partner-page h1 { max-width: 9ch; margin: 0; font: 400 clamp(4.5rem, 8.5vw, 9rem)/.84 var(--font-display); text-transform: uppercase; }
+  .partner-page__lead { color: var(--road); font: 600 1.35rem/1.45 var(--font-support); }
+  .partner-page__hero-layout > div:last-child > p:not(.partner-page__lead) { color: var(--on-dark-2); }
+  .partner-page__hero .btn { margin-top: .75rem; }
+  .partner-page__contact { display: block; margin-top: .75rem; color: var(--on-dark-2); font-size: .875rem; }
+
+  .partner-page__mission { padding-block: clamp(4.5rem, 8vw, 8rem); background: #f4f2eb; }
+  .partner-page__mission-layout { display: grid; grid-template-columns: minmax(15rem, .7fr) minmax(0, 1.3fr); gap: 3rem 7rem; }
+  .partner-page h2 { max-width: 11ch; margin: 0; font: 400 clamp(3.5rem, 6vw, 6.5rem)/.88 var(--font-display); text-transform: uppercase; }
+  .partner-page__mission dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin: 0; background: rgba(2,7,4,.18); border: 1px solid rgba(2,7,4,.18); }
+  .partner-page__mission dl div { padding: 1.75rem; background: #f4f2eb; }
+  .partner-page__mission dt { color: var(--terrain); font: 400 clamp(2.5rem, 5vw, 4.5rem)/.9 var(--font-display); }
+  .partner-page__mission dd { margin: .6rem 0 0; color: var(--on-light-2); font-size: .875rem; }
+
+  .partner-page__principles { padding-block: clamp(4.5rem, 8vw, 8rem); background: var(--near); }
+  .partner-page__principles-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 3rem 7rem; }
+  .partner-page__principle-grid { display: grid; gap: 1rem; }
+  .partner-page__principle-grid article { padding: 1.5rem; border: 1px solid rgba(230,227,218,.2); }
+  .partner-page__principle-grid h3 { margin: 0; font: 600 1.5rem/1.15 var(--font-support); }
+  .partner-page__principle-grid p { margin: .7rem 0 0; color: var(--on-dark-2); font-size: .9375rem; }
+
+  .partner-page__close { padding-block: clamp(4rem, 7vw, 7rem); background: var(--gold); }
+  .partner-page__close-layout { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem 7rem; align-items: end; }
+  .partner-page__close .eyebrow { color: var(--near); }
+  .partner-page__close p { color: var(--on-light-2); }
+  .partner-page__close-layout > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .partner-page__back { color: var(--near); font-size: .875rem; font-weight: 600; text-underline-offset: .25em; }
+
+  @media (max-width: 56.25rem) {
+    .partner-page__hero-layout,
+    .partner-page__mission-layout,
+    .partner-page__principles-layout,
+    .partner-page__close-layout { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 38rem) {
+    .partner-page h1 { font-size: clamp(4rem, 21vw, 6rem); }
+    .partner-page h2 { font-size: clamp(3.3rem, 17vw, 5.25rem); }
+    .partner-page__mission dl { grid-template-columns: 1fr; }
+    .partner-page .btn { width: 100%; white-space: normal; text-align: center; }
+  }
+</style>

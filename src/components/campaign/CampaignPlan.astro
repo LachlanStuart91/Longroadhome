@@ -1,0 +1,252 @@
+---
+import { campaign } from '../../data/campaign';
+
+const plan = [
+  {
+    label: 'Daily commitment',
+    value: campaign.dailyGoalMetric,
+    detail: 'The daily distance is a goal. Conditions, safety and the crew strategy will guide each day.',
+  },
+  {
+    label: 'Schedule',
+    value: campaign.schedule,
+    detail: 'The intention is to keep moving every day from the west coast to the east coast.',
+  },
+  {
+    label: 'Moving base',
+    value: 'Support vehicle and crew',
+    detail: 'The vehicle carries the crew and creates a practical base for food, recovery and life on the road.',
+  },
+  {
+    label: 'Daily strategy',
+    value: 'Medical, nutrition and logistics',
+    detail: 'The team will manage conditioning, recovery, fuelling and the practical decisions behind each day.',
+  },
+] as const;
+---
+
+<section id="plan" class="plan-draft surface-light" aria-labelledby="plan-title">
+  <div class="wrap wrap--wide">
+    <header class="plan-draft__header">
+      <div>
+        <p class="eyebrow">The plan</p>
+        <h2 id="plan-title">How the crossing works.</h2>
+      </div>
+      <div class="plan-draft__introduction">
+        <p>The run happens on foot. The crew and vehicle make it possible to keep showing up, recover and make the next safe decision.</p>
+        <p>The route, distance and exact stops remain provisional. Confirmed details will be shared as the plan is finalised.</p>
+      </div>
+    </header>
+
+    <ol
+      class="plan-draft__grid"
+      role="list"
+      tabindex="0"
+      aria-label={`How the crossing works, ${plan.length} cards. Use the left and right arrow keys to move between cards.`}
+      data-plan-grid
+    >
+      {plan.map((item) => (
+        <li>
+          <p>{item.label}</p>
+          <h3>{item.value}</h3>
+          <p>{item.detail}</p>
+        </li>
+      ))}
+    </ol>
+
+    <p class="plan-draft__next">
+      <strong>Next:</strong> explore the proposed route, terrain and towns as they are confirmed.
+      <a href="#proposed-route">Explore the route</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .plan-draft {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 88% 12%, rgba(248, 195, 2, .2), transparent 24rem),
+      #f4f2eb;
+  }
+
+  .plan-draft::after {
+    position: absolute;
+    inset: auto -5rem -6rem auto;
+    width: 30rem;
+    height: 15rem;
+    border: 1px solid rgba(41, 74, 10, .16);
+    content: '';
+    pointer-events: none;
+    transform: rotate(-7deg);
+  }
+
+  .plan-draft__header {
+    display: grid;
+    grid-template-columns: minmax(20rem, .85fr) minmax(0, 1.15fr);
+    gap: 2rem clamp(3rem, 8vw, 8rem);
+    align-items: end;
+  }
+
+  .plan-draft h2 {
+    max-width: 10ch;
+    margin: 0;
+    font: 400 clamp(3.5rem, 5.6vw, 6rem)/.88 var(--font-display);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+  }
+
+  .plan-draft__introduction { max-width: 40rem; }
+  .plan-draft__introduction p { color: var(--on-light-2); font-size: 1.0625rem; }
+  .plan-draft__introduction p:last-child { margin-bottom: 0; }
+
+  .plan-draft__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+    padding: 1px;
+    background: rgba(41, 74, 10, .22);
+    list-style: none;
+  }
+
+  .plan-draft__grid:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: -3px;
+  }
+
+  .plan-draft__grid li {
+    min-width: 0;
+    padding: clamp(1.35rem, 2.5vw, 2rem);
+    background: rgba(255, 255, 255, .58);
+  }
+
+  .plan-draft__grid li > p:first-of-type {
+    margin: 0;
+    color: var(--terrain);
+    font: 600 .875rem/1.35 var(--font-support);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .plan-draft__grid h3 {
+    margin: .55rem 0 0;
+    font: 600 clamp(1.35rem, 2vw, 1.85rem)/1.12 var(--font-support);
+  }
+
+  .plan-draft__grid li > p:last-child {
+    margin: 1rem 0 0;
+    color: var(--on-light-2);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .plan-draft__next {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .65rem;
+    align-items: center;
+    margin: 1.5rem 0 0;
+    color: var(--on-light-2);
+    font-size: 1rem;
+  }
+
+  .plan-draft__next strong { color: var(--near); }
+  .plan-draft__next a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    color: var(--terrain);
+    font-weight: 600;
+    text-underline-offset: .25em;
+  }
+
+  @media (max-width: 68rem) {
+    .plan-draft__header { grid-template-columns: 1fr; }
+    .plan-draft__introduction { max-width: 48rem; }
+    .plan-draft__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 38rem) {
+    .plan-draft h2 { font-size: clamp(3.15rem, 15vw, 4.8rem); }
+    .plan-draft__grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(82vw, 20rem);
+      justify-content: start;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 1px var(--gutter) 1rem;
+      background: transparent;
+      scroll-padding-inline: var(--gutter);
+      scroll-snap-type: inline mandatory;
+      scrollbar-color: var(--terrain) rgba(41, 74, 10, .14);
+    }
+    .plan-draft__grid li { border: 1px solid rgba(41, 74, 10, .22); scroll-snap-align: start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plan-draft__grid { scroll-behavior: auto; }
+  }
+</style>
+
+<script>
+  /**
+   * The plan cards scroll horizontally below 38rem. The container holds no
+   * focusable content, so without this a keyboard-only visitor could not reach
+   * cards two to four at all. The container itself takes the single tab stop
+   * rather than giving each of the four cards one.
+   *
+   * Positions are measured from bounding rectangles rather than offsetLeft:
+   * the grid is position: relative, so it is its own cards' offsetParent, and
+   * mixing the two coordinate spaces silently under-scrolls.
+   */
+  const grids = document.querySelectorAll<HTMLElement>('[data-plan-grid]');
+
+  grids.forEach((grid) => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cards = () => [...grid.children] as HTMLElement[];
+
+    /** Distance from the grid's left edge to a card's left edge, in scroll units. */
+    const offsetOf = (card: HTMLElement) =>
+      grid.scrollLeft + card.getBoundingClientRect().left - grid.getBoundingClientRect().left;
+
+    const currentIndex = () => {
+      let nearest = 0;
+      let smallest = Infinity;
+      cards().forEach((card, index) => {
+        const distance = Math.abs(offsetOf(card) - grid.scrollLeft);
+        if (distance < smallest) { smallest = distance; nearest = index; }
+      });
+      return nearest;
+    };
+
+    const goTo = (index: number) => {
+      const list = cards();
+      const target = list[Math.max(0, Math.min(index, list.length - 1))];
+      if (!target) return;
+      // scroll-snap finishes the alignment, so landing close is enough.
+      grid.scrollTo({
+        left: offsetOf(target),
+        behavior: reduceMotion.matches ? 'auto' : 'smooth',
+      });
+    };
+
+    grid.addEventListener('keydown', (event: KeyboardEvent) => {
+      // When every card already fits there is nothing to scroll, so the arrow
+      // keys are left to the page.
+      if (grid.scrollWidth <= grid.clientWidth) return;
+      const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === 'Home') return goTo(0);
+      if (event.key === 'End') return goTo(cards().length - 1);
+      goTo(currentIndex() + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+  });
+</script>

@@ -1,0 +1,97 @@
+---
+---
+
+<details class="route-stops">
+  <summary>
+    <span>Route stops</span>
+    <strong>Towns along the proposed route</strong>
+  </summary>
+  <div class="route-stops__content">
+    <p>The stop list is still being confirmed against the final route and crew logistics. Confirmed towns will appear here in west-to-east order.</p>
+    <ol>
+      <li><span>Start</span><strong>Scarborough Beach, Western Australia</strong></li>
+      <li class="route-stops__pending"><span>Intermediate towns</span><strong>Being confirmed</strong></li>
+      <li><span>Finish</span><strong>Scarborough Beach, Queensland</strong></li>
+    </ol>
+  </div>
+</details>
+
+<style>
+  .route-stops {
+    max-width: 30rem;
+    margin-top: 1.5rem;
+    border-top: 1px solid rgba(230, 227, 218, .25);
+    border-bottom: 1px solid rgba(230, 227, 218, .25);
+  }
+
+  .route-stops summary {
+    position: relative;
+    display: grid;
+    gap: .28rem;
+    padding: 1rem 3rem 1rem 0;
+    color: var(--road);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .route-stops summary::-webkit-details-marker { display: none; }
+
+  .route-stops summary::after {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    right: .15rem;
+    color: var(--gold);
+    font: 400 1.8rem/1 var(--font-support);
+    transform: translateY(-50%);
+  }
+
+  .route-stops[open] summary::after { content: '−'; }
+
+  .route-stops summary span {
+    color: var(--gold);
+    font: 600 .875rem/1.2 var(--font-support);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .route-stops summary strong { font: 600 1rem/1.35 var(--font-support); }
+
+  .route-stops__content {
+    padding: .15rem 0 1.25rem;
+  }
+
+  .route-stops__content > p {
+    margin: 0;
+    color: var(--on-dark-2);
+    font-size: .875rem;
+  }
+
+  .route-stops ol {
+    display: grid;
+    gap: .75rem;
+    margin: 1.1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .route-stops li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: .75rem;
+    padding-top: .75rem;
+    border-top: 1px solid rgba(230, 227, 218, .14);
+  }
+
+  .route-stops li span {
+    color: var(--on-dark-2);
+    font-size: .8rem;
+  }
+
+  .route-stops li strong { color: var(--road); font-size: .875rem; }
+  .route-stops__pending strong { color: var(--gold) !important; }
+
+  @media (max-width: 23rem) {
+    .route-stops li { grid-template-columns: 1fr; gap: .2rem; }
+  }
+</style>

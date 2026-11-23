@@ -1,26 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Challenge from '../components/Challenge.astro';
+import ReadingProgress from '../components/campaign/ReadingProgress.astro';
+import CampaignExperience from '../components/campaign/CampaignExperience.astro';
+import HeroJourney from '../components/campaign/HeroJourney.astro';
+import CampaignStatus from '../components/campaign/CampaignStatus.astro';
+import JourneyStory from '../components/campaign/JourneyStory.astro';
+import CampaignPlan from '../components/campaign/CampaignPlan.astro';
 import ProposedRoute from '../components/ProposedRoute.astro';
-import CommunityChallengePromo from '../components/CommunityChallengePromo.astro';
-import Why from '../components/Why.astro';
-import TopBlokes from '../components/TopBlokes.astro';
-import TrackRecord from '../components/TrackRecord.astro';
-import Team from '../components/Team.astro';
+import RouteStops from '../components/campaign/RouteStops.astro';
+import Why from '../components/campaign/Why.astro';
+import TopBlokes from '../components/campaign/TopBlokes.astro';
+import TrackRecord from '../components/campaign/TrackRecord.astro';
+import Team from '../components/campaign/Team.astro';
+import Partners from '../components/campaign/Partners.astro';
 import Follow from '../components/Follow.astro';
-import Partnership from '../components/Partnership.astro';
+import FinalCall from '../components/campaign/FinalCall.astro';
+
 import { meta, campaign, links } from '../data/campaign';
 
-/**
- * Site identity, homepage only.
- *
- * Only confirmed details: no job title, award, record, family detail,
- * birthplace or age, and no ProfilePage.
- */
+const storyNavigation = [
+  { label: 'The run', href: '#the-run' },
+  { label: 'Why it matters', href: '#why' },
+  { label: 'The plan', href: '#plan' },
+  { label: 'The crew', href: '#team' },
+  { label: 'Get involved', href: '#carry-the-mission' },
+] as const;
+
 const siteId = new URL('#website', Astro.site).href;
 const personId = new URL('#lachlan-stuart', Astro.site).href;
-
 const identitySchema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -42,30 +49,188 @@ const identitySchema = {
   ],
 };
 ---
-<Base>
-  {/* Inside the layout, so it renders within the document body rather than
-      between the doctype and the opening html element. Google accepts JSON-LD
-      in the head or the body. */}
+
+<Base navigation={storyNavigation}>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(identitySchema)} />
-
-  <Hero />
-
-  <Challenge />
-
-  <ProposedRoute />
-
-  <CommunityChallengePromo />
-
-  <Why />
-
-  <TrackRecord />
-
-  <Team />
-
-  <TopBlokes />
-
-  <Follow />
-
-  <Partnership />
-
+  <ReadingProgress />
+  <CampaignExperience />
+  <div class="campaign-story" data-campaign-story>
+    <HeroJourney messageVariant="odometer-pledge" />
+    <CampaignStatus />
+    <JourneyStory />
+    <Why />
+    <TopBlokes />
+    <CampaignPlan />
+    <ProposedRoute>
+      <RouteStops slot="route-details" />
+    </ProposedRoute>
+    <TrackRecord />
+    <Team />
+    <Partners />
+    <FinalCall />
+    <Follow />
+  </div>
 </Base>
+
+<style is:global>
+  .campaign-story {
+    --campaign-glow: rgba(248, 195, 2, .12);
+    --chapter-major: clamp(6rem, 8vw, 8rem);
+    --chapter-supporting: clamp(4.5rem, 6vw, 6rem);
+    --chapter-utility: clamp(3.5rem, 5vw, 4.5rem);
+    background: var(--forest);
+  }
+
+  .campaign-story .journey {
+    border-bottom: 1px solid rgba(248, 195, 2, .26);
+  }
+
+  .campaign-story section[id] { scroll-margin-top: 6rem; }
+
+  .campaign-story .route,
+  .campaign-story .why,
+  .campaign-story .tb,
+  .campaign-story .track,
+  .campaign-story .community,
+  .campaign-story .follow {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .campaign-story section.story-draft,
+  .campaign-story section.why,
+  .campaign-story section.final-call {
+    padding-block: var(--chapter-major);
+  }
+
+  .campaign-story section.route,
+  .campaign-story section.tb,
+  .campaign-story section.plan-draft,
+  .campaign-story section.track,
+  .campaign-story section.team-draft {
+    padding-block: var(--chapter-supporting);
+  }
+
+  .campaign-story section.partners-draft,
+  .campaign-story section.community,
+  .campaign-story section.follow {
+    padding-block: var(--chapter-utility);
+  }
+
+  .campaign-story .route::before,
+  .campaign-story .why::before,
+  .campaign-story .tb::before,
+  .campaign-story .track::before,
+  .campaign-story .community::before,
+  .campaign-story .follow::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 auto auto max(var(--gutter), calc((100vw - 86rem) / 2 + var(--gutter)));
+    width: min(9rem, 24vw);
+    height: 1px;
+    background: var(--gold);
+    box-shadow: 0 0 1.6rem var(--campaign-glow);
+  }
+
+  .campaign-story .why {
+    background:
+      radial-gradient(circle at 76% 32%, rgba(84, 135, 30, .18), transparent 28rem),
+      var(--forest);
+  }
+
+  .campaign-story .why h2,
+  .campaign-story .track h2 {
+    font: 400 clamp(3.6rem, 6.5vw, 6.8rem)/.9 var(--font-display);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+  }
+
+  .campaign-story .why__opening { font-size: clamp(1.15rem, 2vw, 1.45rem); }
+
+  .campaign-story .documentary {
+    position: relative;
+    border: 1px solid rgba(248, 195, 2, .55);
+    box-shadow: 0 1.75rem 4rem rgba(2, 7, 4, .18), 0 0 2.5rem var(--campaign-glow);
+  }
+
+  .campaign-story .documentary::before,
+  .campaign-story .documentary::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    width: 1.8rem;
+    height: 1.8rem;
+    pointer-events: none;
+  }
+
+  .campaign-story .documentary::before {
+    inset: -.18rem auto auto -.18rem;
+    border-top: .25rem solid var(--gold);
+    border-left: .25rem solid var(--gold);
+  }
+
+  .campaign-story .documentary::after {
+    inset: auto -.18rem -.18rem auto;
+    border-right: .25rem solid var(--gold);
+    border-bottom: .25rem solid var(--gold);
+  }
+
+  .campaign-story .documentary figcaption {
+    margin: 0;
+    padding: .65rem .85rem;
+  }
+
+  .campaign-story .tb {
+    background:
+      linear-gradient(118deg, rgba(41, 74, 10, .38), transparent 48%),
+      #020b04;
+  }
+
+  .campaign-story .tb h2 {
+    max-width: 11ch;
+    font: 400 clamp(3.75rem, 6.7vw, 7rem)/.9 var(--font-display);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+  }
+
+  .campaign-story .track {
+    background: #f4f2eb;
+  }
+
+  .campaign-story .track__copy { align-items: center; }
+
+  .campaign-story .community {
+    background:
+      radial-gradient(circle at 82% 18%, rgba(255, 255, 255, .28), transparent 25rem),
+      var(--gold);
+  }
+
+  .campaign-story .community h2 { text-shadow: 0 .09em 0 rgba(255, 255, 255, .16); }
+
+  .campaign-story .follow {
+    background: #d9ded3;
+  }
+
+  .campaign-story .follow h2 {
+    font: 400 clamp(3rem, 4.5vw, 4.5rem)/.92 var(--font-display);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+  }
+
+  .campaign-story a > span[aria-hidden='true'] { display: none; }
+
+  @media (max-width: 47.5rem) {
+    .campaign-story {
+      --chapter-major: 4rem;
+      --chapter-supporting: 3.25rem;
+      --chapter-utility: 2.75rem;
+    }
+
+    .campaign-story .why h2,
+    .campaign-story .track h2,
+    .campaign-story .tb h2,
+    .campaign-story .follow h2 { font-size: clamp(3.25rem, 16.5vw, 5.25rem); }
+  }
+
+</style>

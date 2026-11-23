@@ -1,0 +1,40 @@
+<div class="campaign-progress-line" aria-hidden="true"><i data-campaign-progress></i></div>
+
+<script>
+  const progress = document.querySelector<HTMLElement>('[data-campaign-progress]');
+
+  const updateProgress = () => {
+    if (!progress) return;
+    const available = document.documentElement.scrollHeight - window.innerHeight;
+    const value = available > 0 ? Math.min(1, Math.max(0, window.scrollY / available)) : 0;
+    progress.style.transform = `scaleX(${value})`;
+  };
+
+  updateProgress();
+  window.addEventListener('scroll', updateProgress, { passive: true });
+</script>
+
+<style>
+  .campaign-progress-line {
+    position: fixed;
+    z-index: 59;
+    inset: var(--header-h) 0 auto;
+    height: 2px;
+    pointer-events: none;
+    background: rgba(230, 227, 218, .12);
+  }
+
+  .campaign-progress-line i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: var(--gold);
+    box-shadow: 0 0 1rem rgba(248, 195, 2, .55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .campaign-progress-line i { transition: none; }
+  }
+</style>

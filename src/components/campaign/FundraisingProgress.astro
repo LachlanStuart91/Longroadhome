@@ -1,0 +1,287 @@
+---
+import { campaign, links } from '../../data/campaign';
+---
+
+<div class="campaign-progress" data-campaign-progress data-state="loading">
+  <p class="campaign-progress__label">Raised for Top Blokes</p>
+  <a class="campaign-progress__amount" href={links.fundraising} data-progress-total>Checking the latest total</a>
+  <p class="campaign-progress__goal">of the <strong data-progress-goal>{campaign.fundraisingTarget}</strong> goal <span>AUD</span></p>
+
+  <div class="campaign-progress__meter" data-progress-meter hidden>
+    <div class="campaign-progress__meter-copy">
+      <p><strong data-progress-percentage></strong> funded</p>
+      <p data-progress-remaining></p>
+    </div>
+    <div class="campaign-progress__route">
+      <progress data-progress-bar max="100" value="0" aria-label="Progress towards the Top Blokes fundraising goal"></progress>
+      <i class="campaign-progress__waypoint" aria-hidden="true"></i>
+    </div>
+    <p class="campaign-progress__route-label">Fundraising journey <span>Every donation moves the mission forward</span></p>
+  </div>
+
+  <p class="campaign-progress__status" data-progress-status role="status">Checking the verified campaign total on Raisely.</p>
+  <p class="campaign-progress__checked" data-progress-checked hidden>Updated <time data-progress-time></time></p>
+  <noscript><p class="campaign-progress__status">View the current campaign total on Raisely.</p></noscript>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-campaign-progress]').forEach(root => {
+    const total = root.querySelector<HTMLAnchorElement>('[data-progress-total]')!;
+    const goal = root.querySelector<HTMLElement>('[data-progress-goal]')!;
+    const meter = root.querySelector<HTMLElement>('[data-progress-meter]')!;
+    const percentage = root.querySelector<HTMLElement>('[data-progress-percentage]')!;
+    const remaining = root.querySelector<HTMLElement>('[data-progress-remaining]')!;
+    const progress = root.querySelector<HTMLProgressElement>('[data-progress-bar]')!;
+    const status = root.querySelector<HTMLElement>('[data-progress-status]')!;
+    const checked = root.querySelector<HTMLElement>('[data-progress-checked]')!;
+    const time = root.querySelector<HTMLTimeElement>('[data-progress-time]')!;
+    const money = new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 });
+    const percent = new Intl.NumberFormat('en-AU', { style: 'percent', maximumFractionDigits: 1 });
+    let pending = false;
+    let hasTotal = false;
+    let lastAttempt = 0;
+
+    const refresh = async () => {
+      if (pending || document.hidden) return;
+      pending = true;
+      lastAttempt = Date.now();
+      if (!hasTotal) status.textContent = 'Checking the verified campaign total on Raisely.';
+
+      try {
+        const response = await fetch('/api/fundraising', {
+          signal: AbortSignal.timeout(8000),
+          credentials: 'omit',
+        });
+        if (!response.ok) throw new Error('Total unavailable');
+        const data = await response.json();
+        const timestamp = Date.parse(data.updatedAt);
+
+        if (
+          data.currency !== 'AUD' ||
+          !Number.isSafeInteger(data.raisedCents) || data.raisedCents < 0 ||
+          !Number.isSafeInteger(data.goalCents) || data.goalCents <= 0 ||
+          !Number.isFinite(timestamp)
+        ) throw new Error('Invalid total');
+
+        const ratio = data.raisedCents / data.goalCents;
+        const safeProgress = Math.min(100, ratio * 100);
+        const totalText = money.format(data.raisedCents / 100);
+        const goalText = money.format(data.goalCents / 100);
+        const remainingText = money.format(Math.max(0, data.goalCents - data.raisedCents) / 100);
+
+        total.textContent = totalText;
+        total.setAttribute('aria-label', `${totalText} raised. View the campaign on Raisely.`);
+        goal.textContent = goalText;
+        percentage.textContent = percent.format(ratio);
+        remaining.textContent = `${remainingText} to go`;
+        progress.value = safeProgress;
+        progress.setAttribute('aria-valuetext', `${totalText} raised of ${goalText}`);
+        root.style.setProperty('--fundraising-progress', `${safeProgress}%`);
+        meter.hidden = false;
+
+        time.dateTime = data.updatedAt;
+        time.textContent = new Date(timestamp).toLocaleString('en-AU', {
+          day: 'numeric',
+          month: 'short',
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZoneName: 'short',
+        });
+        checked.hidden = false;
+        hasTotal = true;
+
+        const stale = Date.now() - timestamp > 5 * 60_000;
+        root.dataset.state = stale ? 'stale' : 'ready';
+        status.textContent = stale
+          ? 'Showing the last verified Raisely total.'
+          : 'Live aggregate total from Raisely.';
+      } catch {
+        root.dataset.state = hasTotal ? 'stale' : 'unavailable';
+        status.textContent = hasTotal
+          ? 'Updates are temporarily unavailable. Showing the last verified total.'
+          : 'The total is temporarily unavailable here. View the latest figure on Raisely.';
+        if (!hasTotal) total.textContent = 'View the total on Raisely';
+      } finally {
+        pending = false;
+      }
+    };
+
+    void refresh();
+    window.setInterval(() => { void refresh(); }, 60_000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && Date.now() - lastAttempt >= 60_000) void refresh();
+    });
+  });
+</script>
+
+<style>
+  .campaign-progress { min-width: 0; }
+
+  .campaign-progress__label {
+    margin: 0 0 .55rem;
+    color: var(--gold);
+    font: 600 .875rem/1.3 var(--font-support);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .campaign-progress__amount {
+    display: inline-block;
+    max-width: 100%;
+    color: var(--road);
+    font: 600 1.35rem/1.25 var(--font-support);
+    text-decoration-color: rgba(230, 227, 218, .5);
+    text-decoration-thickness: 1px;
+    text-underline-offset: .18em;
+  }
+
+  [data-state='ready'] .campaign-progress__amount,
+  [data-state='stale'] .campaign-progress__amount {
+    color: var(--gold);
+    font: 400 clamp(3.8rem, 7vw, 6rem)/.9 var(--font-display);
+    letter-spacing: -.015em;
+    text-decoration: none;
+  }
+
+  .campaign-progress__amount:hover { text-decoration: underline; }
+
+  .campaign-progress__goal {
+    margin: .55rem 0 0;
+    color: var(--on-dark-2);
+    font-size: .95rem;
+  }
+
+  .campaign-progress__goal strong { color: var(--road); }
+
+  .campaign-progress__goal span {
+    margin-left: .25rem;
+    font-size: .75rem;
+  }
+
+  .campaign-progress__meter {
+    margin-top: 1.35rem;
+  }
+
+  .campaign-progress__meter-copy {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem 1.25rem;
+    margin-bottom: .55rem;
+    color: var(--on-dark-2);
+    font-size: .875rem;
+  }
+
+  .campaign-progress__meter-copy p { margin: 0; }
+  .campaign-progress__meter-copy p:last-child { text-align: right; }
+  .campaign-progress__meter-copy strong { color: var(--gold); }
+
+  .campaign-progress__route {
+    position: relative;
+    padding-block: .45rem;
+  }
+
+  .campaign-progress progress {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: .8rem;
+    overflow: hidden;
+    border: 1px solid rgba(230, 227, 218, .24);
+    border-radius: 999px;
+    background:
+      repeating-linear-gradient(90deg, rgba(230, 227, 218, .2) 0 1px, transparent 1px 1.1rem),
+      rgba(230, 227, 218, .1);
+    color: var(--gold);
+  }
+
+  .campaign-progress progress::-webkit-progress-bar {
+    background:
+      repeating-linear-gradient(90deg, rgba(230, 227, 218, .2) 0 1px, transparent 1px 1.1rem),
+      rgba(230, 227, 218, .1);
+  }
+
+  .campaign-progress progress::-webkit-progress-value {
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--terrain), var(--gold));
+  }
+
+  .campaign-progress progress::-moz-progress-bar {
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--terrain), var(--gold));
+  }
+
+  .campaign-progress__waypoint {
+    position: absolute;
+    top: 50%;
+    left: clamp(.55rem, var(--fundraising-progress, .55rem), calc(100% - .55rem));
+    width: .9rem;
+    height: .9rem;
+    border: .18rem solid var(--near);
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 .15rem rgba(248, 195, 2, .38), 0 0 1.2rem rgba(248, 195, 2, .8);
+    transform: translate(-50%, -50%);
+  }
+
+  .campaign-progress__route-label {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem 1.25rem;
+    margin: .35rem 0 0;
+    color: var(--road);
+    font: 600 .875rem/1.35 var(--font-support);
+  }
+
+  .campaign-progress__route-label span {
+    color: var(--on-dark-2);
+    font: 400 .8rem/1.45 var(--font-body);
+    text-align: right;
+  }
+  .campaign-progress [hidden] { display: none; }
+
+  .campaign-progress__status,
+  .campaign-progress__checked {
+    margin: .65rem 0 0;
+    color: var(--on-dark-2);
+    font-size: .8rem;
+    line-height: 1.45;
+  }
+
+  .campaign-progress__checked { margin-top: .15rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-state='ready'] .campaign-progress__amount,
+    [data-state='stale'] .campaign-progress__amount {
+      animation: campaign-total-reveal .55s ease-out both;
+    }
+
+    [data-state='ready'] progress::-webkit-progress-value,
+    [data-state='stale'] progress::-webkit-progress-value {
+      transform-origin: left;
+      animation: campaign-progress-reveal .9s ease-out both;
+    }
+
+    [data-state='ready'] progress::-moz-progress-bar,
+    [data-state='stale'] progress::-moz-progress-bar {
+      transform-origin: left;
+      animation: campaign-progress-reveal .9s ease-out both;
+    }
+  }
+
+  @keyframes campaign-total-reveal {
+    from { opacity: .35; transform: translateY(.2rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes campaign-progress-reveal {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @media (max-width: 23rem) {
+    .campaign-progress__meter-copy { display: grid; }
+    .campaign-progress__meter-copy p:last-child { text-align: left; }
+    .campaign-progress__route-label { display: grid; }
+    .campaign-progress__route-label span { text-align: left; }
+  }
+</style>

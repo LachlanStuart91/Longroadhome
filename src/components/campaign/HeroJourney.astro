@@ -1,0 +1,1147 @@
+---
+import { campaign, hero, links } from '../../data/campaign';
+import Photograph from '../Photograph.astro';
+const heroPurpose = hero.purpose;
+const heroFundraising = hero.fundraising;
+import JourneyMap from './JourneyMap.astro';
+
+type MessageVariant =
+  | 'original'
+  | 'signal'
+  | 'odometer'
+  | 'odometer-route'
+  | 'odometer-ticket'
+  | 'odometer-pledge'
+  | 'road-signs';
+
+interface Props {
+  messageVariant?: MessageVariant;
+}
+
+const { messageVariant = 'original' } = Astro.props;
+const isOdometerVariant = messageVariant.startsWith('odometer');
+const displayDistance = campaign.planningMetric.replace(' km', '');
+const displayDistanceDigits = [...displayDistance.replace(',', '')];
+const odometerTurns = [2, 3, 3, 4];
+const odometerDurations = ['0.88s', '1.04s', '1.2s', '1.36s'];
+const odometerReels = displayDistanceDigits.map((digit, index) => {
+  const steps = odometerTurns[index] * 10 + Number(digit);
+  return {
+    steps,
+    duration: odometerDurations[index],
+    digits: Array.from({ length: steps + 1 }, (_, step) => step % 10),
+  };
+});
+---
+
+<section id="hero" class="journey surface-dark" aria-labelledby="journey-title" data-journey-hero data-message-variant={messageVariant}>
+  <div class="journey__ambient" aria-hidden="true"></div>
+  <div class="wrap wrap--wide journey__layout">
+    <svg class="journey__thread" viewBox="0 0 1400 820" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="journey__thread-halo" d="M365 228C475 228 493 82 646 82H1309V790" />
+      <path class="journey__thread-line" pathLength="1" d="M365 228C475 228 493 82 646 82H1309V790" />
+      <circle class="journey__thread-pin" cx="365" cy="228" r="5" />
+      <circle class="journey__thread-pin" cx="1309" cy="82" r="5" />
+    </svg>
+
+    <div class="journey__copy">
+      <p class="eyebrow journey__eyebrow">Lachlan Stuart</p>
+      <h1 id="journey-title" class="journey__title" aria-label="The Long Road Home">
+        <span class="journey__title-row">
+          <span class="journey__title-token journey__title-token--run">
+            <span class="journey__title-final" aria-hidden="true">The Long</span>
+            <span class="journey__title-window" aria-hidden="true">The Long</span>
+          </span>
+        </span>
+        <span class="journey__title-row journey__title-row--split">
+          <span class="journey__title-token journey__title-token--road">
+            <span class="journey__title-final" aria-hidden="true">Road</span>
+            <span class="journey__title-window" aria-hidden="true">Road</span>
+          </span>
+          <span class="journey__title-token journey__title-token--home">
+            <span class="journey__title-final journey__title-final--gold" aria-hidden="true">Home</span>
+            <span class="journey__title-window" aria-hidden="true">Home</span>
+          </span>
+        </span>
+      </h1>
+
+      {messageVariant === 'original' && (
+        <>
+          <p class="journey__opening">{heroPurpose}</p>
+          <p class="journey__fundraising">{heroFundraising}</p>
+
+          <div class="journey__actions">
+            <a class="btn btn--gold journey__donate" href={links.fundraising}>Donate to Top Blokes <span aria-hidden="true">↗</span></a>
+            <a class="text-link journey__follow" href="#follow">Join my email list <span aria-hidden="true">↓</span></a>
+          </div>
+
+          <dl class="journey__facts" aria-label="Campaign overview">
+            <div>
+              <dt>Planned distance</dt>
+              <dd>{campaign.planningMetric}</dd>
+            </div>
+            <div>
+              <dt>Daily goal</dt>
+              <dd>{campaign.dailyGoalMetric}</dd>
+            </div>
+            <div>
+              <dt>Planned start</dt>
+              <dd>{campaign.plannedStart}</dd>
+            </div>
+          </dl>
+        </>
+      )}
+
+      {messageVariant === 'signal' && (
+        <div class="message message--signal">
+          <p class="signal-statement">
+            <span>I’m running across Australia</span>
+            <strong>so more boys have someone who believes in them.</strong>
+            <em>And the chance to discover what they’re capable of.</em>
+          </p>
+          <div class="signal-ask">
+            <p><strong>$500,000</strong><span>for Top Blokes Foundation</span></p>
+            <a class="btn btn--gold journey__donate" href={links.fundraising}>Donate to Top Blokes <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl class="signal-scale" aria-label="Campaign scale">
+            <div class="signal-scale__distance">
+              <dt>Planned crossing</dt>
+              <dd><strong>{displayDistance}</strong><span>km</span></dd>
+            </div>
+            <div class="signal-scale__route" aria-hidden="true"><span></span></div>
+            <div class="signal-scale__daily">
+              <dt>Every day</dt>
+              <dd><strong>100</strong><span>km</span></dd>
+            </div>
+            <div class="signal-scale__date">
+              <dt>Starts</dt>
+              <dd>22 Mar 2027</dd>
+            </div>
+          </dl>
+        </div>
+      )}
+
+      {isOdometerVariant && (
+        <div class="message message--odometer">
+          <p class="odometer-statement">
+            <strong>I’m running across Australia.</strong>
+            <span>So more boys have someone who believes in them and the chance to discover what they’re capable of.</span>
+          </p>
+          <div class="odometer-readout is-spinning" data-odometer role="group" aria-label={`Planned distance ${displayDistance} kilometres`}>
+            <div class="odometer-readout__header">
+              <span class="odometer-readout__label">Planned distance</span>
+              <button class="odometer-replay" type="button" data-odometer-replay aria-label="Replay odometer movement">
+                <span aria-hidden="true">↻</span> Replay
+              </button>
+            </div>
+            <div class="odometer-instrument">
+              <i class="odometer-screw odometer-screw--top-left" aria-hidden="true"></i>
+              <i class="odometer-screw odometer-screw--top-right" aria-hidden="true"></i>
+              <i class="odometer-screw odometer-screw--bottom-left" aria-hidden="true"></i>
+              <i class="odometer-screw odometer-screw--bottom-right" aria-hidden="true"></i>
+              <span class="odometer-readout__digits" aria-hidden="true">
+                {odometerReels.map((reel, index) => (
+                  <>
+                    <span class="odometer-reel">
+                      <span
+                        class="odometer-reel__track"
+                        style={`--odometer-steps: ${reel.steps}; --odometer-duration: ${reel.duration};`}
+                      >
+                        {reel.digits.map((digit) => <b>{digit}</b>)}
+                      </span>
+                    </span>
+                    {index === 0 && <span class="odometer-comma">,</span>}
+                  </>
+                ))}
+              </span>
+              <span class="odometer-readout__unit">kilometres</span>
+            </div>
+          </div>
+          {messageVariant === 'odometer' && (
+            <>
+              <div class="odometer-commitment">
+                <div>
+                  <span>Daily commitment</span>
+                  <strong>100</strong>
+                  <b>km / day</b>
+                </div>
+                <p><span>Start line</span><strong>22.03.27</strong></p>
+              </div>
+              <div class="odometer-ask">
+                <p><strong>$500,000 goal</strong><span>For Top Blokes Foundation</span></p>
+                <a class="btn btn--gold journey__donate" href={links.fundraising}>Donate to Top Blokes <span aria-hidden="true">↗</span></a>
+              </div>
+            </>
+          )}
+
+          {messageVariant === 'odometer-route' && (
+            <div class="commitment-route" aria-label="Campaign commitment">
+              <div class="commitment-route__point commitment-route__point--daily">
+                <span>Every day</span>
+                <strong>100<small> km</small></strong>
+              </div>
+              <div class="commitment-route__line" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="commitment-route__point commitment-route__point--start">
+                <span>Start line</span>
+                <strong>22 Mar 2027</strong>
+              </div>
+              <div class="commitment-route__goal">
+                <p><span>Destination</span><strong>$500,000</strong><em>for Top Blokes Foundation</em></p>
+                <a class="btn btn--gold journey__donate" href={links.fundraising}>Donate to Top Blokes <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          )}
+
+          {messageVariant === 'odometer-ticket' && (
+            <div class="commitment-ticket" aria-label="Campaign commitment">
+              <span class="commitment-ticket__eyebrow">The commitment</span>
+              <div class="commitment-ticket__daily">
+                <strong>100</strong>
+                <span>kilometres<br />every day</span>
+              </div>
+              <div class="commitment-ticket__meta">
+                <p><span>Start line</span><strong>22.03.27</strong></p>
+                <p><span>Fundraising goal</span><strong>$500,000</strong></p>
+              </div>
+              <div class="commitment-ticket__action">
+                <span>For Top Blokes Foundation</span>
+                <a class="btn btn--gold journey__donate" href={links.fundraising}>Donate <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          )}
+
+          {messageVariant === 'odometer-pledge' && (
+            <div class="commitment-pledge" aria-label="Campaign commitment">
+              <p class="commitment-pledge__statement">
+                <span>100 kilometres.</span>
+                <strong>Every day.</strong>
+                <em>Starting 22 March 2027.</em>
+              </p>
+              <div class="commitment-pledge__action">
+                <p><span>The fundraising goal</span><strong>$500,000</strong><em>for Top Blokes Foundation</em></p>
+                <a class="btn btn--gold journey__donate" href={links.fundraising}>Donate to Top Blokes <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {messageVariant === 'road-signs' && (
+        <div class="message message--road-signs">
+          <p class="road-signs-statement">
+            <span>I’m running across Australia so more boys have someone who believes in them.</span>
+            <strong>And the chance to discover what they’re capable of.</strong>
+          </p>
+          <div class="roadbook" aria-label="Campaign scale">
+            <div class="roadbook__distance">
+              <span>Scarborough to Scarborough</span>
+              <strong>{displayDistance}<b> km</b></strong>
+              <em>West coast <i aria-hidden="true">→</i> east coast</em>
+            </div>
+            <div class="roadbook__daily">
+              <span>Daily target</span>
+              <strong>100<b> km</b></strong>
+              <em>every day</em>
+            </div>
+            <p class="roadbook__date"><span>Roll out</span><strong>22 / 03 / 27</strong></p>
+          </div>
+          <div class="roadbook-ask">
+            <p><strong>$500,000</strong><span>for Top Blokes Foundation</span></p>
+            <a class="btn btn--gold journey__donate" href={links.fundraising}>Donate to Top Blokes <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      )}
+    </div>
+
+    <div class="journey__stories">
+      <div class="journey__stage" data-story-stage aria-live="polite">
+        <figure class="journey__panel" data-story-panel="run">
+          <div class="journey__image journey__image--run">
+            <Photograph
+              photo="running-desert"
+              priority
+              alt="Lachlan running along a road through an open, dry landscape."
+              sizes="(max-width: 56.25rem) calc(100vw - 2.5rem), (max-width: 86rem) 54vw, 46rem"
+            />
+          </div>
+          <figcaption>
+            <span>01 / The challenge</span>
+            <strong>Across Australia, one day at a time.</strong>
+          </figcaption>
+        </figure>
+
+        <figure class="journey__panel" data-story-panel="route" hidden>
+          <div class="journey__image journey__image--route">
+            <JourneyMap />
+          </div>
+          <figcaption>
+            <span>02 / The crossing</span>
+            <strong>Scarborough Beach, west to east.</strong>
+          </figcaption>
+        </figure>
+
+        <figure class="journey__panel" data-story-panel="road" hidden>
+          <div class="journey__image journey__image--road">
+            <Photograph
+              photo="on-the-road"
+              alt="A motorhome used as a mobile base during a previous running challenge."
+              sizes="(max-width: 56.25rem) calc(100vw - 2.5rem), (max-width: 86rem) 54vw, 46rem"
+            />
+          </div>
+          <figcaption>
+            <span>03 / The moving base</span>
+            <strong>Recovery, crew and life on the road.</strong>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="journey__waypoints" role="group" aria-label="Choose a story image">
+        <button class="journey__waypoint" type="button" data-story-button="run" aria-pressed="true">
+          <span class="journey__hanger" aria-hidden="true"></span>
+          <span class="journey__thumb">
+            <Photograph photo="running-desert" alt="" sizes="10rem" />
+          </span>
+          <span class="journey__waypoint-copy"><b>01</b><span>Run</span></span>
+        </button>
+        <button class="journey__waypoint" type="button" data-story-button="route" aria-pressed="false">
+          <span class="journey__hanger" aria-hidden="true"></span>
+          <span class="journey__thumb"><JourneyMap compact /></span>
+          <span class="journey__waypoint-copy"><b>02</b><span>Route</span></span>
+        </button>
+        <button class="journey__waypoint" type="button" data-story-button="road" aria-pressed="false">
+          <span class="journey__hanger" aria-hidden="true"></span>
+          <span class="journey__thumb">
+            <Photograph photo="on-the-road" alt="" sizes="10rem" />
+          </span>
+          <span class="journey__waypoint-copy"><b>03</b><span>Life on the road</span></span>
+        </button>
+      </div>
+      <p class="visually-hidden" data-story-status>Showing the run.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const storyLabels: Record<string, string> = {
+    run: 'Showing the run.',
+    route: 'Showing the proposed crossing.',
+    road: 'Showing life on the road.',
+  };
+
+  document.querySelectorAll('[data-journey-hero]').forEach((hero) => {
+    const buttons = Array.from(hero.querySelectorAll<HTMLButtonElement>('[data-story-button]'));
+    const panels = Array.from(hero.querySelectorAll<HTMLElement>('[data-story-panel]'));
+    const status = hero.querySelector<HTMLElement>('[data-story-status]');
+
+    const showStory = (story: string | null) => {
+      if (!story) return;
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-story-panel') !== story;
+      });
+      buttons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-story-button') === story));
+      });
+      if (status) status.textContent = storyLabels[story] ?? '';
+    };
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => showStory(button.getAttribute('data-story-button')));
+      button.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        buttons[(index + direction + buttons.length) % buttons.length].focus();
+      });
+    });
+
+    const odometer = hero.querySelector<HTMLElement>('[data-odometer]');
+    const replay = hero.querySelector<HTMLButtonElement>('[data-odometer-replay]');
+    replay?.addEventListener('click', () => {
+      if (!odometer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      odometer.classList.remove('is-spinning');
+      void odometer.offsetWidth;
+      odometer.classList.add('is-spinning');
+    });
+  });
+</script>
+
+<style>
+  .journey {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: calc(100svh - var(--header-h));
+    padding-block: clamp(2rem, 4vw, 4rem) clamp(3rem, 5vw, 5.5rem);
+  }
+
+  .journey__ambient {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    background:
+      radial-gradient(circle at 82% 30%, rgba(248, 195, 2, 0.075), transparent 26rem),
+      radial-gradient(circle at 12% 90%, rgba(84, 135, 30, 0.12), transparent 30rem),
+      linear-gradient(110deg, rgba(255, 255, 255, 0.015), transparent 35%);
+  }
+
+  .journey__layout {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(22rem, 0.84fr) minmax(30rem, 1.16fr);
+    gap: clamp(3rem, 6vw, 6.5rem);
+    align-items: center;
+  }
+
+  .journey__thread {
+    position: absolute;
+    z-index: -1;
+    inset: -2rem -1rem -4rem;
+    width: calc(100% + 2rem);
+    height: calc(100% + 6rem);
+    pointer-events: none;
+  }
+
+  .journey__thread-halo,
+  .journey__thread-line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .journey__thread-halo { stroke: var(--gold); stroke-width: 10; opacity: 0.05; }
+  .journey__thread-line {
+    stroke: var(--gold);
+    stroke-width: 1.5;
+    opacity: 0.56;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: thread-draw 1.3s cubic-bezier(.65, 0, .35, 1) 0.72s forwards;
+  }
+  .journey__thread-pin { fill: var(--forest); stroke: var(--gold); stroke-width: 2; opacity: 0; animation: pin-in 0.3s ease 1.85s forwards; }
+
+  .journey__copy { position: relative; z-index: 1; min-width: 0; }
+  .journey__eyebrow { margin-bottom: 0.8rem; }
+  .journey__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(5.25rem, 7.9vw, 8.3rem);
+    letter-spacing: -0.018em;
+    line-height: 0.82;
+    text-transform: uppercase;
+    animation: title-arrive 0.9s cubic-bezier(.18, .85, .24, 1) both;
+  }
+
+  .journey__title-row { display: flex; width: max-content; max-width: 100%; }
+  .journey__title-row--split { gap: 0.12em; }
+  .journey__title-token { position: relative; display: inline-grid; }
+  .journey__title-final,
+  .journey__title-window { grid-area: 1 / 1; white-space: nowrap; }
+  .journey__title-final { color: var(--road); opacity: 0.12; animation: final-type-in 0.52s ease 0.3s forwards; }
+  .journey__title-final--gold { color: var(--gold); }
+  .journey__title-window {
+    color: transparent;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-stroke: 1px rgba(230, 227, 218, 0.32);
+    animation: image-type-out 0.56s ease 0.3s forwards;
+  }
+  .journey__title-token--run .journey__title-window { background-image: url('/images/web/running-woodland-1600.webp'); background-position: center 45%; }
+  .journey__title-token--road .journey__title-window { background-image: url('/images/web/running-desert-1600.webp'); background-position: center 48%; }
+  .journey__title-token--home .journey__title-window { background-image: url('/images/web/on-the-road-1600.webp'); background-position: center 47%; }
+
+  .journey__opening {
+    max-width: 34rem;
+    margin: clamp(1.5rem, 2.6vw, 2.2rem) 0 1rem;
+    font-size: clamp(1.05rem, 1.45vw, 1.3rem);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .journey__fundraising {
+    max-width: 34rem;
+    margin: 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--gold);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .journey__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.6rem; }
+  .journey__follow { font-size: 0.85rem; }
+
+  .journey__facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin: 1.8rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--hairline-dark);
+  }
+  .journey__facts div { min-width: 0; padding-right: 0.8rem; }
+  .journey__facts div + div { padding-left: 0.8rem; border-left: 1px solid var(--hairline-dark); }
+  .journey__facts dt {
+    color: var(--on-dark-2);
+    font-family: var(--font-support);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+  .journey__facts dd { margin: 0.28rem 0 0; color: var(--road); font-family: var(--font-display); font-size: clamp(1.2rem, 1.8vw, 1.65rem); line-height: 1; }
+
+  /* UX-003 message and campaign-scale experiments. */
+  .message { margin-top: clamp(1.35rem, 2.3vw, 2rem); }
+  .message p { max-width: none; }
+  .message .journey__donate { flex: 0 0 auto; }
+
+  .signal-statement { display: grid; gap: 0.42rem; margin: 0; }
+  .signal-statement span {
+    color: var(--gold);
+    font-family: var(--font-support);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .signal-statement strong {
+    max-width: 25ch;
+    color: var(--road);
+    font-family: var(--font-support);
+    font-size: clamp(1.45rem, 2.15vw, 2rem);
+    line-height: 1.13;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .signal-statement em { color: var(--on-dark-2); font-size: 0.92rem; font-style: normal; line-height: 1.45; }
+  .signal-ask {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .signal-ask p { display: grid; gap: 0.05rem; margin: 0; line-height: 1.2; }
+  .signal-ask p strong { color: var(--road); font-family: var(--font-display); font-size: 1.65rem; font-weight: 400; letter-spacing: 0.02em; }
+  .signal-ask p span { color: var(--on-dark-2); font-size: 0.68rem; }
+  .signal-ask .btn { padding-inline: 1.05rem; }
+
+  .signal-scale {
+    display: grid;
+    grid-template-columns: auto minmax(2rem, 1fr) auto;
+    grid-template-areas: 'distance route daily' 'date date date';
+    align-items: center;
+    gap: 0.7rem;
+    margin: 1.25rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--hairline-dark);
+  }
+  .signal-scale dt {
+    color: var(--on-dark-2);
+    font-family: var(--font-support);
+    font-size: 0.61rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .signal-scale dd { margin: 0.2rem 0 0; }
+  .signal-scale dd strong { color: var(--road); font-family: var(--font-display); font-size: clamp(2.5rem, 4.3vw, 3.8rem); font-weight: 400; line-height: 0.82; }
+  .signal-scale dd span { margin-left: 0.28rem; color: var(--gold); font-family: var(--font-support); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .signal-scale__distance { grid-area: distance; }
+  .signal-scale__daily { grid-area: daily; text-align: right; }
+  .signal-scale__route { grid-area: route; position: relative; height: 1px; margin-top: 0.8rem; background: rgba(248, 195, 2, 0.48); }
+  .signal-scale__route::before,
+  .signal-scale__route::after,
+  .signal-scale__route span { content: ''; position: absolute; top: 50%; width: 0.42rem; height: 0.42rem; translate: 0 -50%; border-radius: 50%; background: var(--forest); border: 1px solid var(--gold); }
+  .signal-scale__route::before { left: 0; }
+  .signal-scale__route::after { right: 0; }
+  .signal-scale__route span { left: 54%; width: 0.25rem; height: 0.25rem; background: var(--gold); border: 0; }
+  .signal-scale__date {
+    grid-area: date;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 0.05rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed rgba(230, 227, 218, 0.16);
+  }
+  .signal-scale__date dd { color: var(--on-dark-2); font-family: var(--font-support); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .odometer-statement { display: grid; gap: 0.35rem; margin: 0 0 1rem; }
+  .odometer-statement strong { color: var(--road); font-family: var(--font-support); font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.12; }
+  .odometer-statement span { max-width: 42ch; color: var(--on-dark-2); font-size: 0.88rem; line-height: 1.45; }
+  .odometer-readout {
+    padding: 0.48rem 0.58rem 0.6rem;
+    border: 1px solid rgba(230, 227, 218, 0.28);
+    border-radius: 0.5rem;
+    background: linear-gradient(145deg, rgba(33, 45, 37, 0.94), rgba(2, 7, 4, 0.98) 58%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.9),
+      0 0.75rem 1.7rem rgba(0, 0, 0, 0.28);
+  }
+  .odometer-readout__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.25rem;
+    padding: 0 0.15rem;
+  }
+  .odometer-readout__label {
+    color: var(--on-dark-2);
+    font-family: var(--font-support);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .odometer-replay {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    min-height: 2.75rem;
+    padding: 0.2rem 0.8rem;
+    border: 1px solid rgba(248, 195, 2, 0.34);
+    border-radius: 999px;
+    background: rgba(248, 195, 2, 0.06);
+    color: var(--gold);
+    font-family: var(--font-support);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .odometer-replay:hover { border-color: var(--gold); background: rgba(248, 195, 2, 0.12); }
+  .odometer-replay span { font-family: var(--font-body); font-size: 0.9rem; line-height: 0; }
+
+  .odometer-instrument {
+    position: relative;
+    overflow: hidden;
+    padding: 0.65rem 1.15rem 0.48rem;
+    border: 1px solid rgba(248, 195, 2, 0.34);
+    border-radius: 0.38rem;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 22%, transparent 78%, rgba(0, 0, 0, 0.35)),
+      #050a07;
+    box-shadow:
+      inset 0 0 0 2px rgba(0, 0, 0, 0.6),
+      inset 0 0.75rem 1.2rem rgba(0, 0, 0, 0.5),
+      inset 0 -0.65rem 1.2rem rgba(0, 0, 0, 0.56);
+  }
+  .odometer-instrument::before {
+    content: '';
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(112deg, rgba(255, 255, 255, 0.085), transparent 22%, transparent 68%, rgba(255, 255, 255, 0.035));
+    mix-blend-mode: screen;
+  }
+  .odometer-instrument::after {
+    content: '';
+    position: absolute;
+    z-index: 5;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(248, 195, 2, 0.13);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+  }
+  .odometer-readout__digits {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: clamp(0.18rem, 0.6vw, 0.36rem);
+  }
+  .odometer-reel {
+    position: relative;
+    display: block;
+    height: 1em;
+    overflow: hidden;
+    border: 1px solid rgba(230, 227, 218, 0.18);
+    border-radius: 0.26rem;
+    background: #0c1610;
+    color: var(--road);
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 4.45rem);
+    line-height: 1;
+    box-shadow:
+      inset 0 0.22em 0.25em rgba(0, 0, 0, 0.72),
+      inset 0 -0.22em 0.25em rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(0, 0, 0, 0.75);
+  }
+  .odometer-reel::before {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(2, 7, 4, 0.62), transparent 29%, transparent 70%, rgba(2, 7, 4, 0.72));
+  }
+  .odometer-reel::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.72);
+    box-shadow: 0 1px 0 rgba(230, 227, 218, 0.06);
+    pointer-events: none;
+  }
+  .odometer-reel__track {
+    display: block;
+    transform: translateY(calc(var(--odometer-steps) * -1em));
+    will-change: transform;
+  }
+  .odometer-reel__track b {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 1em;
+    background: linear-gradient(180deg, #15231a, #09110c 48%, #050a07 52%, #142219);
+    color: inherit;
+    font-weight: 400;
+    line-height: 1;
+    text-shadow: 0 0 0.3em rgba(248, 195, 2, 0.1);
+  }
+  .odometer-readout.is-spinning .odometer-reel__track {
+    animation: odometer-roll var(--odometer-duration) steps(var(--odometer-steps), end) 0.32s both;
+  }
+  .odometer-comma {
+    align-self: end;
+    margin-inline: -0.08rem;
+    padding-bottom: 0.03em;
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 4vw, 3.6rem);
+    line-height: 1;
+  }
+  .odometer-readout__unit {
+    position: relative;
+    z-index: 6;
+    display: block;
+    margin-top: 0.38rem;
+    color: var(--gold);
+    font-family: var(--font-support);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-align: right;
+    text-transform: uppercase;
+  }
+  .odometer-screw {
+    position: absolute;
+    z-index: 7;
+    width: 0.34rem;
+    height: 0.34rem;
+    border: 1px solid rgba(230, 227, 218, 0.38);
+    border-radius: 50%;
+    background: #111b15;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.65);
+  }
+  .odometer-screw::after { content: ''; position: absolute; top: 50%; left: 18%; right: 18%; height: 1px; background: rgba(230, 227, 218, 0.35); rotate: -28deg; }
+  .odometer-screw--top-left { top: 0.28rem; left: 0.32rem; }
+  .odometer-screw--top-right { top: 0.28rem; right: 0.32rem; }
+  .odometer-screw--bottom-left { bottom: 0.28rem; left: 0.32rem; }
+  .odometer-screw--bottom-right { right: 0.32rem; bottom: 0.28rem; }
+  @keyframes odometer-roll {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(var(--odometer-steps) * -1em)); }
+  }
+  .odometer-commitment { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem; margin-top: 0.65rem; }
+  .odometer-commitment > div {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: baseline;
+    gap: 0.42rem;
+    padding-left: 0.65rem;
+    border-left: 3px solid var(--gold);
+  }
+  .odometer-commitment > div span { grid-column: 1 / -1; color: var(--on-dark-2); font-family: var(--font-support); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1; text-transform: uppercase; }
+  .odometer-commitment > div strong { color: var(--gold); font-family: var(--font-display); font-size: 2.7rem; font-weight: 400; line-height: 0.8; }
+  .odometer-commitment > div b { color: var(--road); font-family: var(--font-support); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .odometer-commitment p { display: grid; gap: 0.18rem; margin: 0; text-align: right; }
+  .odometer-commitment p span { color: var(--on-dark-2); font-family: var(--font-support); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
+  .odometer-commitment p strong { color: var(--road); font-family: var(--font-display); font-size: 1.35rem; font-weight: 400; letter-spacing: 0.05em; line-height: 1; }
+  .odometer-ask { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-top: 0.9rem; }
+  .odometer-ask p { display: grid; gap: 0.05rem; margin: 0; line-height: 1.15; }
+  .odometer-ask p strong { color: var(--road); font-family: var(--font-support); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .odometer-ask p span { color: var(--on-dark-2); font-size: 0.65rem; }
+  .odometer-ask .btn { padding: 0.78rem 1rem; }
+
+  .commitment-route {
+    display: grid;
+    grid-template-columns: auto minmax(2rem, 1fr) auto;
+    grid-template-areas: 'daily line start' 'goal goal goal';
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 0.78rem;
+  }
+  .commitment-route__point { display: grid; gap: 0.16rem; }
+  .commitment-route__point span,
+  .commitment-route__goal p > span {
+    color: var(--on-dark-2);
+    font-family: var(--font-support);
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .commitment-route__point--daily { grid-area: daily; padding-left: 0.62rem; border-left: 3px solid var(--gold); }
+  .commitment-route__point--daily strong { color: var(--gold); font-family: var(--font-display); font-size: 2.75rem; font-weight: 400; line-height: 0.82; }
+  .commitment-route__point--daily small { color: var(--road); font-family: var(--font-support); font-size: 0.25em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .commitment-route__point--start { grid-area: start; text-align: right; }
+  .commitment-route__point--start strong { color: var(--road); font-family: var(--font-display); font-size: 1.28rem; font-weight: 400; letter-spacing: 0.04em; line-height: 1; text-transform: uppercase; }
+  .commitment-route__line { grid-area: line; position: relative; height: 1px; background: rgba(248, 195, 2, 0.5); }
+  .commitment-route__line i { position: absolute; top: 50%; width: 0.4rem; height: 0.4rem; translate: -50% -50%; border: 1px solid var(--gold); border-radius: 50%; background: var(--forest); }
+  .commitment-route__line i:nth-child(1) { left: 0; }
+  .commitment-route__line i:nth-child(2) { left: 50%; width: 0.24rem; height: 0.24rem; background: var(--gold); }
+  .commitment-route__line i:nth-child(3) { left: 100%; }
+  .commitment-route__goal {
+    grid-area: goal;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-top: 0.08rem;
+    padding-top: 0.72rem;
+    border-top: 1px dashed rgba(230, 227, 218, 0.2);
+  }
+  .commitment-route__goal p { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0.08rem 0.42rem; margin: 0; }
+  .commitment-route__goal p > span { grid-column: 1 / -1; }
+  .commitment-route__goal strong { color: var(--road); font-family: var(--font-display); font-size: 1.72rem; font-weight: 400; line-height: 1; }
+  .commitment-route__goal em { color: var(--on-dark-2); font-size: 0.62rem; font-style: normal; }
+  .commitment-route__goal .btn { padding: 0.78rem 1rem; }
+
+  .commitment-ticket {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.45rem 1rem;
+    margin-top: 0.78rem;
+    padding: 0.75rem 0.8rem 0;
+    overflow: hidden;
+    border: 1px solid rgba(248, 195, 2, 0.48);
+    border-radius: 0.15rem;
+    background:
+      linear-gradient(112deg, rgba(84, 135, 30, 0.22), transparent 48%),
+      rgba(2, 7, 4, 0.72);
+    box-shadow: inset 0 0 1.8rem rgba(84, 135, 30, 0.08);
+  }
+  .commitment-ticket::before,
+  .commitment-ticket::after { content: ''; position: absolute; top: 54%; width: 0.72rem; height: 0.72rem; border: 1px solid rgba(248, 195, 2, 0.45); border-radius: 50%; background: var(--forest); }
+  .commitment-ticket::before { left: -0.4rem; }
+  .commitment-ticket::after { right: -0.4rem; }
+  .commitment-ticket__eyebrow { grid-column: 1 / -1; color: var(--gold); font-family: var(--font-support); font-size: 0.57rem; font-weight: 600; letter-spacing: 0.16em; line-height: 1; text-transform: uppercase; }
+  .commitment-ticket__daily { display: flex; align-items: center; gap: 0.5rem; }
+  .commitment-ticket__daily strong { color: var(--road); font-family: var(--font-display); font-size: 3.75rem; font-weight: 400; line-height: 0.82; }
+  .commitment-ticket__daily span { color: var(--road); font-family: var(--font-support); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.08em; line-height: 1.25; text-transform: uppercase; }
+  .commitment-ticket__meta { display: grid; grid-template-columns: auto auto; align-content: end; gap: 0.8rem; padding-bottom: 0.3rem; }
+  .commitment-ticket__meta p { display: grid; gap: 0.18rem; margin: 0; text-align: right; }
+  .commitment-ticket__meta span { color: var(--on-dark-2); font-family: var(--font-support); font-size: 0.53rem; font-weight: 600; letter-spacing: 0.11em; line-height: 1; text-transform: uppercase; }
+  .commitment-ticket__meta strong { color: var(--road); font-family: var(--font-display); font-size: 1.22rem; font-weight: 400; letter-spacing: 0.03em; line-height: 1; }
+  .commitment-ticket__action {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-inline: -0.8rem;
+    padding: 0.55rem 0.8rem;
+    border-top: 1px dashed rgba(248, 195, 2, 0.4);
+    background: rgba(2, 7, 4, 0.56);
+  }
+  .commitment-ticket__action > span { color: var(--on-dark-2); font-size: 0.64rem; }
+  .commitment-ticket__action .btn { padding: 0.66rem 0.92rem; }
+
+  .commitment-pledge {
+    margin-top: 0.78rem;
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--gold);
+  }
+  .commitment-pledge__statement { display: grid; gap: 0; margin: 0; }
+  .commitment-pledge__statement span,
+  .commitment-pledge__statement strong { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.01em; line-height: 0.86; text-transform: uppercase; }
+  .commitment-pledge__statement span { color: var(--road); font-size: clamp(2rem, 3.25vw, 2.75rem); }
+  .commitment-pledge__statement strong { color: var(--gold); font-size: clamp(2.75rem, 4.5vw, 3.8rem); }
+  .commitment-pledge__statement em { margin-top: 0.32rem; color: var(--on-dark-2); font-size: 0.74rem; font-style: normal; }
+  .commitment-pledge__action {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-top: 0.72rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--hairline-dark);
+  }
+  .commitment-pledge__action p { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0.05rem 0.38rem; margin: 0; }
+  .commitment-pledge__action p span { grid-column: 1 / -1; color: var(--on-dark-2); font-family: var(--font-support); font-size: 0.54rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+  .commitment-pledge__action p strong { color: var(--road); font-family: var(--font-display); font-size: 1.6rem; font-weight: 400; line-height: 1; }
+  .commitment-pledge__action p em { color: var(--on-dark-2); font-size: 0.61rem; font-style: normal; }
+  .commitment-pledge__action .btn { padding: 0.78rem 1rem; }
+
+  .road-signs-statement { display: grid; gap: 0.42rem; margin: 0 0 1rem; }
+  .road-signs-statement span { max-width: 44ch; color: var(--on-dark-2); font-size: 0.88rem; line-height: 1.45; }
+  .road-signs-statement strong { max-width: 28ch; color: var(--road); font-family: var(--font-support); font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.13; }
+  .roadbook { position: relative; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(7rem, 0.72fr); align-items: end; gap: 0.7rem; padding-bottom: 1.45rem; }
+  .roadbook__distance {
+    position: relative;
+    display: grid;
+    padding: 0.78rem 1.3rem 0.82rem 0.9rem;
+    border: 2px solid var(--gold);
+    background: var(--terrain);
+    box-shadow: 0.45rem 0.45rem 0 rgba(2, 7, 4, 0.72);
+  }
+  .roadbook__distance::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -0.82rem;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-top: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+    background: var(--terrain);
+    rotate: 45deg;
+    translate: 0 -50%;
+  }
+  .roadbook__distance span,
+  .roadbook__daily span { color: var(--road); font-family: var(--font-support); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.13em; line-height: 1.2; text-transform: uppercase; }
+  .roadbook__distance strong { margin-top: 0.15rem; color: var(--gold); font-family: var(--font-display); font-size: clamp(2.7rem, 4.6vw, 4rem); font-weight: 400; letter-spacing: 0.015em; line-height: 0.9; }
+  .roadbook__distance strong b { font-size: 0.34em; font-weight: 400; }
+  .roadbook__distance em,
+  .roadbook__daily em { margin-top: 0.22rem; color: rgba(230, 227, 218, 0.8); font-size: 0.62rem; font-style: normal; }
+  .roadbook__distance i { color: var(--gold); font-style: normal; }
+  .roadbook__daily { display: grid; padding: 0.68rem; background: var(--gold); color: var(--near); transform: translateY(0.45rem); }
+  .roadbook__daily span { color: rgba(2, 7, 4, 0.74); }
+  .roadbook__daily strong { color: var(--near); font-family: var(--font-display); font-size: clamp(2.1rem, 3.6vw, 3.2rem); font-weight: 400; line-height: 0.9; }
+  .roadbook__daily strong b { font-size: 0.34em; font-weight: 400; }
+  .roadbook__daily em { color: rgba(2, 7, 4, 0.72); }
+  .roadbook__date {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--on-dark-2);
+    font-family: var(--font-support);
+    font-size: 0.59rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .roadbook__date strong { color: var(--road); }
+  .roadbook-ask { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-top: 0.75rem; }
+  .roadbook-ask p { display: grid; gap: 0.05rem; margin: 0; line-height: 1.15; }
+  .roadbook-ask p strong { color: var(--road); font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; }
+  .roadbook-ask p span { color: var(--on-dark-2); font-size: 0.65rem; }
+  .roadbook-ask .btn { padding: 0.78rem 1rem; }
+
+  .journey__stories { position: relative; min-width: 0; }
+  .journey__stage {
+    position: relative;
+    z-index: 2;
+    aspect-ratio: 16 / 9;
+    border: 1px solid rgba(248, 195, 2, 0.76);
+    background: #020704;
+    box-shadow:
+      0 0 0 1px rgba(248, 195, 2, 0.12),
+      0 0 2.8rem rgba(248, 195, 2, 0.17),
+      0 1.4rem 4rem rgba(0, 0, 0, 0.48);
+  }
+  .journey__stage::before,
+  .journey__stage::after {
+    content: '';
+    position: absolute;
+    z-index: 4;
+    width: 1.35rem;
+    height: 1.35rem;
+    pointer-events: none;
+  }
+  .journey__stage::before { top: -1px; left: -1px; border-top: 3px solid var(--gold); border-left: 3px solid var(--gold); }
+  .journey__stage::after { right: -1px; bottom: -1px; border-right: 3px solid var(--gold); border-bottom: 3px solid var(--gold); }
+
+  .journey__panel { position: absolute; inset: 0; margin: 0; overflow: hidden; }
+  .journey__panel[hidden] { display: none; }
+  .journey__panel:not([hidden]) { animation: story-in 0.42s ease both; }
+  .journey__image { width: 100%; height: 100%; }
+  .journey__image :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .journey__image--run :global(img) { object-position: 52% center; }
+  .journey__image--road :global(img) { object-position: center 48%; }
+  .journey__panel figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: 0.15rem;
+    padding: clamp(2.6rem, 7vw, 4.7rem) clamp(1rem, 2.5vw, 1.6rem) clamp(0.9rem, 2vw, 1.3rem);
+    background: linear-gradient(transparent, rgba(2, 7, 4, 0.92));
+  }
+  .journey__panel figcaption span {
+    color: var(--gold);
+    font-family: var(--font-support);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .journey__panel figcaption strong { color: var(--road); font-size: clamp(0.88rem, 1.3vw, 1rem); line-height: 1.35; }
+
+  .journey__waypoints {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.65rem, 1.5vw, 1.1rem);
+    padding-inline: clamp(0.4rem, 3vw, 2.3rem);
+  }
+
+  .journey__waypoint {
+    position: relative;
+    min-width: 0;
+    padding: 2.2rem 0 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+  }
+  .journey__hanger {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 2.2rem;
+    background: linear-gradient(var(--gold), rgba(248, 195, 2, 0.23));
+  }
+  .journey__hanger::before,
+  .journey__hanger::after { content: ''; position: absolute; left: 50%; translate: -50% 0; border-radius: 50%; }
+  .journey__hanger::before { top: -0.2rem; width: 0.42rem; height: 0.42rem; border: 1px solid var(--gold); background: var(--forest); }
+  .journey__hanger::after { bottom: -0.14rem; width: 0.3rem; height: 0.3rem; background: var(--gold); }
+  .journey__thumb {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(230, 227, 218, 0.28);
+    background: var(--near);
+    opacity: 0.64;
+    filter: saturate(0.72);
+    transition: border-color 0.18s ease, opacity 0.18s ease, filter 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .journey__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .journey__waypoint:hover .journey__thumb { opacity: 0.9; filter: saturate(1); transform: translateY(-2px); border-color: rgba(248, 195, 2, 0.7); }
+  .journey__waypoint[aria-pressed='true'] .journey__thumb {
+    opacity: 1;
+    filter: saturate(1);
+    border-color: var(--gold);
+    box-shadow: 0 0 1.2rem rgba(248, 195, 2, 0.18);
+  }
+  .journey__waypoint-copy { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.55rem; }
+  .journey__waypoint-copy b { color: var(--gold); font-family: var(--font-support); font-size: 0.66rem; letter-spacing: 0.08em; }
+  .journey__waypoint-copy span { color: var(--on-dark-2); font-family: var(--font-support); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.09em; line-height: 1.25; text-transform: uppercase; }
+  .journey__waypoint[aria-pressed='true'] .journey__waypoint-copy span { color: var(--road); }
+
+  @keyframes title-arrive {
+    from { opacity: 0; transform: translateX(-0.42em); filter: blur(5px); }
+    to { opacity: 1; transform: translateX(0); filter: blur(0); }
+  }
+  @keyframes image-type-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes final-type-in { from { opacity: 0.12; } to { opacity: 1; } }
+  @keyframes thread-draw { to { stroke-dashoffset: 0; } }
+  @keyframes pin-in { to { opacity: 1; } }
+  @keyframes story-in { from { opacity: 0; transform: scale(1.012); } to { opacity: 1; transform: scale(1); } }
+
+  @media (max-width: 68rem) {
+    .journey__layout { grid-template-columns: minmax(20rem, 0.82fr) minmax(26rem, 1.18fr); gap: 3rem; }
+    .journey__title { font-size: clamp(4.7rem, 8vw, 6.4rem); }
+    .journey__facts { margin-top: 1.4rem; }
+  }
+
+  @media (max-width: 56.25rem) {
+    .journey { min-height: auto; padding-block: 1.75rem 3.5rem; }
+    .journey__layout { grid-template-columns: 1fr; gap: 2.25rem; }
+    .journey__thread { display: none; }
+    .journey__copy { max-width: 48rem; }
+    .journey__title { font-size: clamp(5rem, 14.4vw, 7.5rem); }
+    .journey__opening { max-width: 42rem; }
+    .journey__fundraising { max-width: 42rem; }
+    .journey__stories { max-width: 48rem; }
+  }
+
+  @media (max-width: 32rem) {
+    .journey__title { font-size: clamp(4.25rem, 20.8vw, 6.6rem); line-height: 0.84; }
+    .journey__title-row--split { gap: 0.1em; }
+    .journey__actions { display: grid; align-items: stretch; gap: 0.7rem; }
+    .journey__donate { width: 100%; white-space: normal; text-align: center; }
+    .journey__follow { width: max-content; }
+    .journey__facts { gap: 0.7rem; }
+    .journey__facts div { padding-right: 0.45rem; }
+    .journey__facts div + div { padding-left: 0.45rem; }
+    .journey__facts dt { font-size: 0.58rem; }
+    .journey__facts dd { font-size: clamp(1.05rem, 4.8vw, 1.35rem); }
+    .signal-ask,
+    .odometer-ask,
+    .roadbook-ask,
+    .commitment-route__goal,
+    .commitment-ticket__action,
+    .commitment-pledge__action { display: grid; align-items: stretch; }
+    .signal-ask .btn,
+    .odometer-ask .btn,
+    .roadbook-ask .btn,
+    .commitment-route__goal .btn,
+    .commitment-ticket__action .btn,
+    .commitment-pledge__action .btn { width: 100%; white-space: normal; text-align: center; }
+    .signal-scale { grid-template-columns: auto minmax(1.2rem, 1fr) auto; gap: 0.45rem; }
+    .signal-scale dd strong { font-size: clamp(2.2rem, 11vw, 3rem); }
+    .odometer-instrument { padding-inline: 0.82rem; }
+    .odometer-reel { font-size: clamp(2.45rem, 14vw, 3.8rem); }
+    .odometer-comma { font-size: clamp(2rem, 11vw, 3rem); }
+    .commitment-route { grid-template-columns: auto minmax(1.5rem, 1fr) auto; gap: 0.45rem; }
+    .commitment-ticket { grid-template-columns: 1fr auto; gap: 0.45rem 0.55rem; }
+    .commitment-ticket__meta { gap: 0.45rem; }
+    .commitment-ticket__daily strong { font-size: 3.2rem; }
+    .commitment-pledge__action p { margin-bottom: 0.1rem; }
+    .roadbook { grid-template-columns: minmax(0, 1.35fr) minmax(6.4rem, 0.7fr); gap: 0.55rem; }
+    .roadbook__distance { padding-inline: 0.65rem 0.95rem; }
+    .journey__stage { aspect-ratio: 4 / 3; }
+    .journey__waypoints { gap: 0.45rem; padding-inline: 0; }
+    .journey__waypoint { padding-top: 1.55rem; }
+    .journey__hanger { height: 1.55rem; }
+    .journey__waypoint-copy { gap: 0.28rem; }
+    .journey__waypoint-copy span { font-size: 0.58rem; letter-spacing: 0.06em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journey__title,
+    .journey__title-final,
+    .journey__title-window,
+    .journey__thread-line,
+    .journey__thread-pin,
+    .journey__panel:not([hidden]),
+    .odometer-readout.is-spinning .odometer-reel__track { animation: none; }
+    .journey__title { opacity: 1; transform: none; filter: none; }
+    .journey__title-final { opacity: 1; }
+    .journey__title-window { opacity: 0; }
+    .journey__thread-line { stroke-dashoffset: 0; }
+    .journey__thread-pin { opacity: 1; }
+    .journey__thumb { transition: none; }
+    .odometer-reel__track { transform: translateY(calc(var(--odometer-steps) * -1em)); }
+    .odometer-replay { display: none; }
+  }
+</style>

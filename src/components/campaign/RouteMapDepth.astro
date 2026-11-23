@@ -1,0 +1,169 @@
+---
+---
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-campaign-story] .route__figure').forEach(figure => {
+    if (reduceMotion.matches) return;
+
+    figure.classList.add('route-map-depth');
+    let animationFrame = 0;
+
+    const resetDepth = () => {
+      cancelAnimationFrame(animationFrame);
+      figure.classList.remove('is-map-hovered');
+      figure.style.setProperty('--map-tilt-x', '0deg');
+      figure.style.setProperty('--map-tilt-y', '0deg');
+      figure.style.setProperty('--map-glow-x', '50%');
+      figure.style.setProperty('--map-glow-y', '50%');
+    };
+
+    figure.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') figure.classList.add('is-map-hovered');
+    });
+
+    figure.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      figure.classList.add('is-map-hovered');
+      cancelAnimationFrame(animationFrame);
+      animationFrame = requestAnimationFrame(() => {
+        const bounds = figure.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
+
+        const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+        figure.style.setProperty('--map-tilt-x', `${((x - .5) * 5).toFixed(2)}deg`);
+        figure.style.setProperty('--map-tilt-y', `${((.5 - y) * 4).toFixed(2)}deg`);
+        figure.style.setProperty('--map-glow-x', `${(x * 100).toFixed(1)}%`);
+        figure.style.setProperty('--map-glow-y', `${(y * 100).toFixed(1)}%`);
+      });
+    });
+
+    figure.addEventListener('pointerleave', resetDepth);
+    figure.addEventListener('pointercancel', resetDepth);
+  });
+</script>
+
+<style is:global>
+  .campaign-story .route__overview { overflow: visible; }
+
+  .campaign-story .route__figure {
+    --map-tilt-x: 0deg;
+    --map-tilt-y: 0deg;
+    --map-glow-x: 50%;
+    --map-glow-y: 50%;
+    position: relative;
+    z-index: 1;
+    transform: perspective(75rem) rotateX(0) rotateY(0) translateY(0) scale(1);
+    transform-style: preserve-3d;
+    transition:
+      z-index 0s .5s,
+      transform .52s cubic-bezier(.2, .8, .2, 1),
+      filter .52s ease;
+    will-change: transform;
+  }
+
+  .campaign-story .route__figure::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 12% 7%;
+    border-radius: 50%;
+    background: radial-gradient(circle at var(--map-glow-x) var(--map-glow-y), rgba(248, 195, 2, .28), rgba(84, 135, 30, .14) 38%, transparent 72%);
+    filter: blur(2.2rem);
+    opacity: 0;
+    transform: translateZ(-2rem) scale(.82);
+    transition: opacity .42s ease, transform .52s cubic-bezier(.2, .8, .2, 1);
+    pointer-events: none;
+  }
+
+  .campaign-story .route__map {
+    isolation: isolate;
+    border: 1px solid transparent;
+    background: radial-gradient(circle at 54% 52%, rgba(84, 135, 30, .08), transparent 60%);
+    transform: translateZ(0) scale(1);
+    transform-style: preserve-3d;
+    transition:
+      border-color .42s ease,
+      background .42s ease,
+      box-shadow .52s ease,
+      transform .52s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .campaign-story .route__land,
+  .campaign-story .route__line,
+  .campaign-story .route__pin,
+  .campaign-story .route__active,
+  .campaign-story .route__place {
+    transition:
+      fill .42s ease,
+      stroke .42s ease,
+      stroke-width .42s ease,
+      filter .42s ease,
+      box-shadow .42s ease,
+      transform .42s cubic-bezier(.2, .8, .2, 1);
+  }
+
+    .campaign-story .route__figure.route-map-depth.is-map-hovered {
+      z-index: 8;
+      filter: saturate(1.12) contrast(1.03);
+      transform:
+        perspective(75rem)
+        rotateX(var(--map-tilt-y))
+        rotateY(var(--map-tilt-x))
+        translateY(-.65rem)
+        scale(1.06);
+      transition-delay: 0s;
+    }
+
+    .campaign-story .route__figure.route-map-depth.is-map-hovered::before {
+      opacity: 1;
+      transform: translateZ(-2rem) scale(1.08);
+    }
+
+    .campaign-story .route__figure.route-map-depth.is-map-hovered .route__map {
+      border-color: rgba(248, 195, 2, .42);
+      background:
+        radial-gradient(circle at var(--map-glow-x) var(--map-glow-y), rgba(248, 195, 2, .13), transparent 24%),
+        radial-gradient(circle at 54% 52%, rgba(84, 135, 30, .16), transparent 62%);
+      box-shadow:
+        0 2.6rem 5.5rem rgba(0, 0, 0, .48),
+        0 0 0 .35rem rgba(248, 195, 2, .035),
+        0 0 3.5rem rgba(248, 195, 2, .13);
+      transform: translateZ(2.25rem) scale(1.018);
+    }
+
+    .campaign-story .route__figure.route-map-depth.is-map-hovered .route__land {
+      fill: #23452b;
+      stroke: rgba(153, 184, 158, .8);
+      filter: drop-shadow(0 .45rem .85rem rgba(0, 0, 0, .32));
+    }
+
+    .campaign-story .route__figure.route-map-depth.is-map-hovered .route__line {
+      stroke-width: 3.35;
+      filter: drop-shadow(0 0 .22rem rgba(248, 195, 2, .92)) drop-shadow(0 0 .75rem rgba(248, 195, 2, .4));
+    }
+
+    .campaign-story .route__figure.route-map-depth.is-map-hovered .route__pin,
+    .campaign-story .route__figure.route-map-depth.is-map-hovered .route__active {
+      box-shadow: 0 0 0 3px var(--forest), 0 0 1.15rem rgba(248, 195, 2, .86);
+      transform: translate(-50%, -50%) scale(1.22);
+    }
+
+    .campaign-story .route__figure.route-map-depth.is-map-hovered .route__place {
+      filter: drop-shadow(0 .25rem .55rem rgba(0, 0, 0, .7));
+    }
+  @media (prefers-reduced-motion: reduce) {
+    .campaign-story .route__figure,
+    .campaign-story .route__figure::before,
+    .campaign-story .route__map,
+    .campaign-story .route__land,
+    .campaign-story .route__line,
+    .campaign-story .route__pin,
+    .campaign-story .route__active,
+    .campaign-story .route__place {
+      transition: none !important;
+    }
+  }
+</style>

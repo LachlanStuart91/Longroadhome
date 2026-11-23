@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import lachlanPortrait from '../images/hero-lachlan-stuart-brisbane.jpg';
 import kellyPortrait from '../images/kelly-stewart-portrait.png';
 import kellyMotorsport from '../images/kelly-stewart-motorsport.jpeg';
+import paulPortrait from '../images/paul-peglar.webp';
 import { campaign, hero, links, why } from './campaign';
 
 type TeamStorySection = {
@@ -101,7 +102,44 @@ export const team: {
         { label: 'LinkedIn', url: 'https://www.linkedin.com/in/kelly-stewart-qut/' },
       ],
     },
-    { id: 'team-03', status: 'unannounced' },
+    {
+      id: 'paul-peglar',
+      status: 'revealed',
+      name: 'Paul Peglar',
+      firstName: 'Paul',
+      role: 'Medical Support Lead',
+      introduction:
+        'Injury management, pre-race conditioning, daily strategy and volume management. Official title: Chief & General Jack-of-All-Trades.',
+      story: [
+        {
+          heading: 'About Paul',
+          paragraphs: [
+            'I’m a dual-qualified Accredited Exercise Physiologist holding a Bachelor of Science in Sports Therapy, with nearly two decades of clinical and elite sport experience.',
+            'Over the last 20 years, my work has spanned the full spectrum of athletic performance, from everyday legends to Olympians and professional athletes across diverse disciplines.',
+            'Outside the clinic, I’ve authored professional development courses for practitioners and lectured at the University of Queensland.',
+          ],
+        },
+        {
+          heading: "Why I'm here",
+          paragraphs: [
+            'Lachie and I go back years, and he’s someone who has inspired me time and time again.',
+            'Having worked closely alongside him during his 58 in 58 campaign last year, stepping up for this next adventure was an absolute no-brainer. Beyond the professional side, I know his wife and family well, so I feel a genuine personal responsibility to keep him safe, functioning and relatively in one piece out there (wish me luck!). Think of it as our own Frodo and Sam journey.',
+          ],
+        },
+        {
+          heading: 'What it means to me',
+          paragraphs: [
+            'For me, this mission comes down to four things: purpose, challenge, resilience and leading by example.',
+            'After years in private practice watching incredible clients achieve extraordinary goals, I started to feel like I was sitting on the sidelines watching everyone else do the heavy lifting. I needed a spark to reignite that core passion.',
+            'Above all, I’m doing this for my family. Watching my teenage daughter tackle her own challenges with such composure and determination inspires me daily. I want to show her that if you step up and face hard things head-on, you can overcome anything.',
+            'And to my wife: this is proof that we’re still young, we’ve got plenty of life and mileage left in us, and the next adventure is just getting started.',
+          ],
+        },
+      ],
+      photo: paulPortrait,
+      photoAlt: 'Paul Peglar standing with his arms folded against a purple background.',
+      socials: [],
+    },
     { id: 'team-04', status: 'unannounced' },
     { id: 'team-05', status: 'unannounced' },
   ],

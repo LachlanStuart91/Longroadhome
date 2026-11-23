@@ -1,0 +1,282 @@
+---
+---
+
+<script>
+  const routeRoot = document.querySelector<HTMLElement>('[data-campaign-story] [data-route]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (routeRoot) {
+    const plot = routeRoot.querySelector<HTMLElement>('[data-route-plot]');
+    const input = routeRoot.querySelector<HTMLInputElement>('[data-route-distance]');
+    const point = routeRoot.querySelector<HTMLElement>('[data-profile-point]');
+    const readout = routeRoot.querySelector<HTMLOutputElement>('[data-route-readout]');
+    const profile = routeRoot.querySelector<SVGPathElement>('.route__profile');
+
+    if (plot && input && point && readout && profile) {
+      routeRoot.classList.add('route-elevation-play');
+      let updateFrame = 0;
+
+      const updateExplorer = () => {
+        cancelAnimationFrame(updateFrame);
+        updateFrame = requestAnimationFrame(() => {
+          const maximum = Number(input.max) || 1;
+          const progress = Math.max(0, Math.min(100, input.valueAsNumber / maximum * 100));
+          routeRoot.style.setProperty('--route-progress', `${progress}%`);
+          point.dataset.readout = readout.textContent?.trim() || '';
+          point.classList.toggle('route__profile-point--near-end', progress > 72);
+        });
+      };
+
+      input.addEventListener('input', updateExplorer);
+      input.addEventListener('change', updateExplorer);
+      input.addEventListener('keydown', () => requestAnimationFrame(updateExplorer));
+      input.addEventListener('focus', () => {
+        routeRoot.classList.add('is-exploring-elevation');
+        updateExplorer();
+      });
+      input.addEventListener('blur', () => routeRoot.classList.remove('is-exploring-elevation'));
+      plot.addEventListener('pointerenter', () => routeRoot.classList.add('is-exploring-elevation'));
+      plot.addEventListener('pointermove', updateExplorer);
+      plot.addEventListener('pointerdown', updateExplorer);
+      plot.addEventListener('pointerleave', () => routeRoot.classList.remove('is-exploring-elevation'));
+      updateExplorer();
+
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const length = profile.getTotalLength();
+        profile.style.setProperty('--profile-length', String(length));
+        routeRoot.classList.add('route-profile-ready');
+
+        const observer = new IntersectionObserver(entries => {
+          if (!entries.some(entry => entry.isIntersecting)) return;
+          routeRoot.classList.add('route-profile-drawn');
+          observer.disconnect();
+        }, { threshold: .32 });
+
+        observer.observe(plot);
+      }
+    }
+  }
+</script>
+
+<style is:global>
+  .campaign-story .route-elevation-play {
+    --route-progress: 0%;
+  }
+
+  .campaign-story .route-elevation-play .route__chart {
+    position: relative;
+    margin-top: 1.6rem;
+    padding: 1.6rem 1.4rem 2.2rem 4.75rem;
+    border: 1px solid rgba(41, 74, 10, .2);
+    background:
+      linear-gradient(90deg, rgba(248, 195, 2, .055), transparent 38%),
+      rgba(255, 255, 255, .28);
+    box-shadow: .6rem .6rem 0 rgba(41, 74, 10, .06);
+  }
+
+  .campaign-story .route-elevation-play .route__plot {
+    isolation: isolate;
+  }
+
+  .campaign-story .route-elevation-play .route__plot::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: 0 auto 0 0;
+    width: var(--route-progress);
+    background: linear-gradient(90deg, rgba(248, 195, 2, .08), rgba(248, 195, 2, .02));
+    border-right: 1px solid rgba(248, 195, 2, .42);
+    transition: width .08s linear;
+    pointer-events: none;
+  }
+
+  .campaign-story .route-elevation-play .route__plot > svg {
+    position: relative;
+    z-index: 1;
+  }
+
+  .campaign-story .route-elevation-play .route__profile {
+    transition: stroke .35s ease, filter .35s ease, stroke-dashoffset 1.65s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .campaign-story .route-elevation-play.route-profile-ready .route__profile {
+    stroke-dasharray: var(--profile-length);
+    stroke-dashoffset: var(--profile-length);
+  }
+
+  .campaign-story .route-elevation-play.route-profile-drawn .route__profile {
+    stroke-dashoffset: 0;
+  }
+
+  .campaign-story .route-elevation-play.is-exploring-elevation .route__profile {
+    stroke: #385f18;
+    filter: drop-shadow(0 0 .2rem rgba(84, 135, 30, .42));
+  }
+
+  .campaign-story .route-elevation-play .route__guide {
+    z-index: 2;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, rgba(2, 7, 4, .72) 0 .35rem, transparent .35rem .6rem);
+  }
+
+  .campaign-story .route-elevation-play .route__profile-point {
+    z-index: 4;
+    width: .85rem;
+    height: .85rem;
+    border: 2px solid var(--road);
+    background: var(--gold);
+    box-shadow: 0 0 0 .24rem rgba(248, 195, 2, .16), 0 0 1.15rem rgba(248, 195, 2, .48);
+    transition: left .08s linear, top .08s linear, box-shadow .25s ease;
+  }
+
+  .campaign-story .route-elevation-play .route__profile-point::before {
+    content: '';
+    position: absolute;
+    inset: -.55rem;
+    border: 1px solid rgba(248, 195, 2, .5);
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(.55);
+  }
+
+  .campaign-story .route-elevation-play .route__profile-point::after {
+    content: attr(data-readout);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + .85rem);
+    min-width: max-content;
+    padding: .5rem .65rem;
+    border: 1px solid rgba(248, 195, 2, .68);
+    background: var(--near);
+    box-shadow: 0 .8rem 1.8rem rgba(2, 7, 4, .25);
+    color: var(--road);
+    font: 600 .75rem/1.2 var(--font-support);
+    letter-spacing: .04em;
+    opacity: 0;
+    transform: translate(-50%, .35rem);
+    transition: opacity .22s ease, transform .22s ease;
+    pointer-events: none;
+  }
+
+  .campaign-story .route-elevation-play .route__profile-point--near-end::after {
+    right: -.25rem;
+    left: auto;
+    transform: translate(0, .35rem);
+  }
+
+  .campaign-story .route-elevation-play.is-exploring-elevation .route__profile-point {
+    box-shadow: 0 0 0 .32rem rgba(248, 195, 2, .2), 0 0 1.45rem rgba(248, 195, 2, .66);
+  }
+
+  .campaign-story .route-elevation-play.is-exploring-elevation .route__profile-point::before {
+    animation: route-pulse 1.5s ease-out infinite;
+  }
+
+  .campaign-story .route-elevation-play.is-exploring-elevation .route__profile-point::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .campaign-story .route-elevation-play.is-exploring-elevation .route__profile-point--near-end::after {
+    transform: translate(0, 0);
+  }
+
+  .campaign-story .route-elevation-play .route__explorer {
+    margin: 1.25rem 0 0;
+    padding: 1rem 1.25rem 1.1rem;
+    border: 1px solid rgba(41, 74, 10, .2);
+    background: rgba(255, 255, 255, .3);
+  }
+
+  .campaign-story .route-elevation-play .route__explorer-labels {
+    align-items: end;
+  }
+
+  .campaign-story .route-elevation-play .route__explorer label {
+    color: var(--terrain);
+    font-weight: 700;
+  }
+
+  .campaign-story .route-elevation-play .route__explorer output {
+    color: var(--terrain);
+    font: 400 1.55rem/1 var(--font-display);
+    letter-spacing: .02em;
+  }
+
+  .campaign-story .route-elevation-play .route__explorer input {
+    appearance: none;
+    height: 2rem;
+    background: transparent;
+  }
+
+  .campaign-story .route-elevation-play .route__explorer input::-webkit-slider-runnable-track {
+    height: .35rem;
+    border-radius: 99rem;
+    background: linear-gradient(90deg, var(--terrain) 0 var(--route-progress), #b8bdb5 var(--route-progress) 100%);
+  }
+
+  .campaign-story .route-elevation-play .route__explorer input::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: -.45rem;
+    border: 3px solid var(--road);
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 1px var(--terrain), 0 .25rem .8rem rgba(2, 7, 4, .24);
+  }
+
+  .campaign-story .route-elevation-play .route__explorer input::-moz-range-track {
+    height: .35rem;
+    border: 0;
+    border-radius: 99rem;
+    background: #b8bdb5;
+  }
+
+  .campaign-story .route-elevation-play .route__explorer input::-moz-range-progress {
+    height: .35rem;
+    border-radius: 99rem;
+    background: var(--terrain);
+  }
+
+  .campaign-story .route-elevation-play .route__explorer input::-moz-range-thumb {
+    width: 1rem;
+    height: 1rem;
+    border: 3px solid var(--road);
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 1px var(--terrain), 0 .25rem .8rem rgba(2, 7, 4, .24);
+  }
+
+  @keyframes route-pulse {
+    0% { opacity: .75; transform: scale(.55); }
+    100% { opacity: 0; transform: scale(1.6); }
+  }
+
+  @media (max-width: 38rem) {
+    .campaign-story .route-elevation-play .route__chart {
+      padding: 1.1rem .8rem 1.8rem 3.4rem;
+    }
+
+    .campaign-story .route-elevation-play .route__explorer {
+      padding: .9rem;
+    }
+
+    .campaign-story .route-elevation-play .route__explorer output {
+      font-size: 1.25rem;
+    }
+
+    .campaign-story .route-elevation-play .route__profile-point::after {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .campaign-story .route-elevation-play .route__profile,
+    .campaign-story .route-elevation-play .route__profile-point,
+    .campaign-story .route-elevation-play .route__plot::before {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

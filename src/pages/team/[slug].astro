@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import TeamProfile from '../../components/campaign/TeamProfile.astro';
+import { campaignTeam, type CampaignTeamMember } from '../../data/campaign-team';
+
+interface Props {
+  member: CampaignTeamMember;
+  previous: CampaignTeamMember;
+  next: CampaignTeamMember;
+}
+
+export function getStaticPaths() {
+  return campaignTeam.map((member, index) => ({
+    params: { slug: member.id },
+    props: {
+      member,
+      previous: campaignTeam[(index - 1 + campaignTeam.length) % campaignTeam.length],
+      next: campaignTeam[(index + 1) % campaignTeam.length],
+    },
+  }));
+}
+
+const { member, previous, next } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).href;
+const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': canonical,
+  url: canonical,
+  name: `${member.name} | The Long Road Home crew`,
+  mainEntity: {
+    '@type': 'Person',
+    name: member.name,
+    description: `${member.role}. ${member.introduction}`,
+    image: new URL(member.photo.src, Astro.site).href,
+    sameAs: member.socials.map(social => social.url),
+  },
+};
+---
+
+<Base
+  title={`${member.name} | The Long Road Home Crew`}
+  description={`${member.name}, ${member.role} for Lachlan Stuart’s Long Road Home run across Australia.`}
+>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(profileSchema)} />
+  <TeamProfile member={member} previous={previous} next={next} />
+</Base>

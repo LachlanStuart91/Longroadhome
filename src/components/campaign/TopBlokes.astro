@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import topBlokesLogo from '../../images/top-blokes-proud-supporter-logo.png';
+import { topBlokes, links, ui } from '../../data/campaign';
+---
+
+<section id="top-blokes" class="tb surface-dark" aria-labelledby="tb-title">
+  <div class="wrap">
+    <div class="tb__layout">
+      <div class="tb__story">
+        <p class="eyebrow">{topBlokes.eyebrow}</p>
+        <h2 id="tb-title" class="editorial-title">{topBlokes.heading}</h2>
+        <p class="tb__reason">{topBlokes.reason}</p>
+        <p>{topBlokes.programBody}</p>
+        <a class="text-link" href={links.topBlokes}>{topBlokes.aboutLabel} <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <aside class="tb-impact panel-light" aria-labelledby="tb-impact-title">
+        <p class="tb-impact__label">Campaign beneficiary</p>
+        <h3 id="tb-impact-title">Long-term mentoring that stays with young men.</h3>
+        <p>Top Blokes works with boys and young men aged 10 to 24 through qualified youth workers and consistent mentoring.</p>
+        <Image
+          class="tb-impact__logo"
+          src={topBlokesLogo}
+          alt="Proud supporter of Top Blokes Foundation"
+          widths={[280, 560]}
+          sizes="(max-width: 23.75rem) 220px, 280px"
+          format="png"
+          loading="lazy"
+        />
+        <a class="text-link tb-impact__progress" href="#carry-the-mission">View live campaign progress</a>
+      </aside>
+    </div>
+
+    <details class="tb__evidence">
+      <summary>Research and support</summary>
+      <div class="tb__evidence-content">
+        <dl>
+          {topBlokes.evidence.map(item => (
+            <div><dt>{item.qualifier} {item.figure}</dt><dd>{item.description}</dd></div>
+          ))}
+        </dl>
+        <p class="tb__sources">
+          {topBlokes.sourceLine.map(seg => seg.href
+            ? <a href={seg.href} target="_blank" rel="noopener">{seg.text}<span class="visually-hidden">, {ui.newTab}</span></a>
+            : seg.text)}
+        </p>
+        <p class="tb__support">
+          {topBlokes.supportLine.map(seg => !seg.href
+            ? seg.text
+            : seg.href.startsWith('tel:')
+              ? <a href={seg.href}>{seg.text}</a>
+              : <a href={seg.href} target="_blank" rel="noopener">{seg.text}<span class="visually-hidden">, {ui.newTab}</span></a>)}
+        </p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<style>
+  .tb { padding-block: var(--editorial-space); }
+  .tb__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .tb__story > p { color: var(--on-dark-2); }
+  .tb__story .eyebrow { color: var(--gold); }
+  .tb__reason { margin-top: 1.75rem; font-size: 1.125rem; }
+
+  .tb-impact {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.75rem, 3vw, 2.5rem);
+    background:
+      radial-gradient(circle at 82% 18%, rgba(248, 195, 2, .16), transparent 15rem),
+      #f4f2eb;
+    box-shadow: .65rem .65rem 0 rgba(248, 195, 2, .08);
+  }
+
+  .tb-impact::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: .25rem;
+    background: linear-gradient(var(--gold), var(--terrain));
+  }
+
+  .tb-impact__label {
+    margin: 0 0 .75rem;
+    color: var(--terrain) !important;
+    font: 600 .875rem/1.35 var(--font-support);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .tb-impact h3 {
+    max-width: 17ch;
+    margin: 0;
+    color: var(--near);
+    font: 600 clamp(1.75rem, 3.2vw, 2.7rem)/1.08 var(--font-support);
+  }
+
+  .tb-impact > p:not(.tb-impact__label) {
+    max-width: 35rem;
+    margin: 1rem 0 0;
+    color: var(--on-light-2);
+    font-size: 1rem;
+  }
+
+  .tb-impact__logo {
+    display: block;
+    width: 15rem;
+    max-width: 100%;
+    height: auto;
+    margin: 1.75rem 0 0;
+  }
+
+  .tb-impact__progress {
+    margin-top: 1.4rem;
+    color: var(--terrain);
+  }
+
+  .tb__evidence { max-width: 65rem; margin-top: 2.5rem; }
+  .tb__evidence summary { width: fit-content; padding-block: .5rem; color: var(--on-dark-1); font-size: .9375rem; cursor: pointer; }
+  .tb__evidence summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .tb__evidence-content { padding-top: 1rem; }
+  .tb__evidence dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 0 0 1.5rem; }
+  .tb__evidence dt { font-size: 1.125rem; font-weight: 600; }
+  .tb__evidence dd { margin: .5rem 0 0; color: var(--on-dark-2); }
+  .tb__sources, .tb__support { max-width: none; color: var(--on-dark-2); font-size: .875rem; }
+  .tb__evidence a { color: var(--on-dark-1); text-underline-offset: .2em; }
+  .tb__support a[href^='tel:'] { white-space: nowrap; }
+
+  @media (max-width: 56.25rem) {
+    .tb__layout { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 38rem) {
+    .tb__evidence dl { grid-template-columns: 1fr; }
+  }
+</style>

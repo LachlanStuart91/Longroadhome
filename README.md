@@ -139,12 +139,15 @@ header supports donations on the homepage and registration on the community page
 
 The homepage includes the owner-supplied GPX overview, requested on 27 October
 2026. It is explicitly **proposed**, not an approved navigational course. Keep
-the public distance at approximately 4,400 km (provisional), the exact endpoints
+the public distance at approximately 4,426 km (provisional), the exact endpoints
 unconfirmed, and do not infer a finish date from the track.
 
 `src/data/proposed-route.json` contains display geometry and elevation samples
 derived from the supplied GPX, plus its SHA-256 and calculation method. Its
-coordinate-summed distance is approximately 4,421.4 km. The original file is not
+coordinate-summed distance is approximately 4,421.4 km, which is the working
+route-file measurement and NOT the public figure: the approved public planning
+distance is approximately 4,426 km (provisional), confirmed by Lachie. Do not
+silently replace one with the other. The original file is not
 modified, copied into public assets or offered as a download. Elevation is a
 route-file estimate; no cumulative ascent claim is made.
 
@@ -164,9 +167,10 @@ checks provenance, valid coordinates, continuity, sampling and interpolation.
 ## Team introductions
 
 The homepage has five team places at `/#team`, including Lachlan. Public,
-approved profile content lives in `src/data/team.ts`. Lachlan and Kelly Stewart
-are announced, with Kelly's two supplied photographs used in her profile. Three
-entries are explicitly unannounced, with no names, roles, portraits or social links invented for them.
+approved profile content lives in `src/data/team.ts`. Lachlan, Kelly Stewart and
+Paul Peglar are announced, with their supplied photographs used in their
+profiles. Two entries are explicitly unannounced, with no names, roles,
+portraits or social links invented for them.
 Unannounced places are not clickable. Native disclosure controls let visitors
 read revealed profiles without JavaScript.
 

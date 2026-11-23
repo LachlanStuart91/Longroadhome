@@ -1,11 +1,15 @@
 ---
-import { navigation, campaign, links } from '../data/campaign';
+import { navigation as defaultNavigation, campaign, links, type NavItem } from '../data/campaign';
+
+interface Props {
+  nav?: readonly NavItem[];
+}
 
 /**
  * The persistent action follows the page's purpose. Event booking never
  * replaces the donation or community signup journey.
  */
-const nav = navigation;
+const { nav = defaultNavigation } = Astro.props;
 
 /**
  * Section anchors only resolve on the homepage. From any other page, such as
@@ -71,7 +75,7 @@ const destination = (href: string) => href.startsWith('#') && !onHome ? `/${href
       <a class="btn btn--gold btn--block" href={onChallenge ? links.challengeSignup : links.fundraising}>
         {onChallenge ? 'Start my challenge' : 'Donate to Top Blokes'}
       </a>
-      <a class="btn btn--outline btn--block" href={destination('#partner')}>Support the run</a>
+      <a class="btn btn--outline btn--block" href="/partners">Support the run</a>
     </div>
   </nav>
 </header>

@@ -120,7 +120,7 @@ import { newsletter, privacy, links } from '../data/campaign';
         if (loading) loading.hidden = true;
         window.clearTimeout(loadingTimeout);
       }
-      for (const [field, labelText] of [['name', 'Name'], ['email', 'Email']]) {
+      for (const [field, labelText] of [['name', 'Name (optional)'], ['email', 'Email']]) {
         const input = embed.querySelector<HTMLInputElement>(`input[name="fields[${field}]"]`);
         if (!input) continue;
         input.id ||= `journey-${field}`;
@@ -129,7 +129,7 @@ import { newsletter, privacy, links } from '../data/campaign';
           label.htmlFor = input.id;
           label.textContent = labelText;
           input.before(label);
-          input.setAttribute('aria-label', labelText);
+          input.setAttribute('aria-label', field === 'name' ? 'Name, optional' : labelText);
         }
         if (field === 'email') enhanceEmail(input);
       }

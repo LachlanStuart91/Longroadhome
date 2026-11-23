@@ -2,19 +2,21 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { meta } from '../data/campaign';
+import { meta, type NavItem } from '../data/campaign';
 
 interface Props {
   title?: string;
   description?: string;
   socialTitle?: string;
   socialDescription?: string;
+  navigation?: readonly NavItem[];
 }
 const {
   title = meta.title,
   description = meta.description,
   socialTitle = meta.socialTitle,
   socialDescription = meta.socialDescription,
+  navigation,
 } = Astro.props;
 // Normalise so the homepage canonical is the bare origin, and so a built page
 // such as privacy.html is canonicalised as /privacy rather than /privacy.html.
@@ -66,7 +68,7 @@ const socialImage = new URL(meta.socialImage, Astro.site).href;
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to main content</a>
-    <SiteHeader />
+    <SiteHeader nav={navigation} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import { team } from '../data/team';
+
+const revealedCount = team.members.filter(member => member.status === 'revealed').length;
 ---
 <section id="team" class="team surface-green" aria-labelledby="team-title">
   <div class="wrap">
@@ -12,7 +14,7 @@ import { team } from '../data/team';
       <p class="team__invitation">{team.introduction}</p>
     </header>
 
-    <ol class="team__lineup" role="list" aria-label="The five-person team">
+    <ol class:list={['team__lineup', `team__lineup--${revealedCount}-revealed`]} role="list" aria-label="The five-person team">
       {team.members.map((member, index) => (
         <li class:list={['member', { 'member--revealed': member.status === 'revealed' }]} data-team-member={member.id} data-status={member.status}>
           {member.status === 'revealed' ? (
@@ -33,16 +35,18 @@ import { team } from '../data/team';
                   <p class="member__role">{member.role}</p>
                   <h3 id={`team-name-${member.id}`}>{member.name}</h3>
                   <p class="member__introduction">{member.introduction}</p>
-                  <ul class="member__socials" role="list" aria-label={`${member.name}'s social profiles`}>
-                    {member.socials.map(social => (
-                      <li>
-                        <a href={social.url} target="_blank" rel="noopener noreferrer">
-                          {social.label}<span aria-hidden="true"> ↗</span>
-                          <span class="visually-hidden"> for {member.name}, opens in a new tab</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                  {member.socials.length > 0 && (
+                    <ul class="member__socials" role="list" aria-label={`${member.name}'s social profiles`}>
+                      {member.socials.map(social => (
+                        <li>
+                          <a href={social.url} target="_blank" rel="noopener noreferrer">
+                            {social.label}<span aria-hidden="true"> ↗</span>
+                            <span class="visually-hidden"> for {member.name}, opens in a new tab</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </div>
 
@@ -100,6 +104,9 @@ import { team } from '../data/team';
   .member { min-width: 0; }
   .member--revealed { grid-column: span 6; }
   .member:not(.member--revealed) { grid-column: span 4; }
+  /* Three revealed profiles fill the first row. The two remaining places share
+     the other half of the next row instead of leaving a stranded fifth card. */
+  .team__lineup--3-revealed .member:not(.member--revealed) { grid-column: span 3; }
   .member--revealed:has(.member__story[open]) { grid-column: 1 / -1; }
   .member--revealed article { border: 1px solid color-mix(in srgb, var(--road) 22%, transparent); background: color-mix(in srgb, var(--pine) 78%, transparent); }
   .member__top { display: grid; grid-template-columns: minmax(11rem, .78fr) minmax(0, 1.22fr); gap: 1.5rem; align-items: start; }
@@ -131,6 +138,7 @@ import { team } from '../data/team';
 
   @media (max-width: 56.25rem) {
     .member--revealed { grid-column: 1 / -1; }
+    .team__lineup--3-revealed .member:not(.member--revealed) { grid-column: span 6; }
     .member--revealed .member__top { grid-template-columns: minmax(13rem, .7fr) minmax(0, 1.3fr); }
     .team__intro { gap: 1.5rem 2rem; }
   }
@@ -139,7 +147,8 @@ import { team } from '../data/team';
     .team__intro { grid-template-columns: 1fr; margin-bottom: 2rem; }
     .team__invitation { max-width: 34ch; }
     .team__lineup { gap: 1.75rem; }
-    .member:not(.member--revealed) { grid-column: 1 / -1; }
+    .member:not(.member--revealed),
+    .team__lineup--3-revealed .member:not(.member--revealed) { grid-column: 1 / -1; }
     .member--revealed .member__top { grid-template-columns: 1fr; }
     .member--revealed .member__copy { padding: 1.25rem; }
     .member__story-layout--with-photo { grid-template-columns: 1fr; }

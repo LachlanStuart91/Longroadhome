@@ -18,7 +18,7 @@ export const isPending = <T>(value: T | Pending): value is Pending =>
 /* ---------------------------------------------------------------- campaign */
 
 const planningQualifier = 'Approximately';
-const planningMetric = '4,400 km';
+const planningMetric = '4,426 km';
 const planningDistance = `${planningQualifier} ${planningMetric} (provisional)`;
 const routeStatus = 'The route, distance and exact start and finish points are still being finalised.';
 const dailyGoalQualifier = 'Goal';
@@ -118,6 +118,10 @@ export const event = {
 /* ----------------------------------------------------------- hero copy */
 
 export const hero = {
+  purpose:
+    'I’m running across Australia so more boys have someone who believes in them and the chance to discover what they’re capable of.',
+  fundraising:
+    `That’s why I’m raising ${campaign.fundraisingTarget} for the ${campaign.beneficiary}.`,
   connectorActive: 'It starts with lunch in Brisbane on 22 October 2026.',
   connectorArchived: 'Planned start, 22 March 2027.',
   primaryActive: 'Book the Long Lunch',

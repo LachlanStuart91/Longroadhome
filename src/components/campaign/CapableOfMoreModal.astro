@@ -1,0 +1,190 @@
+---
+import { capableOfMore, links } from '../../data/campaign';
+---
+
+<div class="capable-modal" data-capable-modal>
+  <button class="capable-modal__trigger" type="button" data-capable-open>
+    Take on your own challenge
+  </button>
+
+  <dialog class="capable-modal__dialog" data-capable-dialog aria-labelledby="capable-modal-title">
+    <div class="capable-modal__panel">
+      <button class="capable-modal__close" type="button" data-capable-close aria-label="Close Capable of More">
+        Close
+      </button>
+
+      <div class="capable-modal__copy">
+        <p class="eyebrow">Capable of More</p>
+        <h2 id="capable-modal-title">What is your version of hard?</h2>
+        <p class="capable-modal__opening">{capableOfMore.hook}</p>
+        <p>{capableOfMore.challengeInvitation}</p>
+
+        <ul aria-label="Choose your activity">
+          {capableOfMore.movementTypes.map(activity => <li>{activity}</li>)}
+        </ul>
+
+        <p>{capableOfMore.timing}</p>
+        <div class="capable-modal__actions">
+          <a class="btn btn--dark" href={links.challengeSignup}>{capableOfMore.cta}</a>
+          <a class="capable-modal__link" href={links.communityChallenge}>See how it works</a>
+        </div>
+        <p class="capable-modal__note">Create your fundraising page on Raisely.</p>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-capable-modal]').forEach(wrapper => {
+    const trigger = wrapper.querySelector<HTMLButtonElement>('[data-capable-open]');
+    const dialog = wrapper.querySelector<HTMLDialogElement>('[data-capable-dialog]');
+    const close = wrapper.querySelector<HTMLButtonElement>('[data-capable-close]');
+    if (!trigger || !dialog || !close) return;
+
+    trigger.addEventListener('click', () => {
+      dialog.showModal();
+      document.documentElement.classList.add('modal-open');
+      close.focus();
+    });
+
+    close.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('modal-open');
+      trigger.focus();
+    });
+  });
+</script>
+
+<style>
+  :global(html.modal-open) { overflow: hidden; }
+
+  .capable-modal__trigger {
+    padding: .65rem 0;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    color: var(--road);
+    background: transparent;
+    font: 600 .875rem/1.3 var(--font-support);
+    cursor: pointer;
+    text-align: left;
+    text-underline-offset: .25em;
+  }
+
+  .capable-modal__trigger:hover,
+  .capable-modal__trigger:focus-visible { color: var(--gold); }
+
+  .capable-modal__dialog {
+    width: min(56rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    padding: 0;
+    border: 1px solid rgba(248, 195, 2, .75);
+    color: var(--near);
+    background: transparent;
+    box-shadow: 0 2rem 8rem rgba(0, 0, 0, .55), 0 0 4rem rgba(248, 195, 2, .12);
+  }
+
+  .capable-modal__dialog::backdrop {
+    background: rgba(2, 7, 4, .82);
+    backdrop-filter: blur(8px);
+  }
+
+  .capable-modal__panel {
+    position: relative;
+    overflow: auto;
+    max-height: calc(100vh - 2rem);
+    padding: clamp(2rem, 6vw, 4.5rem);
+    background:
+      radial-gradient(circle at 88% 12%, rgba(255, 255, 255, .3), transparent 18rem),
+      var(--gold);
+  }
+
+  .capable-modal__panel::after {
+    position: absolute;
+    right: -5rem;
+    bottom: -7rem;
+    width: 22rem;
+    height: 12rem;
+    border: 1px solid rgba(3, 19, 7, .22);
+    content: '';
+    transform: rotate(-8deg);
+    pointer-events: none;
+  }
+
+  .capable-modal__copy { position: relative; z-index: 1; max-width: 43rem; }
+
+  .capable-modal__close {
+    position: absolute;
+    z-index: 2;
+    top: 1rem;
+    right: 1rem;
+    padding: .55rem .7rem;
+    border: 1px solid rgba(3, 19, 7, .42);
+    color: var(--near);
+    background: rgba(255, 255, 255, .22);
+    font: 600 .8rem/1 var(--font-support);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  .capable-modal .eyebrow { color: var(--near); }
+
+  .capable-modal h2 {
+    max-width: 10ch;
+    margin: 0;
+    font: 400 clamp(3.25rem, 8vw, 6.4rem)/.86 var(--font-display);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+  }
+
+  .capable-modal__opening {
+    max-width: 36rem;
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .capable-modal ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.4rem;
+    margin: 1.35rem 0;
+    padding: 0;
+    font: 400 1.6rem/1.2 var(--font-display);
+    list-style: none;
+  }
+
+  .capable-modal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    margin-top: 1.6rem;
+  }
+
+  .capable-modal__link {
+    color: var(--near);
+    font-size: .9rem;
+    font-weight: 600;
+    text-underline-offset: .25em;
+  }
+
+  .capable-modal__note { margin: .8rem 0 0; font-size: .875rem; }
+
+  @media (max-width: 38rem) {
+    .capable-modal__dialog { width: calc(100% - 1rem); max-height: calc(100% - 1rem); }
+    .capable-modal__panel { max-height: calc(100vh - 1rem); padding: 4.5rem 1.25rem 2rem; }
+    .capable-modal h2 { font-size: clamp(3rem, 16vw, 4.5rem); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .capable-modal__dialog[open] .capable-modal__panel { animation: capable-arrive .35s ease-out both; }
+    @keyframes capable-arrive {
+      from { opacity: 0; transform: translateY(1.5rem) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  }
+</style>

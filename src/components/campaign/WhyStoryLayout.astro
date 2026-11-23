@@ -1,0 +1,134 @@
+---
+---
+
+<style is:global>
+  .campaign-story .why .why__layout {
+    grid-template-areas:
+      'heading opening'
+      'image copy';
+    grid-template-columns: minmax(22rem, .92fr) minmax(0, 1.08fr);
+    column-gap: clamp(3.5rem, 6vw, 7rem);
+    row-gap: clamp(3.25rem, 5vw, 5.5rem);
+    align-items: start;
+  }
+
+  .campaign-story .why .editorial-title {
+    grid-area: heading;
+    position: relative;
+    width: max-content;
+    max-width: 100%;
+    margin: 0;
+    padding-top: 1.35rem;
+    font-size: clamp(3.8rem, 5.2vw, 5.8rem);
+    line-height: .88;
+  }
+
+  .campaign-story .why .editorial-title::before {
+    content: 'The reason';
+    position: absolute;
+    inset: 0 auto auto .08em;
+    color: var(--gold);
+    font: 600 .75rem/1 var(--font-support);
+    letter-spacing: .17em;
+    text-transform: uppercase;
+  }
+
+  .campaign-story .why .why-heading__line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .campaign-story .why .why-heading em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .campaign-story .why .why__opening {
+    grid-area: opening;
+    max-width: 36rem;
+    margin: .15rem 0 0;
+    padding: .2rem 0 .2rem 1.35rem;
+    border-left: .22rem solid var(--gold);
+    color: var(--on-dark-2);
+    font-size: clamp(1.05rem, 1.45vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .campaign-story .why .why__opening strong {
+    display: block;
+    max-width: 15ch;
+    margin-top: .8rem;
+    color: var(--road);
+    font: 400 clamp(2.25rem, 3.8vw, 4rem)/.95 var(--font-display);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+  }
+
+  .campaign-story .why .documentary {
+    grid-area: image;
+    margin: 0;
+  }
+
+  .campaign-story .why .why__copy {
+    grid-area: copy;
+    display: grid;
+    gap: 0;
+    max-width: 38rem;
+    padding-top: .1rem;
+  }
+
+  .campaign-story .why .why__copy p {
+    margin: 0;
+    color: var(--on-dark-2);
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.75;
+  }
+
+  .campaign-story .why .why__copy p + p {
+    margin-top: 1.35rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid rgba(230, 227, 218, .15);
+  }
+
+  .campaign-story .why .why__copy .text-link {
+    width: fit-content;
+    margin-top: 1.75rem;
+    padding-top: .35rem;
+    text-underline-offset: .28em;
+  }
+
+  @media (max-width: 68.75rem) {
+    .campaign-story .why .why__layout {
+      grid-template-areas: 'heading' 'opening' 'image' 'copy';
+      grid-template-columns: 1fr;
+      row-gap: 2.25rem;
+    }
+
+    .campaign-story .why .editorial-title {
+      width: max-content;
+      max-width: 100%;
+    }
+
+    .campaign-story .why .why__opening,
+    .campaign-story .why .why__copy {
+      max-width: 46rem;
+    }
+  }
+
+  @media (max-width: 38rem) {
+    .campaign-story .why .editorial-title {
+      width: max-content;
+      max-width: 100%;
+      font-size: clamp(2.9rem, 14vw, 4.5rem);
+    }
+
+    .campaign-story .why .why__opening strong {
+      font-size: clamp(2.1rem, 10vw, 3rem);
+    }
+
+    .campaign-story .why .why__copy p + p {
+      margin-top: 1.1rem;
+      padding-top: 1.1rem;
+    }
+  }
+</style>

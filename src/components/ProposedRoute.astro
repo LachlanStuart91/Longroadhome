@@ -38,6 +38,7 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
       <p class="route__places">{campaign.startPlace}, WA <span aria-hidden="true">→</span> {campaign.finishPlace}, QLD</p>
       <p class="route__distance">{campaign.planningDistance}</p>
       <p class="route__note">{copy.note}</p>
+      <slot name="route-details" />
     </header>
     <figure class="route__figure">
       <div class="route__map">

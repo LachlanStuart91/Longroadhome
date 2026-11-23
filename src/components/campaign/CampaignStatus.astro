@@ -1,0 +1,73 @@
+---
+import { campaignPhase as phase } from '../../data/campaign-stories';
+---
+
+<aside class="campaign-status surface-dark" data-campaign-phase={phase.phase} aria-label="Campaign status">
+  <div class="wrap wrap--wide campaign-status__layout">
+    <p class="campaign-status__phase"><span>Right now</span><strong>{phase.label}</strong></p>
+    <p class="campaign-status__countdown">
+      <strong data-campaign-countdown>Planned start {phase.startLabel}</strong>
+      <time datetime={phase.startISO}>{phase.startLabel}</time>
+    </p>
+    <p class="campaign-status__message">{phase.message}</p>
+    <a href="#plan">See how the crossing works</a>
+  </div>
+</aside>
+
+<script>
+  const countdown = document.querySelector<HTMLElement>('[data-campaign-countdown]');
+  if (countdown) {
+    const start = new Date('2027-03-22T00:00:00+10:00');
+    const days = Math.max(0, Math.ceil((start.getTime() - Date.now()) / 86_400_000));
+    countdown.textContent = days === 1 ? '1 day until the planned start' : `${days.toLocaleString('en-AU')} days until the planned start`;
+  }
+</script>
+
+<style>
+  .campaign-status {
+    position: relative;
+    border-block: 1px solid rgba(248, 195, 2, .25);
+    background: var(--near);
+  }
+
+  .campaign-status__layout {
+    display: grid;
+    grid-template-columns: .7fr 1fr 1.25fr auto;
+    gap: 1.25rem 2rem;
+    align-items: center;
+    padding-block: 1.25rem;
+  }
+
+  .campaign-status p { margin: 0; }
+  .campaign-status__phase span,
+  .campaign-status__countdown time {
+    display: block;
+    color: var(--on-dark-2);
+    font: 600 .75rem/1.4 var(--font-support);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .campaign-status__phase strong,
+  .campaign-status__countdown strong {
+    display: block;
+    color: var(--road);
+    font: 600 1rem/1.35 var(--font-support);
+  }
+
+  .campaign-status__countdown time { margin-top: .2rem; letter-spacing: .08em; }
+  .campaign-status__message { color: var(--on-dark-2); font-size: .875rem; }
+  .campaign-status a { color: var(--gold); font-size: .875rem; font-weight: 600; text-underline-offset: .25em; white-space: nowrap; }
+
+  @media (max-width: 62rem) {
+    .campaign-status__layout { grid-template-columns: 1fr 1fr; }
+    .campaign-status__message { grid-column: 1 / 2; }
+    .campaign-status a { justify-self: end; }
+  }
+
+  @media (max-width: 38rem) {
+    .campaign-status__layout { grid-template-columns: 1fr; gap: 1rem; padding-block: 1.5rem; }
+    .campaign-status__message { grid-column: auto; }
+    .campaign-status a { justify-self: start; }
+  }
+</style>

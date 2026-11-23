@@ -1,0 +1,45 @@
+---
+import { why, links } from '../../data/campaign';
+import Photograph from '../Photograph.astro';
+---
+
+<section id="why" class="why surface-dark" aria-labelledby="why-title">
+  <div class="wrap wrap--wide why__layout">
+    <h2 id="why-title" class="editorial-title why-heading">
+      <span class="why-heading__line">Why I'm</span>
+      <span class="why-heading__line">running <em>home.</em></span>
+    </h2>
+    <p class="why__opening">{why.opening} <strong>{why.question}</strong></p>
+    <figure class="documentary">
+      <Photograph
+        photo="between-runs"
+        alt="Lachlan sitting beside the camper with his running shoes off."
+        sizes="(max-width: 47.5rem) calc(100vw - 2.5rem), (max-width: 68.75rem) calc(100vw - 5rem), (max-width: 86rem) 57vw, 46rem"
+      />
+    </figure>
+    <div class="why__copy">
+      <p>I grew up in Toowoomba. Brisbane has been home since 2014. It's where my wife and our young family are, and where I've built my business.</p>
+      <p>{why.body[1]}</p>
+      <p>I don't have it all worked out. What I've learned is to show up, stack small wins and lean on the people around me when it gets difficult.</p>
+      <p class="why__bridge">I'm testing what I'm capable of so more boys have the support to discover what they're capable of too.</p>
+      <a class="text-link" href={links.lachlanStuart}>More about my story <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why { padding-block: var(--editorial-space); }
+  .why__layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); column-gap: clamp(2.5rem, 5vw, 4.5rem); row-gap: 2.5rem; align-items: center; }
+  .why-heading__line { display: block; }
+  .why-heading em { color: var(--gold); font-style: normal; }
+  .why__copy p, .why__opening { color: var(--on-dark-2); }
+  .why__opening { margin: 0; font-size: 1.125rem; }
+  .why__opening strong { color: var(--road); font-weight: 600; }
+  .why__bridge { color: var(--road) !important; font-weight: 600; }
+  .why .text-link { margin-top: .75rem; }
+
+  @media (max-width: 68.75rem) {
+    .why__layout { grid-template-columns: 1fr; row-gap: 1.75rem; }
+    .why__copy { max-width: 42rem; }
+  }
+</style>

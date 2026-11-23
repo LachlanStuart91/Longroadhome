@@ -1,0 +1,403 @@
+---
+import { campaign, links } from '../../data/campaign';
+import FundraisingProgress from './FundraisingProgress.astro';
+import CapableOfMoreModal from './CapableOfMoreModal.astro';
+---
+
+<section
+  id="carry-the-mission"
+  class="final-call surface-dark"
+  aria-labelledby="final-call-title"
+  data-final-call
+>
+  <div class="wrap wrap--wide final-call__inner">
+    <div class="mission-route" aria-hidden="true">
+      <div class="mission-route__places">
+        <p><span>Start</span><strong>WA</strong></p>
+        <p><span>Finish</span><strong>QLD</strong></p>
+      </div>
+      <div class="mission-route__track">
+        <i class="mission-route__line"></i>
+        <i class="mission-route__point mission-route__point--start"></i>
+        <i class="mission-route__point mission-route__point--finish"></i>
+      </div>
+    </div>
+
+    <div class="final-call__layout">
+      <div class="final-call__story">
+        <p class="eyebrow">Carry the mission forward</p>
+        <h2 id="final-call-title">
+          <span class="final-call__line">You don't have to</span>
+          <span class="final-call__line">run it to</span>
+          <span class="final-call__line final-call__accent">carry it forward.</span>
+        </h2>
+        <p class="final-call__statement">Every kilometre can help a young man back himself.</p>
+      </div>
+
+      <aside class="final-call__action" aria-label="Support the campaign">
+        <FundraisingProgress />
+        <div class="final-call__rule"></div>
+        <p class="final-call__explanation">
+          Donations are completed on the campaign's Raisely page and go directly to {campaign.beneficiary}.
+        </p>
+        <a class="btn btn--gold" href={links.fundraising} data-analytics="final-donate">Donate to Top Blokes</a>
+        <p class="final-call__destination">You'll continue to Raisely to complete your donation.</p>
+        <div class="final-call__other-ways" aria-label="Other ways to get involved">
+          <p>Other ways to carry it forward</p>
+          <CapableOfMoreModal />
+          <a href="/partners">Partner with the campaign</a>
+          <a href="#follow">Get email updates</a>
+        </div>
+      </aside>
+    </div>
+
+    <p class="final-call__closing">
+      <span>The finish line is in Queensland.</span>
+      <strong>The impact can travel further.</strong>
+    </p>
+  </div>
+</section>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-final-call]').forEach(section => {
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      section.classList.add('is-visible');
+      return;
+    }
+
+    section.classList.add('final-call--motion');
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      section.classList.add('is-visible');
+      observer.disconnect();
+    }, { threshold: .24 });
+
+    observer.observe(section);
+  });
+</script>
+
+<style>
+  .final-call {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(4.75rem, 8vw, 8rem) clamp(3rem, 5vw, 4.5rem);
+    background:
+      radial-gradient(circle at 78% 47%, rgba(248, 195, 2, .2), transparent 24rem),
+      radial-gradient(circle at 22% 14%, rgba(84, 135, 30, .16), transparent 27rem),
+      linear-gradient(132deg, #020b04, var(--forest) 52%, #071708);
+  }
+
+  .final-call::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    opacity: .04;
+    background: repeating-linear-gradient(112deg, #fff 0 1px, transparent 1px 5px);
+  }
+
+  .final-call::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(248, 195, 2, .9), transparent);
+    box-shadow: 0 0 2.4rem rgba(248, 195, 2, .42);
+  }
+
+  .final-call__inner { position: relative; }
+
+  .mission-route {
+    margin-bottom: clamp(3.25rem, 6vw, 6rem);
+    padding-bottom: 1.05rem;
+    border-bottom: 1px solid rgba(230, 227, 218, .15);
+  }
+
+  .mission-route__places {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: end;
+  }
+
+  .mission-route__places p {
+    display: grid;
+    gap: .25rem;
+    margin: 0;
+  }
+
+  .mission-route__places p:last-child { text-align: right; }
+
+  .mission-route__places span {
+    color: var(--gold);
+    font: 600 .875rem/1.2 var(--font-support);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .mission-route__places strong {
+    color: var(--road);
+    font-size: .9rem;
+    font-weight: 600;
+  }
+
+  .mission-route__track {
+    position: relative;
+    height: 1rem;
+    margin-top: 1.15rem;
+  }
+
+  .mission-route__track::before,
+  .mission-route__line {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 1px;
+    content: '';
+  }
+
+  .mission-route__track::before { background: rgba(230, 227, 218, .25); }
+
+  .mission-route__line {
+    background: linear-gradient(90deg, var(--terrain), var(--gold));
+    box-shadow: 0 0 1rem rgba(248, 195, 2, .35);
+    transform-origin: left;
+  }
+
+  .mission-route__point {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    border-radius: 50%;
+    translate: -50% -50%;
+  }
+
+  .mission-route__point {
+    width: .65rem;
+    height: .65rem;
+    border: 2px solid var(--forest);
+    background: var(--road);
+    box-shadow: 0 0 0 1px rgba(230, 227, 218, .8);
+  }
+
+  .mission-route__point--start { left: 0; }
+
+  .mission-route__point--finish {
+    right: 0;
+    background: var(--gold);
+    translate: 50% -50%;
+    box-shadow: 0 0 0 1px var(--gold), 0 0 1rem rgba(248, 195, 2, .6);
+  }
+
+  .final-call__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(20rem, .75fr);
+    gap: clamp(3rem, 8vw, 9rem);
+    align-items: center;
+  }
+
+  .final-call__story { min-width: 0; }
+
+  .final-call h2 {
+    display: grid;
+    margin: 0;
+    color: var(--road);
+    font: 400 clamp(4rem, 5.6vw, 6.25rem)/.86 var(--font-display);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+  }
+
+  .final-call__accent { color: var(--gold); }
+
+  @media (min-width: 62.0625rem) {
+    .final-call__line { white-space: nowrap; }
+  }
+
+  .final-call__statement {
+    max-width: 28ch;
+    margin: 1.65rem 0 0;
+    color: var(--road);
+    font: 600 clamp(1.2rem, 2vw, 1.7rem)/1.35 var(--font-support);
+  }
+
+  .final-call__action {
+    position: relative;
+    padding: clamp(1.5rem, 3vw, 2.4rem);
+    border: 1px solid rgba(248, 195, 2, .7);
+    background: rgba(2, 7, 4, .78);
+    box-shadow: 1rem 1rem 0 rgba(248, 195, 2, .055), 0 2rem 5rem rgba(0, 0, 0, .22);
+    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+
+  .final-call__action::before,
+  .final-call__action::after {
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    content: '';
+    pointer-events: none;
+  }
+
+  .final-call__action::before {
+    top: -.2rem;
+    left: -.2rem;
+    border-top: .25rem solid var(--gold);
+    border-left: .25rem solid var(--gold);
+  }
+
+  .final-call__action::after {
+    right: -.2rem;
+    bottom: -.2rem;
+    border-right: .25rem solid var(--gold);
+    border-bottom: .25rem solid var(--gold);
+  }
+
+  .final-call__action:hover,
+  .final-call__action:focus-within {
+    border-color: var(--gold);
+    box-shadow: 1rem 1rem 0 rgba(248, 195, 2, .08), 0 2.4rem 5.5rem rgba(0, 0, 0, .3), 0 0 3rem rgba(248, 195, 2, .1);
+    transform: translateY(-.35rem);
+  }
+
+  .final-call__rule {
+    height: 1px;
+    margin: 1.5rem 0;
+    background: linear-gradient(90deg, var(--gold), rgba(248, 195, 2, .08));
+  }
+
+  .final-call__explanation {
+    margin: 0;
+    color: var(--on-dark-2);
+    font-size: .95rem;
+    line-height: 1.65;
+  }
+
+  .final-call__action .btn {
+    width: 100%;
+    margin-top: 1.4rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .final-call__destination {
+    margin: .8rem 0 0;
+    color: var(--on-dark-2);
+    font-size: .8rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .final-call__other-ways {
+    display: grid;
+    gap: .1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(230, 227, 218, .18);
+  }
+
+  .final-call__other-ways > p {
+    margin: 0 0 .35rem;
+    color: var(--gold);
+    font: 600 .8rem/1.3 var(--font-support);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .final-call__other-ways > a {
+    width: fit-content;
+    padding: .65rem 0;
+    color: var(--road);
+    font-size: .875rem;
+    font-weight: 600;
+    text-underline-offset: .25em;
+  }
+
+  .final-call__other-ways > a:hover { color: var(--gold); }
+
+  .final-call__closing {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+    margin: clamp(3.5rem, 6vw, 6rem) 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(230, 227, 218, .15);
+    color: var(--on-dark-2);
+    font: 600 .8rem/1.4 var(--font-support);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .final-call__closing strong { color: var(--gold); }
+
+  .final-call--motion .mission-route__line { transform: scaleX(0); }
+  .final-call--motion .mission-route__point { transform: scale(0); }
+  .final-call--motion .final-call__story,
+  .final-call--motion .final-call__action,
+  .final-call--motion .final-call__closing { opacity: 0; transform: translateY(1rem); }
+
+  .final-call--motion.is-visible .mission-route__line {
+    transition: transform 1.65s cubic-bezier(.22, .8, .2, 1) .25s;
+    transform: scaleX(1);
+  }
+
+  .final-call--motion.is-visible .mission-route__point {
+    transition: transform .3s ease .18s;
+    transform: scale(1);
+  }
+
+  .final-call--motion.is-visible .mission-route__point--finish { transition-delay: 1.78s; }
+
+  .final-call--motion.is-visible .final-call__story,
+  .final-call--motion.is-visible .final-call__action,
+  .final-call--motion.is-visible .final-call__closing {
+    opacity: 1;
+    transition: opacity .7s ease .55s, transform .7s ease .55s;
+    transform: translateY(0);
+  }
+
+  .final-call--motion.is-visible .final-call__action { transition-delay: .72s; }
+  .final-call--motion.is-visible .final-call__closing { transition-delay: .9s; }
+
+  @media (max-width: 62rem) {
+    .final-call__layout {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .final-call__story { max-width: 50rem; }
+    .final-call__action { max-width: 40rem; }
+  }
+
+  @media (max-width: 38rem) {
+    .final-call { padding-block: 4rem 3rem; }
+
+    .mission-route__places { grid-template-columns: 1fr 1fr; gap: .75rem 1rem; }
+    .mission-route__places strong { font-size: .82rem; }
+
+    .final-call h2 {
+      font-size: clamp(2.9rem, 14vw, 4.6rem);
+    }
+
+    .final-call__action { padding: 1.4rem; }
+    .final-call__closing {
+      display: grid;
+      gap: .55rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .final-call *,
+    .final-call *::before,
+    .final-call *::after {
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+</style>

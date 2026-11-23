@@ -1,0 +1,235 @@
+---
+import { Image } from 'astro:assets';
+import { campaignTeam } from '../../data/campaign-team';
+---
+
+<section id="team" class="team-draft surface-dark" aria-labelledby="team-draft-title">
+  <div class="wrap wrap--wide">
+    <header class="team-draft__intro">
+      <div>
+        <p class="eyebrow">The crew</p>
+        <h2 id="team-draft-title">No one crosses Australia alone.</h2>
+      </div>
+      <p>Five of us, Lachlan included. Meet the people carrying the physical, practical and personal weight of the journey.</p>
+    </header>
+
+    <div class="team-draft__grid" role="list" aria-label="Campaign crew">
+      {campaignTeam.map(member => (
+        <article class="crew-card" role="listitem" data-member={member.id} aria-labelledby={`crew-${member.id}`}>
+          <div
+            class="crew-card__portrait"
+            style={`--portrait-position:${member.cardPosition ?? '50% 50%'};--portrait-scale:${member.cardScale ?? 1}`}
+          >
+            <Image
+              src={member.cardPhoto ?? member.photo}
+              alt={member.cardPhotoAlt ?? member.photoAlt}
+              widths={[480, 800, 1080]}
+              sizes="(max-width: 47.5rem) calc(100vw - 2.5rem), (max-width: 64rem) 43vw, 420px"
+              format="webp"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="crew-card__body">
+            <p class="crew-card__role">{member.role}</p>
+            <h3 id={`crew-${member.id}`}>{member.name}</h3>
+            {member.roleDetail && <p class="crew-card__role-detail">{member.roleDetail}</p>}
+            <p class="crew-card__intro">{member.introduction}</p>
+            <a class="crew-card__link" href={member.profilePath} data-analytics="team-profile">
+              Meet {member.firstName}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="team-draft__waiting" aria-label="Two team members to be announced">
+      <div><span>The crew is still growing</span><strong>Two more team members will be announced.</strong></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .team-draft {
+    position: relative;
+    padding-block: clamp(4.5rem, 8vw, 8rem);
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 85% 18%, rgba(84, 135, 30, .2), transparent 25rem),
+      var(--forest);
+  }
+
+  .team-draft::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .03;
+    background: repeating-linear-gradient(112deg, #fff 0 1px, transparent 1px 5px);
+  }
+
+  .team-draft__intro {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr);
+    gap: 2rem 6rem;
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .team-draft h2 {
+    max-width: 13ch;
+    margin: 0;
+    font: 400 clamp(3.5rem, 6.8vw, 7rem)/.9 var(--font-display);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+  }
+
+  .team-draft__intro > p { color: var(--on-dark-2); }
+
+  .team-draft__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .crew-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    border: 1px solid rgba(230, 227, 218, .2);
+    background: rgba(2, 7, 4, .54);
+    box-shadow: 0 1.5rem 3.5rem rgba(0, 0, 0, .18);
+  }
+
+  .crew-card__portrait {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(248, 195, 2, .55);
+    background: #182c12;
+  }
+
+  .crew-card__portrait::before,
+  .crew-card__portrait::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    width: 1.65rem;
+    height: 1.65rem;
+    pointer-events: none;
+  }
+
+  .crew-card__portrait::before {
+    inset: 0 auto auto 0;
+    border-top: 3px solid var(--gold);
+    border-left: 3px solid var(--gold);
+  }
+
+  .crew-card__portrait::after {
+    inset: auto 0 0 auto;
+    border-right: 3px solid var(--gold);
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .crew-card__portrait :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--portrait-position);
+    transform: scale(var(--portrait-scale));
+    transform-origin: var(--portrait-position);
+  }
+  .crew-card__body { display: flex; flex: 1; flex-direction: column; padding: 1.4rem; }
+
+  .crew-card__role {
+    margin: 0 0 .4rem;
+    color: var(--gold);
+    font: 600 .75rem/1.4 var(--font-support);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+
+  .crew-card h3 {
+    margin: 0;
+    font: 600 clamp(1.55rem, 2.4vw, 2.2rem)/1.05 var(--font-support);
+  }
+
+  .crew-card__intro,
+  .crew-card__role-detail { color: var(--on-dark-2); font-size: 1rem; line-height: 1.6; }
+  .crew-card__role-detail { margin: .7rem 0 0; }
+  .crew-card__intro { margin: 1rem 0; }
+
+  .crew-card__link {
+    width: fit-content;
+    margin-top: auto;
+    min-height: 2.75rem;
+    align-items: center;
+    padding-block: .4rem;
+    color: var(--road);
+    font-size: 1rem;
+    font-weight: 600;
+    text-underline-offset: .28em;
+  }
+
+  .crew-card__link:hover { color: var(--gold); }
+
+  .team-draft__waiting {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .team-draft__waiting div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem;
+    border: 1px dashed rgba(230, 227, 218, .28);
+  }
+
+  .team-draft__waiting span {
+    color: var(--on-dark-2);
+    font: 600 .75rem/1.4 var(--font-support);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .team-draft__waiting strong { font-size: 1rem; }
+
+  @media (max-width: 64rem) {
+    .team-draft__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .crew-card:last-child {
+      grid-column: 1 / -1;
+      width: calc((100% - 1.25rem) / 2);
+      justify-self: center;
+    }
+  }
+
+  @media (max-width: 47.5rem) {
+    .team-draft { padding-block: 3.75rem; }
+    .team-draft__intro,
+    .team-draft__waiting { grid-template-columns: 1fr; }
+    .team-draft__grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: min(86vw, 22rem);
+      justify-content: start;
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      padding: .15rem var(--gutter) 1.25rem;
+      margin-inline: calc(var(--gutter) * -1);
+      scroll-padding-inline: var(--gutter);
+      scroll-snap-type: inline mandatory;
+      scrollbar-color: var(--gold) rgba(230, 227, 218, .14);
+    }
+    .crew-card,
+    .crew-card:last-child { grid-column: auto; width: auto; justify-self: stretch; scroll-snap-align: start; }
+    .team-draft h2 { font-size: clamp(3.35rem, 17vw, 5.25rem); }
+  }
+</style>

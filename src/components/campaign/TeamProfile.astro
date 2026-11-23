@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import type { CampaignTeamMember } from '../../data/campaign-team';
+
+interface Props {
+  member: CampaignTeamMember;
+  previous: CampaignTeamMember;
+  next: CampaignTeamMember;
+}
+
+const { member, previous, next } = Astro.props;
+const sectionId = (heading: string) => heading
+  .toLowerCase()
+  .normalize('NFKD')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/(^-|-$)/g, '');
+---
+
+<article class="profile-draft">
+  <header class="profile-hero surface-dark">
+    <div class="wrap wrap--wide">
+      <nav class="profile-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">The Long Road Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#team">The crew</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{member.name}</span>
+      </nav>
+
+      <div class="profile-hero__layout">
+        <div class="profile-hero__portrait">
+          <Image
+            src={member.photo}
+            alt={member.photoAlt}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 56.25rem) calc(100vw - 2.5rem), 42vw"
+            format="webp"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <div class="profile-hero__copy">
+          <p class="eyebrow">{member.role}</p>
+          <h1>{member.name}</h1>
+          {member.roleDetail && <p class="profile-hero__role-detail">{member.roleDetail}</p>}
+          {member.officialTitle && <p class="profile-hero__official">Official title: {member.officialTitle}</p>}
+          <p class="profile-hero__introduction">{member.introduction}</p>
+
+          {member.socials.length > 0 && (
+            <ul class="profile-socials" role="list" aria-label={`${member.name}'s professional links`}>
+              {member.socials.map(social => (
+                <li><a href={social.url} target="_blank" rel="noopener noreferrer">{social.label}</a></li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="profile-story surface-light" aria-labelledby="profile-story-title">
+    <div class="wrap profile-story__layout">
+      <aside>
+        <p class="eyebrow">In their own words</p>
+        <h2 id="profile-story-title">The person behind the role.</h2>
+      </aside>
+      <div class="profile-story__chapters">
+        {member.story.map(section => (
+          <section aria-labelledby={`${member.id}-${sectionId(section.heading)}`}>
+            <h3 id={`${member.id}-${sectionId(section.heading)}`}>{section.heading}</h3>
+            {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+          </section>
+        ))}
+      </div>
+
+      {member.detailPhoto && (
+        <figure class="profile-detail-photo">
+          <Image
+            src={member.detailPhoto}
+            alt={member.detailPhotoAlt ?? ''}
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 56.25rem) calc(100vw - 2.5rem), 60rem"
+            format="webp"
+            loading="lazy"
+            decoding="async"
+          />
+          {member.detailCaption && <figcaption>{member.detailCaption}</figcaption>}
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <nav class="profile-next surface-dark" aria-label="Team profiles">
+    <div class="wrap profile-next__layout">
+      <a href={previous.profilePath}>
+        <span>Previous crew profile</span>
+        <strong>{previous.name}</strong>
+      </a>
+      <a class="profile-next__team" href="/#team">Back to the crew</a>
+      <a class="profile-next__next" href={next.profilePath}>
+        <span>Next crew profile</span>
+        <strong>{next.name}</strong>
+      </a>
+    </div>
+  </nav>
+</article>
+
+<style>
+  .profile-hero {
+    padding-block: 2rem clamp(4.5rem, 8vw, 8rem);
+    background:
+      radial-gradient(circle at 78% 18%, rgba(84, 135, 30, .2), transparent 26rem),
+      var(--forest);
+  }
+
+  .profile-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem .65rem;
+    margin-bottom: 2.25rem;
+    color: var(--on-dark-2);
+    font-size: .875rem;
+  }
+
+  .profile-breadcrumb a { color: var(--road); text-underline-offset: .22em; }
+
+  .profile-hero__layout {
+    display: grid;
+    grid-template-columns: minmax(18rem, .92fr) minmax(0, 1.08fr);
+    gap: clamp(2.5rem, 7vw, 7rem);
+    align-items: center;
+  }
+
+  .profile-hero__portrait {
+    position: relative;
+    border: 1px solid rgba(248, 195, 2, .66);
+    box-shadow: 0 2rem 5rem rgba(0, 0, 0, .28), 0 0 3rem rgba(248, 195, 2, .08);
+  }
+
+  .profile-hero__portrait::before,
+  .profile-hero__portrait::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    width: 2rem;
+    height: 2rem;
+    pointer-events: none;
+  }
+
+  .profile-hero__portrait::before { inset: -.2rem auto auto -.2rem; border-top: .25rem solid var(--gold); border-left: .25rem solid var(--gold); }
+  .profile-hero__portrait::after { inset: auto -.2rem -.2rem auto; border-right: .25rem solid var(--gold); border-bottom: .25rem solid var(--gold); }
+  .profile-hero__portrait :global(img) { width: 100%; height: auto; }
+
+  .profile-hero h1 {
+    max-width: 10ch;
+    margin: 0;
+    font: 400 clamp(4.5rem, 8vw, 8.5rem)/.86 var(--font-display);
+    letter-spacing: -.015em;
+    text-transform: uppercase;
+  }
+
+  .profile-hero__role-detail { margin-top: 1.5rem; color: var(--road); font: 600 1rem/1.5 var(--font-support); }
+  .profile-hero__official { color: var(--gold); font-size: .875rem; font-weight: 600; }
+  .profile-hero__introduction { margin-top: 1.75rem; color: var(--on-dark-2); font-size: 1.125rem; }
+
+  .profile-socials { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+  .profile-socials a { color: var(--road); font-size: .875rem; font-weight: 600; text-underline-offset: .25em; }
+
+  .profile-story { padding-block: clamp(4.5rem, 8vw, 8rem); background: #f4f2eb; }
+  .profile-story__layout { display: grid; grid-template-columns: minmax(15rem, .7fr) minmax(0, 1.3fr); gap: 3rem 7rem; }
+  .profile-story aside { position: sticky; top: 7rem; align-self: start; }
+  .profile-story h2 { max-width: 10ch; margin: 0; font: 400 clamp(3.5rem, 5.8vw, 6rem)/.9 var(--font-display); text-transform: uppercase; }
+  .profile-story__chapters section + section { margin-top: 3rem; padding-top: 3rem; border-top: 1px solid rgba(2, 7, 4, .18); }
+  .profile-story__chapters h3 { margin: 0 0 1rem; font: 600 clamp(1.5rem, 2.5vw, 2rem)/1.15 var(--font-support); }
+  .profile-story__chapters p { color: var(--on-light-2); }
+  .profile-detail-photo { grid-column: 1 / -1; margin: 1rem 0 0; border: 1px solid rgba(2, 7, 4, .2); }
+  .profile-detail-photo :global(img) { width: 100%; height: auto; }
+  .profile-detail-photo figcaption { padding: .75rem 1rem; color: var(--on-light-2); font-size: .875rem; }
+
+  .profile-next { padding-block: 2.5rem; background: var(--near); }
+  .profile-next__layout { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; }
+  .profile-next a { color: var(--road); text-decoration: none; }
+  .profile-next a:hover { color: var(--gold); }
+  .profile-next a span { display: block; color: var(--on-dark-2); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+  .profile-next a strong { display: block; margin-top: .3rem; font: 600 1.15rem/1.2 var(--font-support); }
+  .profile-next__next { text-align: right; }
+  .profile-next__team { font-size: .875rem; font-weight: 600; text-decoration: underline !important; text-underline-offset: .25em; }
+
+  @media (max-width: 56.25rem) {
+    .profile-hero__layout,
+    .profile-story__layout { grid-template-columns: 1fr; }
+    .profile-story aside { position: static; }
+  }
+
+  @media (max-width: 38rem) {
+    .profile-hero h1 { font-size: clamp(4rem, 22vw, 6rem); }
+    .profile-next__layout { grid-template-columns: 1fr 1fr; }
+    .profile-next__team { grid-column: 1 / -1; grid-row: 1; }
+  }
+</style>
