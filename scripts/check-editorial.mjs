@@ -123,6 +123,8 @@ assert(home.includes('route-map-description') && home.includes('route-elevation-
 assert(home.includes('data-route-distance') && home.includes('Explore the route'), 'Elevation uses a labelled native control');
 assert(!home.includes('cdn.jsdelivr.net') && !home.includes('fonts.googleapis.com'), 'Route preview adds no rendering service');
 assert(home.includes('data-campaign-progress') && home.includes('data-progress-bar'), 'Fundraising progress is published');
+assert.equal((home.match(/<[^>]+data-campaign-progress(?:\s|>)/g) || []).length, 1, 'Fundraising progress selector has one owning element');
+assert(home.includes('data-campaign-reading-progress'), 'Reading progress uses a separate selector');
 assert(home.includes('data-progress-meter hidden') && home.includes('data-progress-percentage'), 'Progress waits for a verified total');
 assert(/58 marathons\.<\/span><span[^>]*>58 states\.<\/span><span[^>]*>58 days\./.test(home), 'Approved track-record headline is retained');
 assert(home.includes('Name (optional)') && home.includes('Name, optional'), 'Newsletter name is explicitly optional');
