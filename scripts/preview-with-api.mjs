@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { Readable } from 'node:stream';
 import api from '../api/fundraising.js';
+import journal from '../api/latest-episode.js';
 
 const port = Number(process.env.PREVIEW_API_PORT ?? 4322);
 const astroPort = Number(process.env.PREVIEW_ASTRO_PORT ?? 4321);
@@ -16,8 +17,9 @@ createServer(async (req, res) => {
       res.end();
       return;
     }
-    const response = url.pathname === '/api/fundraising'
-      ? await api.fetch(new Request(url, { method: req.method }))
+    const handler = { '/api/fundraising': api, '/api/latest-episode': journal }[url.pathname];
+    const response = handler
+      ? await handler.fetch(new Request(url, { method: req.method }))
       : await fetch(`http://127.0.0.1:${astroPort}${url.pathname}${url.search}`, { method: req.method, redirect: 'manual' });
     const headers = Object.fromEntries(response.headers);
     // Node fetch decodes compressed upstream bodies before exposing the stream.
@@ -30,4 +32,4 @@ createServer(async (req, res) => {
     res.writeHead(502);
     res.end(`Preview unavailable. Start Astro preview on port ${astroPort}.`);
   }
-}).listen(port, '127.0.0.1', () => console.log(`Site and public fundraising API: http://127.0.0.1:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`Site and campaign APIs: http://127.0.0.1:${port}`));

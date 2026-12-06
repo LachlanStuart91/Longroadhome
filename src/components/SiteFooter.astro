@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import wordmark from '../images/wordmark-long-road-home.png';
 import { links, campaign, topBlokes, ui } from '../data/campaign';
+import { channelUrl } from '../../lib/road-journal.js';
 ---
 <footer class="footer surface-dark">
   <div class="wrap footer__main">
@@ -34,6 +35,7 @@ import { links, campaign, topBlokes, ui } from '../data/campaign';
           <li><a href={links.statesOfMind} rel="noopener">States of Mind</a></li>
           <li><a href={links.topBlokes} rel="noopener">Top Blokes Foundation</a></li>
           <li><a href={links.instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden">, {ui.newTab}</span></a></li>
+          <li><a href={channelUrl}>YouTube</a></li>
           <li><a href={links.strava} target="_blank" rel="noopener noreferrer">View on Strava<span class="visually-hidden">, {ui.newTab}</span></a></li>
         </ul>
       </nav>

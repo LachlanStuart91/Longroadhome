@@ -13,6 +13,8 @@ import TopBlokes from '../components/campaign/TopBlokes.astro';
 import TrackRecord from '../components/campaign/TrackRecord.astro';
 import Team from '../components/campaign/Team.astro';
 import Partners from '../components/campaign/Partners.astro';
+import RoadJournal from '../components/campaign/RoadJournal.astro';
+import { channelUrl } from '../../lib/road-journal.js';
 import Follow from '../components/Follow.astro';
 
 import { meta, campaign, links } from '../data/campaign';
@@ -43,7 +45,7 @@ const identitySchema = {
       '@id': personId,
       name: campaign.participant,
       url: links.lachlanStuart,
-      sameAs: [links.lachlanStuart, links.instagram],
+      sameAs: [links.lachlanStuart, links.instagram, channelUrl],
     },
   ],
 };
@@ -64,6 +66,7 @@ const identitySchema = {
     <ProposedRoute>
       <RouteStops slot="route-details" />
     </ProposedRoute>
+    <RoadJournal />
     <TrackRecord />
     <Team />
     <Partners />

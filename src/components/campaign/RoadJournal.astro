@@ -1,0 +1,127 @@
+---
+import { channelUrl, featuredEpisode, playlistId, playlistUrl } from '../../../lib/road-journal.js';
+const watchUrl = `https://www.youtube.com/watch?v=${featuredEpisode.id}&list=${playlistId}`;
+const dateFormat = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Brisbane', day: 'numeric', month: 'short', year: 'numeric' });
+---
+<section id="road-journal" class="journal surface-dark" aria-labelledby="journal-title" data-journal>
+  <div class="wrap journal__layout">
+    <header>
+      <p class="eyebrow">On YouTube</p>
+      <h2 id="journal-title">The road<br /><em>journal.</em></h2>
+      <p class="journal__intro">Come training with me. Meet the crew. See what it takes to get to the start line and run across Australia.</p>
+      <div class="journal__links">
+        <a class="journal__subscribe" href={channelUrl + '?sub_confirmation=1'}>Subscribe on YouTube</a>
+        <a class="journal__playlist" href={playlistUrl}>See all episodes</a>
+      </div>
+    </header>
+    <figure>
+      <div class="journal__stage" data-stage>
+        <a class="journal__poster" data-play href={watchUrl} aria-label={`Play ${featuredEpisode.title}`}>
+          <img data-thumb src={`https://i.ytimg.com/vi/${featuredEpisode.id}/maxresdefault.jpg`} alt="" width="1280" height="720" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+          <span class="journal__play"><i aria-hidden="true"></i> Play episode</span>
+        </a>
+      </div>
+      <figcaption>
+        <div class="journal__meta"><span data-episode-label>Featured episode</span><time data-date datetime={featuredEpisode.published}>{dateFormat.format(new Date(featuredEpisode.published))}</time></div>
+        <h3><a data-watch href={watchUrl}>{featuredEpisode.title}</a></h3>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import { featuredEpisode, playlistId } from '../../../lib/road-journal.js';
+  const root = document.querySelector<HTMLElement>('[data-journal]');
+  if (root) {
+    const play = root.querySelector<HTMLAnchorElement>('[data-play]')!;
+    const watch = root.querySelector<HTMLAnchorElement>('[data-watch]')!;
+    const thumb = root.querySelector<HTMLImageElement>('[data-thumb]')!;
+    const date = root.querySelector<HTMLTimeElement>('[data-date]')!;
+    const label = root.querySelector<HTMLElement>('[data-episode-label]')!;
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    let current = featuredEpisode;
+    let playing = false;
+    let checking = false;
+    let checkedAt = 0;
+    thumb.addEventListener('error', () => {
+      if (thumb.src.endsWith('/maxresdefault.jpg')) thumb.src = `https://i.ytimg.com/vi/${current.id}/hqdefault.jpg`;
+    });
+    const refresh = async () => {
+      if (playing || checking || document.hidden || Date.now() - checkedAt < 600_000) return;
+      checking = true;
+      checkedAt = Date.now();
+      try {
+        const response = await fetch('/api/latest-episode', { signal: AbortSignal.timeout(9000) });
+        if (!response.ok) throw new Error('Episode unavailable');
+        const { episode, complete } = await response.json();
+        if (playing || !episode || !/^[\w-]{11}$/.test(episode.id) || !episode.title || !Number.isFinite(Date.parse(episode.published))) return;
+        if (current.id !== episode.id) thumb.src = `https://i.ytimg.com/vi/${episode.id}/maxresdefault.jpg`;
+        current = episode;
+        watch.href = play.href = `https://www.youtube.com/watch?v=${current.id}&list=${playlistId}`;
+        watch.textContent = current.title;
+        play.setAttribute('aria-label', 'Play ' + current.title);
+        date.dateTime = current.published;
+        date.textContent = new Date(current.published).toLocaleDateString('en-AU', { timeZone: 'Australia/Brisbane', day: 'numeric', month: 'short', year: 'numeric' });
+        label.textContent = complete ? 'Latest episode' : 'From the playlist';
+      } catch {
+        label.textContent = 'Featured episode';
+      } finally { checking = false; }
+    };
+    void refresh();
+    document.addEventListener('visibilitychange', refresh);
+    window.setInterval(refresh, 600_000);
+
+    play.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      playing = true;
+      const player = document.createElement('iframe');
+      player.title = current.title;
+      player.src = `https://www.youtube-nocookie.com/embed/${current.id}?autoplay=1&playsinline=1&rel=0`;
+      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      stage.replaceChildren(player);
+      player.focus();
+    });
+  }
+</script>
+
+<style>
+  .journal { background: #0b2115; color: var(--road); padding-block: clamp(3rem, 5.5vw, 5.75rem); border-block: 1px solid #384a35; }
+  .journal__layout { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.35fr); gap: clamp(2rem,6vw,6rem); align-items: center; }
+  .eyebrow { color: var(--gold); margin: 0 0 .8rem; }
+  h2 { margin: 0; font: 400 clamp(4.25rem,6.1vw,6.6rem)/.88 var(--font-display); text-transform: uppercase; }
+  h2 em { color: var(--gold); font-style: normal; }
+  .journal__intro { color: #d7ddd2; max-width: 32ch; line-height: 1.6; margin: 1.15rem 0 1.35rem; }
+  .journal__links { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.15rem; }
+  .journal__links a { min-height: 44px; display: inline-flex; align-items: center; }
+  .journal__subscribe { background: var(--gold); color: var(--near); text-transform: uppercase; text-decoration: none; font: 600 .9rem/1.2 var(--font-support); letter-spacing: .07em; padding: .8rem 1rem; border-radius: 2px; }
+  .journal__subscribe:hover { background: #ffe180; }
+  .journal__playlist { color: var(--road); font-size: .91rem; font-weight: 600; text-underline-offset: .25em; }
+  figure { margin: 0; min-width: 0; }
+  .journal__stage { position: relative; width: 100%; aspect-ratio: 16/9; background: #142d20; }
+  .journal__stage:has(iframe) { min-height: 200px; }
+  .journal__stage::before { content: ''; position: absolute; inset: -3px auto auto -3px; width: 1.65rem; height: 1.65rem; border-top: 4px solid var(--gold); border-left: 4px solid var(--gold); pointer-events: none; z-index: 1; }
+  .journal__poster, .journal__stage :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border: 0; }
+  .journal__poster { overflow: hidden; }
+  .journal__poster img { width: 100%; height: 100%; object-fit: cover; }
+  .journal__play { position: absolute; bottom: .9rem; left: .9rem; display: inline-flex; align-items: center; gap: .65rem; background: #08170f; color: #fff; padding: .65rem .85rem; font: 600 .9rem var(--font-support); letter-spacing: .045em; }
+  .journal__play i { border-block: .37rem solid transparent; border-left: .59rem solid var(--gold); }
+  .journal__poster:hover .journal__play { background: var(--gold); color: var(--near); }
+  .journal__poster:hover i { border-left-color: var(--near); }
+  .journal__meta { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font: 600 .75rem/1.4 var(--font-support); letter-spacing: .11em; text-transform: uppercase; color: var(--gold); }
+  time { color: #bdccbc; }
+  figcaption { padding-top: .9rem; }
+  h3 { margin: .35rem 0 0; max-width: 45ch; font: 600 clamp(1.1rem,1.65vw,1.5rem)/1.32 var(--font-support); }
+  h3 a { color: var(--road); text-decoration: none; }
+  h3 a:hover, .journal__playlist:hover { color: var(--gold); }
+  h3 a:hover { text-decoration: underline; text-underline-offset: .15em; }
+  @media (max-width: 49rem) {
+    .journal__layout { grid-template-columns: 1fr; gap: 1.6rem; }
+    h2 { font-size: clamp(3rem,10.5vw,4.2rem); }
+    h2 br { display: none; }
+    h2 em::before { content: ' '; }
+    .journal__intro { max-width: 52ch; margin: .75rem 0 1rem; }
+  }
+</style>

@@ -43,7 +43,7 @@ Use Astro's dev or preview server, not Python's plain HTTP server. The public
 links use clean URLs such as `/capable-of-more`, while the static build contains
 `.html` files. Astro preview and Vercel resolve these correctly; Python's server
 does not. Use `npm run preview -- --host 127.0.0.1 --port 4321` for the built site.
-To include the fundraising endpoint, also run `node scripts/preview-with-api.mjs`
+To include the fundraising and road journal endpoints, also run `node scripts/preview-with-api.mjs`
 and open `http://127.0.0.1:4322`. Plain Astro preview does not run Vercel functions.
 
 ## Fundraising total
@@ -63,6 +63,13 @@ The progress bar caps at 100% while the amount can exceed the goal.
 
 `npm run check:fundraising` covers identity/amount validation, zero and over-goal
 totals, cache headers, upstream/network failures, HEAD and rejected write methods.
+
+## YouTube road journal
+
+The road journal checks the public YouTube playlist by video publication date. The endpoint
+has a ten-minute shared cache. For playlists of 15 or more videos, set the server-only
+`YOUTUBE_DATA_API_KEY` (YouTube Data API v3) to enable selection across every page.
+If only the capped public feed is available, the card uses “From the playlist”.
 
 ## Structure
 
