@@ -2,7 +2,6 @@
 import VideoMessage from '../VideoMessage.astro';
 import RouteMapDepth from './RouteMapDepth.astro';
 import RouteElevation from './RouteElevation.astro';
-import WhyStoryLayout from './WhyStoryLayout.astro';
 ---
 
 <section
@@ -23,7 +22,7 @@ import WhyStoryLayout from './WhyStoryLayout.astro';
         Scarborough Beach, Western Australia to Scarborough Beach, Queensland.
       </p>
       <p class="story-draft__body" data-route-reveal>
-        The support vehicle carries the crew. I cover the distance on foot. The final route and exact endpoints are still being settled.
+        The support vehicle carries the crew. I cover the distance on foot.
       </p>
     </div>
 
@@ -41,7 +40,6 @@ import WhyStoryLayout from './WhyStoryLayout.astro';
 
 <RouteMapDepth />
 <RouteElevation />
-<WhyStoryLayout />
 
 <script>
   const routeStories = document.querySelectorAll<HTMLElement>('[data-route-story]');

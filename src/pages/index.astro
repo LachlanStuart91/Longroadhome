@@ -19,9 +19,9 @@ import FinalCall from '../components/campaign/FinalCall.astro';
 import { meta, campaign, links } from '../data/campaign';
 
 const storyNavigation = [
-  { label: 'The run', href: '#the-run' },
+  { label: 'The run', href: '#hero' },
   { label: 'Why it matters', href: '#why' },
-  { label: 'The plan', href: '#plan' },
+  { label: 'The route', href: '#proposed-route' },
   { label: 'The crew', href: '#team' },
   { label: 'Get involved', href: '#carry-the-mission' },
 ] as const;
@@ -55,11 +55,12 @@ const identitySchema = {
   <ReadingProgress />
   <CampaignExperience />
   <div class="campaign-story" data-campaign-story>
-    <HeroJourney messageVariant="odometer-pledge" />
-    <CampaignStatus />
-    <JourneyStory />
+    <HeroJourney />
     <Why />
     <TopBlokes />
+    <Follow />
+    <CampaignStatus />
+    <JourneyStory />
     <CampaignPlan />
     <ProposedRoute>
       <RouteStops slot="route-details" />
@@ -68,7 +69,6 @@ const identitySchema = {
     <Team />
     <Partners />
     <FinalCall />
-    <Follow />
   </div>
 </Base>
 
@@ -133,11 +133,7 @@ const identitySchema = {
     box-shadow: 0 0 1.6rem var(--campaign-glow);
   }
 
-  .campaign-story .why {
-    background:
-      radial-gradient(circle at 76% 32%, rgba(84, 135, 30, .18), transparent 28rem),
-      var(--forest);
-  }
+  .campaign-story .why { background: #f4f2eb; color: var(--near); }
 
   .campaign-story .why h2,
   .campaign-story .track h2 {

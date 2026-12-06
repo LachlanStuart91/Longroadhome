@@ -29,7 +29,7 @@ for (const page of ['index', 'capable-of-more']) {
   // The campaign story homepage intentionally reuses the approved source set
   // across the hero, crossing, why and track-record chapters. Count instances,
   // then validate every instance against the complete responsive source set.
-  assert.equal(images.length, page === 'index' ? 6 : 1);
+  assert.equal(images.length, page === 'index' ? 2 : 1);
   for (const tag of images) {
     const name = Object.keys(photographs).find(name => tag.includes(`/web/${name}-`));
     assert(name);
@@ -37,7 +37,12 @@ for (const page of ['index', 'capable-of-more']) {
     assert(/sizes="[^"]+"/.test(tag), `${page}: responsive slot sizes`);
     assert(/width="\d+" height="\d+"/.test(tag), `${page}: reserve natural aspect ratio`);
   }
-  assert.equal(images.filter(tag => tag.includes('loading="eager"') && tag.includes('fetchpriority="high"')).length, 1);
+  const highPriority = [...html.matchAll(/<img\b[^>]+>/g)].map(match => match[0])
+    .filter(tag => tag.includes('loading="eager"') && tag.includes('fetchpriority="high"'));
+  assert.equal(highPriority.length, 1, page + ': one priority photograph');
+  if (page === 'index') {
+    assert(highPriority[0].includes('hero-lachlan-stuart-brisbane') && highPriority[0].includes('srcset='), 'Opening uses the responsive Brisbane portrait');
+  }
   const woodlandSource = page === 'index'
     ? await readFile('src/components/campaign/HeroJourney.astro', 'utf8')
     : html;

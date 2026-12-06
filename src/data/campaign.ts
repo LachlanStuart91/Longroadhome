@@ -18,9 +18,9 @@ export const isPending = <T>(value: T | Pending): value is Pending =>
 /* ---------------------------------------------------------------- campaign */
 
 const planningQualifier = 'Approximately';
-const planningMetric = '4,426 km';
-const planningDistance = `${planningQualifier} ${planningMetric} (provisional)`;
-const routeStatus = 'The route, distance and exact start and finish points are still being finalised.';
+const planningMetric = '4,380 km';
+const planningDistance = `${planningQualifier} ${planningMetric}`;
+const routeStatus = 'Town stops and arrival times will be shared as they are confirmed.';
 const dailyGoalQualifier = 'Goal';
 const dailyGoalMetric = '100 km a day';
 
@@ -34,7 +34,7 @@ export const campaign = {
   participant: 'Lachlan Stuart',
   headline: "I'm running home across Australia.",
   supporting:
-    `In March 2027, I'm running approximately ${planningMetric} (provisional) from ${startPlace}, ${startRegion} to ${finishPlace}, ${finishRegion}, to raise $500,000 for Top Blokes Foundation.`,
+    `In March 2027, I'm running approximately ${planningMetric} from ${startPlace}, ${startRegion} to ${finishPlace}, ${finishRegion}, to raise $500,000 for Top Blokes Foundation.`,
   startPlace,
   startRegion,
   finishPlace,
@@ -61,11 +61,6 @@ export const campaign = {
   plannedStart: '22 March 2027',
   fundraisingTarget: '$500,000',
   beneficiary: 'Top Blokes Foundation',
-  /** A GPX overview is approved for the site; it is not a final navigational course. */
-  detailedRoute: pending('The GPX overview is proposed. Detailed route and exact endpoints remain subject to change.'),
-  exactEndpoints: pending(
-    'Exact start and finish points at Scarborough Beach in Western Australia and Queensland are not yet confirmed.',
-  ),
 } as const;
 
 /* ------------------------------------------------------------------- event */
@@ -119,7 +114,7 @@ export const event = {
 
 export const hero = {
   purpose:
-    'I’m running across Australia so more boys have someone who believes in them and the chance to discover what they’re capable of.',
+    'I’m running across Australia so more boys can get the kind of support someone once gave me.',
   fundraising:
     `That’s why I’m raising ${campaign.fundraisingTarget} for the ${campaign.beneficiary}.`,
   connectorActive: 'It starts with lunch in Brisbane on 22 October 2026.',
@@ -167,22 +162,17 @@ export const challenge = {
   heading: 'Coast to coast, on foot',
   body: [
     `I'll start in ${startPlace}, ${startRegion} and finish in ${finishPlace}, ${finishRegion}. ${planningDistance}, with a goal of ${dailyGoalMetric} and no rest days planned.`,
-    `There will be a support crew and vehicle. ${routeStatus} I'll share those once they're settled.`,
+    `There will be a support crew and vehicle. ${routeStatus}`,
   ],
-  /**
-   * On 27 October 2026, the owner requested the supplied GPX preview be added
-   * to the website. It must remain labelled as proposed, not a final course.
-   * Do not publish an intermediate town list or infer a duration or finish date.
-   */
 } as const;
 
 export const proposedRoute = {
-  eyebrow: 'Proposed route',
+  eyebrow: 'The route',
   heading: 'Across Australia.',
   headingAccent: 'On foot.',
-  note: 'Route and exact endpoints subject to change.',
+  note: 'The map follows my course from the west coast to the east coast.',
   elevationHeading: 'The ups and downs.',
-  elevationDescription: 'Elevation along the proposed route',
+  elevationDescription: 'Elevation along the route',
   elevationNote: 'Elevation is estimated from the route file. This overview is not for navigation.',
   exploreLabel: 'Explore the route',
   sourceLabel: 'Coastline: Natural Earth',
@@ -236,7 +226,7 @@ export const capableOfMore = {
     eyebrow: 'Where it starts',
     heading: 'The Long Road Home',
     body:
-      `In March 2027, I’m running approximately ${planningMetric} (provisional) from ${startPlace}, ${startRegion} to ${finishPlace}, ${finishRegion}, with the goal of raising ${campaign.fundraisingTarget} for ${campaign.beneficiary}. ${routeStatus}`,
+      `In March 2027, I’m running approximately ${planningMetric} from ${startPlace}, ${startRegion} to ${finishPlace}, ${finishRegion}, with the goal of raising ${campaign.fundraisingTarget} for ${campaign.beneficiary}. ${routeStatus}`,
     invitation: "That’s my challenge. I’m asking you to find yours.",
   },
   impactHeading: 'Do something hard. Help a young man back himself.',
@@ -535,7 +525,7 @@ export const meta = {
    * approved file is published byte for byte. Dimensions are declared because
    * several platforms use them before they have fetched the file.
    */
-  socialImage: '/social-card-the-long-road-home.png',
+  socialImage: '/social-card-the-long-road-home.png?v=4380',
   socialImageType: 'image/png',
   socialImageWidth: '1200',
   socialImageHeight: '630',

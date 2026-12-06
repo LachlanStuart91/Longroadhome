@@ -1,20 +1,7 @@
 ---
-import { geoConicConformal, geoPath } from 'd3-geo';
-import type { Feature, MultiPolygon, LineString } from 'geojson';
 import { campaign, proposedRoute as copy } from '../data/campaign';
 import route from '../data/proposed-route.json';
-import coastline from '../data/australia-coastline.json';
-
-// Projection happens only at build time. The page needs no map service, tiles,
-// remote fonts or D3 runtime, and does not expose a downloadable GPX.
-const mapWidth = 1000, mapHeight = 780;
-const land = coastline.feature as Feature<MultiPolygon>;
-const projection = geoConicConformal().parallels([-18, -36]).rotate([-134, 0])
-  .fitExtent([[20, 28], [980, 752]], land);
-const path = geoPath(projection).digits(2);
-const project = (lon: number, lat: number) => projection([lon, lat])!;
-const start = project(...route.route.coordinates[0] as [number, number]);
-const finish = project(...route.route.coordinates.at(-1)! as [number, number]);
+import { mapWidth, mapHeight, project, start, finish, landPath, coursePath } from '../lib/route-map';
 const distance = route.stats.distanceKm;
 const minElevation = Math.min(-10, route.stats.minimumElevation - 10);
 const maxElevation = Math.ceil((route.stats.maximumElevation + 30) / 100) * 100;
@@ -35,18 +22,19 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
     <header class="route__intro">
       <p class="eyebrow">{copy.eyebrow}</p>
       <h2 id="route-title" class="display">{copy.heading}<br /><span>{copy.headingAccent}</span></h2>
-      <p class="route__places">{campaign.startPlace}, WA <span aria-hidden="true">→</span> {campaign.finishPlace}, QLD</p>
+      <dl class="route__places">
+        <div><dt>From</dt><dd>{campaign.startPlace}, WA</dd></div>
+        <div><dt>To</dt><dd>{campaign.finishPlace}, QLD</dd></div>
+      </dl>
       <p class="route__distance">{campaign.planningDistance}</p>
-      <p class="route__note">{copy.note}</p>
-      <slot name="route-details" />
     </header>
     <figure class="route__figure">
       <div class="route__map">
         <svg viewBox={`0 0 ${mapWidth} ${mapHeight}`} role="img" aria-labelledby="route-map-title route-map-description">
-          <title id="route-map-title">Proposed route from {campaign.start} to {campaign.finish}</title>
-          <desc id="route-map-description">Overview based on the supplied GPX. The route and exact start and finish points remain subject to change. Not for navigation.</desc>
-          <path class="route__land" d={path(land)!} />
-          <path class="route__line" d={path(route.route as LineString)!} />
+          <title id="route-map-title">Running route from {campaign.start} to {campaign.finish}</title>
+          <desc id="route-map-description">The gold line follows Lachie’s confirmed course from west to east. Overview only.</desc>
+          <path class="route__land" d={landPath} />
+          <path class="route__line" d={coursePath} />
         </svg>
         <span class="route__pin route__pin--start" style={markerStyle(start)} aria-hidden="true"></span>
         <span class="route__place route__place--start" style={markerStyle(start)} aria-hidden="true"><strong>{campaign.startPlace}</strong><span>{campaign.startRegion}</span></span>
@@ -54,8 +42,9 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
         <span class="route__place route__place--finish" style={markerStyle(finish)} aria-hidden="true"><strong>{campaign.finishPlace}</strong><span>{campaign.finishRegion}</span></span>
         <span class="route__active" data-map-point hidden aria-hidden="true"></span>
       </div>
-      <figcaption class="visually-hidden">The gold line follows the proposed GPX route across Australia. The coastline is generalised.</figcaption>
+      <figcaption class="visually-hidden">The gold line follows the running route across Australia. The coastline is generalised.</figcaption>
     </figure>
+    <div class="route__detail"><p class="route__note">{copy.note}</p><slot name="route-details" /></div>
   </div>
 
   <div class="route__elevation surface-light">
@@ -69,8 +58,8 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
         <div class="route__plot" data-route-plot>
           {[0, 300, 600].map(value => <span class="route__y-tick" style={`top:${y(value) / profileHeight * 100}%`} aria-hidden="true">{value}</span>)}
           <svg viewBox={`0 0 1000 ${profileHeight}`} preserveAspectRatio="none" role="img" aria-labelledby="route-elevation-title route-elevation-description">
-            <title id="route-elevation-title">Elevation along the proposed route</title>
-            <desc id="route-elevation-description">About {Math.round(distance).toLocaleString('en-AU')} km from west to east. GPX elevation ranges from approximately {Math.round(route.stats.minimumElevation)} to {Math.round(route.stats.maximumElevation)} metres. These are route-file estimates, not surveyed values.</desc>
+            <title id="route-elevation-title">Elevation along the running route</title>
+            <desc id="route-elevation-description">About {Math.round(distance).toLocaleString('en-AU')} km from west to east. Route-file elevation ranges from approximately {Math.round(route.stats.minimumElevation)} to {Math.round(route.stats.maximumElevation)} metres. These are estimates, not surveyed values.</desc>
             {[0, 300, 600].map(value => <line class="route__grid" x1="0" x2="1000" y1={y(value)} y2={y(value)} />)}
             <path class="route__area" d={profileArea} />
             <path class="route__profile" d={profileLine} />
@@ -91,7 +80,7 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
         <input id="route-distance" data-route-distance type="range" min="0" max={distance} step="any" value="0" aria-describedby="route-profile-note" aria-valuetext={`0 kilometres along the route, ${Math.round(route.profile[0][1])} metres elevation`} />
       </div>
       <div class="route__sources">
-        <p id="route-profile-note">{copy.elevationNote}</p>
+        <p id="route-profile-note">The elevation chart follows {Math.round(distance).toLocaleString('en-AU')} km of mapped coordinates. The campaign uses a rounded planning distance of {campaign.planningMetric}. {copy.elevationNote}</p>
         <a href={copy.sourceUrl} target="_blank" rel="noopener">{copy.sourceLabel}<span class="visually-hidden">, opens in a new tab</span></a>
       </div>
     </div>
@@ -151,7 +140,10 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
   .route h2 { font-size: clamp(3.5rem, 5.5vw, 5.5rem); line-height: .94; }
   .route h2 span { color: var(--gold); }
   .route__places { font-size: .9375rem; margin: 1.5rem 0; }
-  .route__places span { color: var(--gold); padding-inline: .25rem; }
+  .route__places div { display: flex; align-items: baseline; gap: .75rem; }
+  .route__places dt { width: 3ch; color: var(--gold); font-weight: 600; }
+  .route__places dd { margin: 0; }
+  .route__detail { grid-column: 1 / -1; }
   .route__distance { font-size: .9375rem; margin: 0 0 .5rem; }
   .route__note { color: var(--on-dark-2); font-size: .875rem; max-width: 28ch; margin: 0; }
   .route__figure { margin: 0; min-width: 0; }

@@ -11,20 +11,20 @@ export const campaignPhase = {
   startISO: '2027-03-22T00:00:00+10:00',
   startLabel: '22 March 2027',
   message:
-    'Crew introductions, route details and new stories will be added as they are confirmed.',
+    'Follow the build-up and get town stops and arrival times as they’re confirmed.',
 } as const;
 
 export const campaignStories: readonly CampaignStory[] = [
   {
     label: 'The road',
-    title: 'The proposed crossing',
-    summary: 'Explore the proposed crossing, the terrain ahead and the route still being finalised.',
+    title: 'The crossing',
+    summary: 'Explore the coast-to-coast route, elevation and town updates.',
     href: '/#proposed-route',
   },
   {
     label: 'The reason',
     title: 'Why I’m running home',
-    summary: 'The family, the unanswered question and the personal meaning behind the name of the campaign.',
+    summary: 'How a bloke who reached out helped me find my way.',
     href: '/#why',
   },
   {

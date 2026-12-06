@@ -1,47 +1,122 @@
 ---
-interface Props {
-  compact?: boolean;
-}
+import { campaign } from '../../data/campaign';
+import { coursePath, landPath, start, finish, mapWidth, mapHeight } from '../../lib/route-map';
 
-const { compact = false } = Astro.props;
+const digits = [...campaign.planningMetric.split(' ')[0].replaceAll(',', '')];
+const reels = digits.map((digit, index) => {
+  const steps = [2, 3, 3, 4][index] * 10 + Number(digit);
+  return { steps, values: Array.from({ length: steps + 1 }, (_, step) => step % 10) };
+});
 ---
-
-<div class:list={["journey-map", { "journey-map--compact": compact }]} aria-hidden="true">
-  <svg viewBox="0 0 1024 668" xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <path class="journey-map__guide" d="M64 212H960M64 362H960M64 512H960M250 58V624M512 58V624M774 58V624" />
-    <g class="journey-map__land">
-      <path d="M810.5 573.6L823.1 574.7L824.6 594.6L817.4 600.4L815.2 614L807.9 609.4L793.3 621.1L776 619.6L748.1 579.5L748.6 571.8L782.6 579.1L794.1 576.8Z" />
-      <path d="M358.1 429.2L317.7 441.7L305.9 457.4L226.8 458.8L214.3 467.8L187.5 477.1L158.1 476.4L124.6 462.5L125 452.9L139 446.8L140.8 429L123.9 392.5L124.8 382.9L115.9 367.1L106.6 360.4L104 347.2L89.1 326.8L98.3 334L91.3 318.4L107.9 329.8L107.5 321.2L90.3 297.7L99.7 275.4L97.5 265.6L106.1 253.5L107.7 266.3L116.6 254.7L159.9 235.8L175.3 236.5L213.3 223.2L247 218.7L276.1 193.7L277.6 177.9L292.3 163.6L301.1 178.1L310 174.8L302.6 166.8L309.2 158.7L318.4 162.3L321 149.5L337.5 134.6L348.1 131.8L348.4 127.1L357.6 129L358 124.8L377.4 120.1L404.6 137.8L431.1 139.5L426.6 130.3L436.7 116.8L446.1 112.4L442.9 108.2L452 98.6L464.7 92.7L493.1 91.5L492.7 82.9L477.3 77.4L488.5 75L513.6 86L550.3 93.8L575.3 87.2L585 95.5L571.4 111.3L564.2 111.9L566.6 118.6L553 135.2L554.5 140L613.4 170.4L630.3 174.7L633.5 179.8L653.5 185.5L667.4 179.8L675.8 163.3L684.7 140.8L680.9 118.1L687.7 102.1L684.4 96.4L694 73.5L701.8 67.2L709.2 86L714.4 88L723 103.6L723.8 119.2L731.4 132.4L744.8 126.1L761.9 139.7L759.7 147.2L764.2 161.6L767.4 170L772.7 172L778.4 186.4L776.3 195.1L783.1 206.5L834.8 230.6L832.1 234.6L844.1 245.2L852.2 263.4L860.6 259.7L869.1 266.9L874.3 264.4L877.9 282.2L919 312.5L924.9 326L924 346L934 360.2L919.7 419.6L910.5 434.8L894.9 443.1L880.2 464.4L860.6 499.9L858.9 516.7L846.9 522.6L823.4 523.2L781.7 543.8L751.4 533.4L754.7 524.7L724.8 540L662.4 526.7L648.8 516.4L640.1 495.1L629.7 488.3L609.5 486.3L616.4 478.1L611.4 465.7L601.1 477.3L582.4 480.4L604.7 453.2L603 440.7L572.8 460.8L564.8 474.2L548.4 467.2L549 458.3L524.8 439.8L528.8 436L466.9 417.1L429.3 418.7L378.2 430.3Z" />
-    </g>
-    <path class="journey-map__halo" d="M140 426C210 433 249 427 310 423S403 397 470 402S560 431 625 421S715 408 775 395S860 366 923 347" />
-    <path class="journey-map__route" d="M140 426C210 433 249 427 310 423S403 397 470 402S560 431 625 421S715 408 775 395S860 366 923 347" />
-    <circle class="journey-map__pin" cx="140" cy="426" r="13" />
-    <circle class="journey-map__pin journey-map__pin--finish" cx="923" cy="347" r="13" />
+<figure class="course" data-opening-map aria-labelledby="course-title">
+  <figcaption>
+    <strong id="course-title">The route</strong>
+    <button type="button" data-replay hidden>Replay route</button>
+  </figcaption>
+  <svg viewBox={`0 0 ${mapWidth} ${mapHeight}`} role="img" aria-labelledby="opening-map-title">
+    <title id="opening-map-title">Lachie’s course from {campaign.start} to {campaign.finish}</title>
+    <path d={landPath} class="course__land" />
+    <path d={coursePath} class="course__line" data-course-path />
+    <circle cx={start[0]} cy={start[1]} r="7" fill="var(--road)" />
+    <circle cx={finish[0]} cy={finish[1]} r="7" fill="var(--gold)" />
+    <circle data-course-dot r="9" fill="#fff" stroke="#172d1f" stroke-width="3" visibility="hidden" />
   </svg>
-</div>
-
-<style>
-  .journey-map {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    height: 100%;
-    padding: clamp(1rem, 3vw, 2rem);
-    background:
-      radial-gradient(circle at 50% 52%, rgba(84, 135, 30, 0.2), transparent 54%),
-      linear-gradient(145deg, #061a0c, #020a05);
+  <div class="course__facts">
+    <div>
+      <span class="course__label">Route distance</span>
+      <span class="visually-hidden">{campaign.planningDistance}</span>
+      <span class="meter" aria-hidden="true">
+        {reels.map((reel, index) => (
+          <>
+            {index === 1 && <span class="meter__comma">,</span>}
+            <span class="meter__window"><span class="meter__reel" style={`--steps:${reel.steps};--duration:${.88 + index * .16}s`}>
+              {reel.values.map(value => <b>{value}</b>)}
+            </span></span>
+          </>
+        ))}
+        <small>km</small>
+      </span>
+    </div>
+    <div><span class="course__label">Daily goal</span><strong>{campaign.dailyGoalMetric}</strong></div>
+  </div>
+  <p class="course__coasts"><span>{campaign.startPlace}, WA</span> <span class="course__arrow" aria-hidden="true">→</span><span class="visually-hidden"> to </span> <span>{campaign.finishPlace}, QLD</span></p>
+  <div class="course__footer">
+    <p class="course__start">Planned start {campaign.plannedStart}</p>
+    <a href="#route-stops">Towns and updates</a>
+  </div>
+</figure>
+<script>
+  const map = document.querySelector<HTMLElement>('[data-opening-map]');
+  if (map) {
+    const path = map.querySelector<SVGPathElement>('[data-course-path]')!;
+    const dot = map.querySelector<SVGCircleElement>('[data-course-dot]')!;
+    const replay = map.querySelector<HTMLButtonElement>('[data-replay]')!;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const length = path.getTotalLength();
+    let frame = 0;
+    function play() {
+      cancelAnimationFrame(frame);
+      dot.setAttribute('visibility', 'hidden');
+      map!.classList.remove('playing');
+      replay.hidden = motion.matches;
+      if (motion.matches) return;
+      void map!.offsetWidth;
+      map!.classList.add('playing');
+      const startTime = performance.now();
+      function tick(now: number) {
+        const fraction = Math.max(0, Math.min(1, (now - startTime) / 4800));
+        const point = path.getPointAtLength(fraction * length);
+        dot.setAttribute('cx', String(point.x));
+        dot.setAttribute('cy', String(point.y));
+        dot.setAttribute('visibility', fraction < 1 ? 'visible' : 'hidden');
+        if (fraction < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    replay.addEventListener('click', play);
+    motion.addEventListener('change', play);
+    play();
   }
-
-  svg { width: 100%; height: 100%; }
-  .journey-map__guide { fill: none; stroke: var(--road); stroke-width: 1; stroke-opacity: 0.07; }
-  .journey-map__land { fill: #294a0a; stroke: rgba(230, 227, 218, 0.5); stroke-width: 1.5; stroke-linejoin: round; }
-  .journey-map__halo,
-  .journey-map__route { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .journey-map__halo { stroke: var(--gold); stroke-width: 18; stroke-opacity: 0.16; }
-  .journey-map__route { stroke: var(--gold); stroke-width: 5; stroke-dasharray: 4 13; }
-  .journey-map__pin { fill: var(--gold); stroke: #061a0c; stroke-width: 5; }
-  .journey-map__pin--finish { fill: #061a0c; stroke: var(--gold); }
-
-  .journey-map--compact { padding: 0.4rem; }
-  .journey-map--compact .journey-map__guide { display: none; }
+</script>
+<style>
+  .course { grid-area: map; margin: 0; min-width: 0; background: #0d2114; border: 1px solid #435444; padding: clamp(.85rem,2vw,1.6rem); }
+  figcaption, .course__facts { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  figcaption strong, .course__label { font: 600 .78rem/1.2 var(--font-support); letter-spacing: .12em; text-transform: uppercase; }
+  figcaption strong { color: var(--gold); }
+  button { background: transparent; border: 1px solid #647460; padding: .25rem .8rem; cursor: pointer; min-height: 44px; font-size: .83rem; }
+  button[hidden] { display: none; }
+  svg { width: 100%; height: clamp(13rem,23vw,23rem); }
+  .course__land { fill: #274632; stroke: #647b64; stroke-width: 2; }
+  .course__line { stroke: var(--gold); stroke-width: 2.2; fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+  .course__facts { justify-content: start; gap: clamp(1rem,4vw,3.5rem); border-top: 1px solid #435444; padding-top: .8rem; }
+  .course__label { display: block; color: var(--on-dark-2); margin-bottom: .4rem; }
+  .course__facts strong { display: block; font: 400 clamp(1.5rem,2.6vw,2.6rem)/1 var(--font-display); }
+  .meter { display: flex; align-items: baseline; gap: .05em; font: 400 clamp(1.7rem,2.8vw,2.8rem)/1 var(--font-display); }
+  .meter__window { position: relative; height: 1.07em; width: .59em; overflow: hidden; border: 1px solid #566452; border-radius: 2px; background: #101b14; }
+  .meter__window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,#0006, transparent 33%, transparent 48%,#000a 50%,transparent 52%,transparent 75%,#0005); }
+  .meter__reel { display: block; transform: translateY(calc(var(--steps) * -1em)); }
+  .meter__reel b { display: block; height: 1em; line-height: 1; text-align: center; font-weight: 400; }
+  .meter small { margin-left: .18em; color: var(--on-dark-2); font-size: .55em; }
+  .course__coasts, .course__start { font-size: .875rem; line-height: 1.4; margin: .65rem 0 0; }
+  .course__coasts span { white-space: nowrap; }
+  .course__arrow { color: var(--gold); }
+  .course__start { margin-top: .15rem; color: var(--on-dark-2); }
+  .course__footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
+  .course__footer a { color: var(--road); font-size: .85rem; text-underline-offset: .22em; padding-block: .4rem; }
+  @media (prefers-reduced-motion: reduce) {
+    button, [data-course-dot] { display: none; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .playing .meter__reel { animation: roll var(--duration) steps(var(--steps), end) .32s both; }
+  }
+  @keyframes roll { from { transform: translateY(0); } to { transform: translateY(calc(var(--steps) * -1em)); } }
+  @media (max-width: 46rem) {
+    .course { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); padding: .55rem .85rem .65rem; column-gap: .65rem; }
+    figcaption, .course__coasts, .course__footer { grid-column: 1 / -1; }
+    svg { height: auto; align-self: center; }
+    .course__facts { display: grid; align-content: center; border: 0; border-left: 1px solid #435444; padding: .3rem 0 .3rem .75rem; gap: .65rem; }
+    .course__label { font-size: .66rem; }
+    .course__coasts { margin-top: .5rem; }
+    .course__coasts, .course__start { font-size: .8rem; }
+  }
 </style>

@@ -137,25 +137,17 @@ header supports donations on the homepage and registration on the community page
 
 ## Proposed route overview
 
-The homepage includes the owner-supplied GPX overview, requested on 27 October
-2026. It is explicitly **proposed**, not an approved navigational course. Keep
-the public distance at approximately 4,426 km (provisional), the exact endpoints
-unconfirmed, and do not infer a finish date from the track.
+The opening map and detailed elevation overview share the course supplied by Lachie
+on 4 December 2026 and confirmed on 6 December. Publish approximately 4,380 km
+from Scarborough Beach, Western Australia to Scarborough Beach, Queensland.
+Intermediate stops and arrival times will be announced separately.
 
-`src/data/proposed-route.json` contains display geometry and elevation samples
-derived from the supplied GPX, plus its SHA-256 and calculation method. Its
-coordinate-summed distance is approximately 4,421.4 km, which is the working
-route-file measurement and NOT the public figure: the approved public planning
-distance is approximately 4,426 km (provisional), confirmed by Lachie. Do not
-silently replace one with the other. The original file is not
-modified, copied into public assets or offered as a download. Elevation is a
-route-file estimate; no cumulative ascent claim is made.
-
-`scripts/import-route.mjs /absolute/path/to/approved-input.gpx` rebuilds the
-display data after a newly supplied route has been reviewed. Update the source
-name/date and regression expectations deliberately for a replacement route.
-The overview uses 75 m drawing simplification; elevation sampling retains
-bucket endpoints, peaks and troughs. Neither changes the original file.
+The FIT file reports 4,380.541 km. Its coordinates sum to about 4,375.7 km,
+which sets the elevation chart’s distance axis. The source hash, display
+geometry and samples are stored in `src/data/proposed-route.json`. The original
+file stays outside the public site. Regenerate the display data with
+`node scripts/import-route.mjs /path/to/approved-file.fit`. The importer also
+supports GPX. Review provenance and regression expectations for a new course.
 
 The public-domain Natural Earth coastline is stored locally in
 `src/data/australia-coastline.json`. D3's projection runs only at build time;
@@ -201,4 +193,4 @@ size. Below-fold photographs load lazily; each opening image loads eagerly.
 
 `check:photos` verifies all generated dimensions, file-size budgets, responsive
 markup and challenge timing. The separate editorial checks continue to verify
-the original photograph hashes. Logo and approved social-card assets are unchanged.
+the original photograph hashes. The sharing image uses the approved Brisbane photograph and the current rounded route distance.

@@ -10,11 +10,15 @@ const coast = JSON.parse(readFileSync(new URL('../src/data/australia-coastline.j
 const fixture = (rows) => `<gpx><trk><trkseg>${rows.map(([lat,lon,ele]) => `<trkpt lat="${lat}" lon="${lon}"><ele>${ele}</ele></trkpt>`).join('')}</trkseg></trk></gpx>`;
 
 test('the supplied route is traceable and keeps the original endpoints and extrema', () => {
-  assert.equal(data.source.sha256, 'a25cae4f173731649fab534840eb988dea155bf22990b309c52aafecb0be6a80');
-  assert.equal(data.source.pointCount, 54506);
-  assert(Math.abs(data.stats.distanceKm - 4421.405420313452) < .000001);
-  assert.deepEqual(data.route.coordinates[0], [115.75529, -31.89491]);
-  assert.deepEqual(data.route.coordinates.at(-1), [153.10395, -27.26339]);
+  assert.equal(data.source.name, 'Long Road Home - Proposed 4380 km route');
+  assert.equal(data.source.suppliedDate, '2026-12-04');
+  assert.equal(data.source.format, 'FIT');
+  assert.equal(data.source.sha256, '3b86cf645466e9183ed0df82729ac0fbbfd5a4a828fe1fbd091d49446d5e7198');
+  assert.equal(data.source.pointCount, 35193);
+  assert.equal(data.source.reportedDistanceKm, 4380.541);
+  assert(Math.abs(data.stats.distanceKm - 4375.671001088124) < .000001);
+  assert.deepEqual(data.route.coordinates[0], [115.755294, -31.894911]);
+  assert.deepEqual(data.route.coordinates.at(-1), [153.116048, -27.198436]);
   assert.equal(Math.min(...data.profile.map(p=>p[1])), data.stats.minimumElevation);
   assert.equal(Math.max(...data.profile.map(p=>p[1])), data.stats.maximumElevation);
   assert.equal(data.profile[0][0], 0);

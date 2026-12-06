@@ -1,6 +1,5 @@
 ---
 import { campaign, links } from '../../data/campaign';
-import FundraisingProgress from './FundraisingProgress.astro';
 import CapableOfMoreModal from './CapableOfMoreModal.astro';
 ---
 
@@ -35,8 +34,6 @@ import CapableOfMoreModal from './CapableOfMoreModal.astro';
       </div>
 
       <aside class="final-call__action" aria-label="Support the campaign">
-        <FundraisingProgress />
-        <div class="final-call__rule"></div>
         <p class="final-call__explanation">
           Donations are completed on the campaign's Raisely page and go directly to {campaign.beneficiary}.
         </p>

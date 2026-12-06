@@ -38,8 +38,9 @@ for (const [route, html] of pages) {
   assert(!/long[- ]lunch/i.test(html), route + ': completed lunch is not published');
   assert(!html.includes('https://www.trybooking.com/au/event/1636486'), route + ': no completed-event ticket links');
   assert(!html.includes('mja250876.pdf'), route + ': no broken MJA PDF link');
-  assert(!/4,000\s*km|4,400\s*km|\bRedcliffe\b|Cottesloe|Manly|\$162,000/.test(html), route + ': superseded facts are not published');
-  assert(html.includes('Approximately 4,426 km (provisional)'), route + ': approved distance remains provisional');
+  assert(!/4,000\s*km|4,400\s*km|4,426\s*km|\bRedcliffe\b|Cottesloe|Manly|\$162,000/.test(html), route + ': superseded facts are not published');
+  assert(/approximately 4,380 km/i.test(html), route + ': approved rounded distance');
+  assert(!/proposed route|provisional|endpoints subject to change/i.test(html), route + ': no superseded route caveats');
   assert(html.includes('Planned start 22 March 2027'), route + ': planned start remains explicit');
   assert(!/\b(?:40|44)[- ]days?\b/i.test(html), route + ': no inferred duration or finish date');
   assert(!html.includes('/prototype/'), route + ': no prototype routes are published');
@@ -67,7 +68,7 @@ for (const [route, html] of pages) {
 }
 
 const home = pages.get('/');
-const sectionOrder = ['hero', 'the-run', 'why', 'top-blokes', 'plan', 'proposed-route', 'track-record', 'team', 'partners', 'carry-the-mission', 'follow'];
+const sectionOrder = ['hero', 'why', 'top-blokes', 'follow', 'the-run', 'plan', 'proposed-route', 'track-record', 'team', 'partners', 'carry-the-mission'];
 for (let index = 1; index < sectionOrder.length; index += 1) {
   const previous = sectionOrder[index - 1];
   const current = sectionOrder[index];
@@ -99,13 +100,18 @@ assert(![...pages.values()].some(html => /\bLachy\b/.test(html)), 'Approved spel
 assert(home.includes('$162,802 raised for Mental Awareness Foundation'), '2025 total remains attributed');
 assert(home.includes('$500,000') && home.includes('Top Blokes Foundation'), 'Current fundraising goal remains separate');
 assert(home.includes('100 km a day') && home.includes('No rest days planned'), 'Daily plan remains explicit');
-assert(home.includes('Route and exact endpoints subject to change.'), 'GPX overview is provisional');
-assert(home.includes('The final route and exact endpoints are still being settled.'), 'Opening does not overstate route certainty');
+assert(home.includes('Towns and updates') && home.includes('Get town announcements by email'), 'Route visitors can follow town announcements');
+assert(home.includes('A bloke reached out') && home.indexOf('data-progress-total') < home.indexOf('id="why"'), 'Opening contains the fundraising total before the personal story');
+const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
+const sitemapURLs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).sort();
+const canonicals = [...pages.values()].map(html => html.match(/<link rel="canonical" href="([^"]+)"/)[1]).sort();
+assert.deepEqual(sitemapURLs, canonicals, 'Sitemap lists every public canonical URL exactly once');
+
 
 for (const name of ['description', 'og:description', 'twitter:description']) {
   const value = home.match(new RegExp('<meta (?:name|property)="' + name + '" content="([^"]+)"'))?.[1];
-  assert(value?.includes('4,426 km (provisional)'), name + ': approved provisional distance');
-  assert(value?.includes('Scarborough Beach, Western Australia to Scarborough Beach, Queensland'), name + ': proposed endpoints');
+  assert(value?.includes('4,380 km'), name + ': approved rounded distance');
+  assert(value?.includes('Scarborough Beach, Western Australia to Scarborough Beach, Queensland'), name + ': confirmed endpoints');
   assert(value?.includes('Planned start: 22 March 2027'), name + ': planned start date');
 }
 

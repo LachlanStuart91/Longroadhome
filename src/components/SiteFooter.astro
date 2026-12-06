@@ -9,8 +9,8 @@ import { links, campaign, topBlokes, ui } from '../data/campaign';
       <Image class="footer__mark" src={wordmark} alt="The Long Road Home"
              width={560} height={280} widths={[280, 560]} sizes="280px" format="png" loading="lazy" />
       <p class="footer__summary">
-        {campaign.planningDistance} from {campaign.start} to {campaign.finish}.
-        Planned start {campaign.plannedStart}. Raising {campaign.fundraisingTarget} for {campaign.beneficiary}.
+        {campaign.participant} is running approximately {campaign.planningMetric} from {campaign.start} to {campaign.finish} to raise {campaign.fundraisingTarget} for {campaign.beneficiary}.
+        Planned start {campaign.plannedStart}, with a daily goal of {campaign.dailyGoalMetric}.
       </p>
     </div>
 

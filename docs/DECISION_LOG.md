@@ -104,8 +104,8 @@ wherever it appears.
 Supporting facts that must not be conflated:
 
 - **Approved public planning figure:** approximately 4,426 km, provisional.
-- **Working route-file measurement:** approximately 4,421.4 km, the
-  coordinate-summed distance of the supplied GPX in
+- **Working route-file measurement:** approximately 4,375.7 km, the
+  coordinate-summed distance of the FIT route supplied on 4 December 2026 in
   `src/data/proposed-route.json`.
 - The exact route and the start and finish endpoints remain subject to change.
 - The public planning figure came from Lachie's explicit approval during the
@@ -136,6 +136,46 @@ without exposing the design process.
 **Release gate:** `npm run verify`, responsive browser QA at 320, 390 and 1440
 pixels, a clean production build with no `/prototype/*` routes, and post-release
 checks against the canonical domain.
+
+### D-013: Replace the displayed route with the 4 December FIT course
+
+**Decision:** Use `Long_Road_Home___Proposed_4380_km_route.fit`, supplied by
+Lachie on 4 December 2026, as the source for the proposed route map and elevation
+profile. Keep the original FIT file outside the public repository and store only
+derived display geometry, elevation samples and provenance in
+`src/data/proposed-route.json`.
+
+**Measured facts:** The FIT file contains 35,193 route records and reports
+4,380.541 km. Summing haversine distances between its coordinates produces a
+working measurement of approximately 4,375.7 km. It begins at Scarborough Beach,
+Western Australia and ends at the updated Scarborough Beach, Queensland point.
+
+**Public-copy safeguard:** This replacement updates route geometry, not the
+separately approved public planning figure. Continue to publish approximately
+4,426 km (provisional) until Lachie explicitly approves a copy change. Do not
+silently substitute either FIT-derived measurement for that public figure.
+
+### D-014: Update the public planning distance to approximately 4,380 km
+
+**Decision:** On 4 December 2026, Lachie approved changing the public planning
+distance from approximately 4,426 km to **approximately 4,380 km
+(provisional)**, following review of the replacement FIT course.
+
+**Reason:** The supplied FIT file reports 4,380.541 km. The rounded 4,380 km
+public figure communicates the current plan without presenting the
+coordinate-summed 4,375.7 km working measurement as false precision.
+
+**Safeguard:** This decision supersedes D-011 for current public copy.
+`scripts/check-editorial.mjs` requires “Approximately 4,380 km (provisional)”
+on every rendered page and treats 4,426 km as a superseded fact.
+
+### D-015: Confirm the crossing from Scarborough Beach to Scarborough Beach
+
+On 6 December 2026, Lachie confirmed the course from Scarborough Beach, Western
+Australia to Scarborough Beach, Queensland. Use approximately 4,380 km on public
+pages, maps and search previews. This supersedes the provisional wording in
+D-014. The daily goal is 100 km and the planned start is 22 March 2027.
+Intermediate stops and arrival times await confirmation.
 
 ## Pending decisions
 

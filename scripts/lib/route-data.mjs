@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { Decoder, Stream } from '@garmin/fitsdk';
 
 const radians = n => n * Math.PI / 180;
 export function readRoute(xml) {
@@ -16,6 +17,10 @@ export function readRoute(xml) {
     return point;
   });
   assert(points.length > 2, 'A route needs at least three track points');
+  return measureRoute(points);
+}
+
+function measureRoute(points) {
   let largestStepKm = 0;
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1], b = points[i];
@@ -27,6 +32,36 @@ export function readRoute(xml) {
   assert(largestStepKm < 1, 'Review route gaps larger than one kilometre');
   assert(points.at(-1).km > 0, 'Route must have a positive distance');
   return { points, largestStepKm };
+}
+
+export function readFitRoute(buffer) {
+  const stream = Stream.fromByteArray(Array.from(buffer));
+  const decoder = new Decoder(stream);
+  assert(decoder.isFIT(), 'Input is not a FIT file');
+  assert(decoder.checkIntegrity(), 'FIT integrity check failed');
+  const { messages, errors } = decoder.read();
+  assert.equal(errors.length, 0, `FIT decoding failed: ${errors.join('; ')}`);
+  const records = messages.recordMesgs ?? [];
+  assert(records.length > 2, 'A FIT route needs at least three record messages');
+  const semicirclesToDegrees = value => value * 180 / 2 ** 31;
+  const points = records.map(record => {
+    const elevation = record.enhancedAltitude ?? record.altitude;
+    assert(Number.isFinite(record.positionLat) && Number.isFinite(record.positionLong) && Number.isFinite(elevation), 'Each FIT record needs coordinates and elevation');
+    const point = {
+      lat: +semicirclesToDegrees(record.positionLat).toFixed(6),
+      lon: +semicirclesToDegrees(record.positionLong).toFixed(6),
+      ele: +elevation.toFixed(1),
+      km: 0,
+    };
+    assert(Math.abs(point.lat) <= 90 && Math.abs(point.lon) <= 180, 'Invalid FIT coordinates');
+    return point;
+  });
+  const measured = measureRoute(points);
+  const reportedDistanceKm = records.at(-1)?.distance;
+  return {
+    ...measured,
+    reportedDistanceKm: Number.isFinite(reportedDistanceKm) ? reportedDistanceKm / 1000 : null,
+  };
 }
 
 export function simplifyRoute(points, toleranceMetres = 75) {
@@ -69,17 +104,21 @@ export function elevationProfile(points, buckets = 650) {
   return [...kept].sort((a, b) => a - b).map(i => [+points[i].km.toFixed(6), points[i].ele, points[i].lon, points[i].lat]);
 }
 
-export function importRoute(xml) {
-  const { points, largestStepKm } = readRoute(xml);
+function routeData({ points, largestStepKm, reportedDistanceKm = null }, input, source = {}) {
+  const suppliedDate = source.suppliedDate ?? new Date().toISOString().slice(0, 10);
+  const format = source.format ?? 'GPX';
+  const provenance = {
+    name: source.name ?? 'Run Across Australia (WA - Brisbane)',
+    suppliedDate,
+    format,
+    sha256: createHash('sha256').update(input).digest('hex'),
+    pointCount: points.length,
+    distanceMethod: 'Sum of haversine distances, mean Earth radius 6371.0088 km. Not a surveyed distance.',
+    drawingMethod: '75 m RDP simplification for the overview; elevation bucket endpoints and extrema retained.',
+  };
+  if (reportedDistanceKm !== null) provenance.reportedDistanceKm = reportedDistanceKm;
   return {
-    source: {
-      name: 'Run Across Australia (WA - Brisbane)',
-      suppliedDate: '2026-10-26',
-      sha256: createHash('sha256').update(xml).digest('hex'),
-      pointCount: points.length,
-      distanceMethod: 'Sum of haversine distances, mean Earth radius 6371.0088 km. Not a surveyed distance.',
-      drawingMethod: '75 m RDP simplification for the overview; elevation bucket endpoints and extrema retained.',
-    },
+    source: provenance,
     stats: {
       distanceKm: points.at(-1).km,
       minimumElevation: Math.min(...points.map(p => p.ele)),
@@ -89,4 +128,13 @@ export function importRoute(xml) {
     route: { type: 'LineString', coordinates: simplifyRoute(points) },
     profile: elevationProfile(points),
   };
+}
+
+export function importRoute(xml, source = {}) {
+  const { points, largestStepKm } = readRoute(xml);
+  return routeData({ points, largestStepKm }, xml, { ...source, format: 'GPX' });
+}
+
+export function importFitRoute(buffer, source = {}) {
+  return routeData(readFitRoute(buffer), buffer, { ...source, format: 'FIT' });
 }

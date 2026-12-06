@@ -64,11 +64,11 @@ difference between campaign-scale statements and explanatory copy.
 - `src/data/campaign.ts` remains the source of truth for campaign facts and
   approved destinations.
 - `src/data/team.ts` contains approved public team information only.
-- Use “approximately 4,426 km (provisional)” where the distance is stated.
-  This is the approved public planning figure (see D-011). The working route
-  file measures approximately 4,421.4 km; that is not the public figure.
-- Do not infer a finish date from the 100 km daily goal.
-- Keep the proposed route explicitly provisional and not for navigation.
+- Use “approximately 4,380 km” for the confirmed Scarborough Beach, WA to
+  Scarborough Beach, QLD course (D-015). The FIT file reports 4,380.541 km.
+  Its coordinate-summed length of 4,375.7 km belongs in the terrain detail.
+- The daily goal is 100 km. Publish town stops and dates when confirmed.
+- Do not infer a finish date from the daily goal.
 - Do not strengthen charity, fundraising, partnership or performance claims.
 - Keep the voice direct, first-person, emotionally intelligent and free of
   guru-style language.
