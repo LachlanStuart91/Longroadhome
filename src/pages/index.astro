@@ -14,16 +14,15 @@ import TrackRecord from '../components/campaign/TrackRecord.astro';
 import Team from '../components/campaign/Team.astro';
 import Partners from '../components/campaign/Partners.astro';
 import Follow from '../components/Follow.astro';
-import FinalCall from '../components/campaign/FinalCall.astro';
 
 import { meta, campaign, links } from '../data/campaign';
 
 const storyNavigation = [
   { label: 'The run', href: '#hero' },
   { label: 'Why it matters', href: '#why' },
+  { label: 'Support the run', href: '#top-blokes' },
   { label: 'The route', href: '#proposed-route' },
   { label: 'The crew', href: '#team' },
-  { label: 'Get involved', href: '#carry-the-mission' },
 ] as const;
 
 const siteId = new URL('#website', Astro.site).href;
@@ -68,7 +67,6 @@ const identitySchema = {
     <TrackRecord />
     <Team />
     <Partners />
-    <FinalCall />
   </div>
 </Base>
 
@@ -98,8 +96,7 @@ const identitySchema = {
   }
 
   .campaign-story section.story-draft,
-  .campaign-story section.why,
-  .campaign-story section.final-call {
+  .campaign-story section.why {
     padding-block: var(--chapter-major);
   }
 
@@ -110,6 +107,8 @@ const identitySchema = {
   .campaign-story section.team-draft {
     padding-block: var(--chapter-supporting);
   }
+  .campaign-story section.route { padding-bottom: 0; }
+  .campaign-story section.plan-draft { padding-block: var(--chapter-utility); }
 
   .campaign-story section.partners-draft,
   .campaign-story section.community,
@@ -183,7 +182,7 @@ const identitySchema = {
       #020b04;
   }
 
-  .campaign-story .tb h2 {
+  .campaign-story #tb-title {
     max-width: 11ch;
     font: 400 clamp(3.75rem, 6.7vw, 7rem)/.9 var(--font-display);
     letter-spacing: -.015em;
@@ -225,7 +224,7 @@ const identitySchema = {
 
     .campaign-story .why h2,
     .campaign-story .track h2,
-    .campaign-story .tb h2,
+    .campaign-story #tb-title,
     .campaign-story .follow h2 { font-size: clamp(3.25rem, 16.5vw, 5.25rem); }
   }
 

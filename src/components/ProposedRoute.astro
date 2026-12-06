@@ -10,6 +10,10 @@ const x = (km: number) => km / distance * 1000;
 const y = (metres: number) => (maxElevation - metres) / (maxElevation - minElevation) * profileHeight;
 const profileLine = route.profile.map((point, i) => `${i ? 'L' : 'M'}${x(point[0]).toFixed(2)},${y(point[1]).toFixed(2)}`).join('');
 const profileArea = `${profileLine}L1000,${y(0).toFixed(2)}L0,${y(0).toFixed(2)}Z`;
+const previewStep = Math.ceil(route.profile.length / 100);
+const previewPoints = route.profile
+  .filter((_, index) => index % previewStep === 0 || index === route.profile.length - 1)
+  .map(([km, metres]) => `${x(km).toFixed(1)},${y(metres).toFixed(1)}`).join(' ');
 const profileData = route.profile.map(point => {
   const position = project(point[2], point[3]);
   return [point[0], point[1], +position[0].toFixed(2), +position[1].toFixed(2)];
@@ -47,44 +51,59 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
     <div class="route__detail"><p class="route__note">{copy.note}</p><slot name="route-details" /></div>
   </div>
 
-  <div class="route__elevation surface-light">
-    <div class="wrap">
-      <header class="route__profile-heading">
-        <h3>{copy.elevationHeading}</h3>
-        <p>{copy.elevationDescription}</p>
-      </header>
-      <div class="route__chart" data-route-chart>
-        <p class="route__axis-y">Elevation (m)</p>
-        <div class="route__plot" data-route-plot>
-          {[0, 300, 600].map(value => <span class="route__y-tick" style={`top:${y(value) / profileHeight * 100}%`} aria-hidden="true">{value}</span>)}
-          <svg viewBox={`0 0 1000 ${profileHeight}`} preserveAspectRatio="none" role="img" aria-labelledby="route-elevation-title route-elevation-description">
-            <title id="route-elevation-title">Elevation along the running route</title>
-            <desc id="route-elevation-description">About {Math.round(distance).toLocaleString('en-AU')} km from west to east. Route-file elevation ranges from approximately {Math.round(route.stats.minimumElevation)} to {Math.round(route.stats.maximumElevation)} metres. These are estimates, not surveyed values.</desc>
-            {[0, 300, 600].map(value => <line class="route__grid" x1="0" x2="1000" y1={y(value)} y2={y(value)} />)}
-            <path class="route__area" d={profileArea} />
-            <path class="route__profile" d={profileLine} />
-          </svg>
-          <span class="route__guide" data-profile-guide hidden aria-hidden="true"></span>
-          <span class="route__profile-point" data-profile-point hidden aria-hidden="true"></span>
-          <div class="route__x-ticks" aria-hidden="true">
-            {[0, 1000, 2000, 3000, 4000].map(value => <span class:list={{'route__minor-tick': value === 1000 || value === 3000}} style={`left:${value / distance * 100}%`}>{value.toLocaleString('en-AU')}</span>)}
+  <details id="terrain" class="terrain surface-light" data-route-disclosure>
+    <summary>
+      <span class="wrap terrain__summary">
+        <span class="terrain__copy">
+          <strong>Explore the terrain</strong>
+          <span>Trace the climbs and descents from WA to Queensland.</span>
+        </span>
+        <svg class="terrain__preview" viewBox={`0 0 1000 ${profileHeight}`} preserveAspectRatio="none" aria-hidden="true">
+          <polygon points={`0,${profileHeight} ${previewPoints} 1000,${profileHeight}`} />
+          <polyline points={previewPoints} fill="none" vector-effect="non-scaling-stroke" />
+        </svg>
+        <span class="terrain__toggle" aria-hidden="true"></span>
+      </span>
+    </summary>
+    <div class="route__elevation surface-light">
+      <div class="wrap">
+        <header class="route__profile-heading">
+          <h3>{copy.elevationHeading}</h3>
+          <p>{copy.elevationDescription}</p>
+        </header>
+        <div class="route__chart" data-route-chart>
+          <p class="route__axis-y">Elevation (m)</p>
+          <div class="route__plot" data-route-plot>
+            {[0, 300, 600].map(value => <span class="route__y-tick" style={`top:${y(value) / profileHeight * 100}%`} aria-hidden="true">{value}</span>)}
+            <svg viewBox={`0 0 1000 ${profileHeight}`} preserveAspectRatio="none" role="img" aria-labelledby="route-elevation-title route-elevation-description">
+              <title id="route-elevation-title">Elevation along the running route</title>
+              <desc id="route-elevation-description">About {Math.round(distance).toLocaleString('en-AU')} km from west to east. Route-file elevation ranges from approximately {Math.round(route.stats.minimumElevation)} to {Math.round(route.stats.maximumElevation)} metres. These are estimates, not surveyed values.</desc>
+              {[0, 300, 600].map(value => <line class="route__grid" x1="0" x2="1000" y1={y(value)} y2={y(value)} />)}
+              <path class="route__area" d={profileArea} />
+              <path class="route__profile" d={profileLine} />
+            </svg>
+            <span class="route__guide" data-profile-guide hidden aria-hidden="true"></span>
+            <span class="route__profile-point" data-profile-point hidden aria-hidden="true"></span>
+            <div class="route__x-ticks" aria-hidden="true">
+              {[0, 1000, 2000, 3000, 4000].map(value => <span class:list={{'route__minor-tick': value === 1000 || value === 3000}} style={`left:${value / distance * 100}%`}>{value.toLocaleString('en-AU')}</span>)}
+            </div>
           </div>
+          <p class="route__axis-x">Distance (km)</p>
         </div>
-        <p class="route__axis-x">Distance (km)</p>
-      </div>
-      <div class="route__explorer" data-route-explorer hidden>
-        <div class="route__explorer-labels">
-          <label for="route-distance">{copy.exploreLabel}</label>
-          <output for="route-distance" data-route-readout aria-live="off">0 km · {Math.round(route.profile[0][1])} m elevation</output>
+        <div class="route__explorer" data-route-explorer hidden>
+          <div class="route__explorer-labels">
+            <label for="route-distance">{copy.exploreLabel}</label>
+            <output for="route-distance" data-route-readout aria-live="off">0 km · {Math.round(route.profile[0][1])} m elevation</output>
+          </div>
+          <input id="route-distance" data-route-distance type="range" min="0" max={distance} step="any" value="0" aria-describedby="route-profile-note" aria-valuetext={`0 kilometres along the route, ${Math.round(route.profile[0][1])} metres elevation`} />
         </div>
-        <input id="route-distance" data-route-distance type="range" min="0" max={distance} step="any" value="0" aria-describedby="route-profile-note" aria-valuetext={`0 kilometres along the route, ${Math.round(route.profile[0][1])} metres elevation`} />
-      </div>
-      <div class="route__sources">
-        <p id="route-profile-note">The elevation chart follows {Math.round(distance).toLocaleString('en-AU')} km of mapped coordinates. The campaign uses a rounded planning distance of {campaign.planningMetric}. {copy.elevationNote}</p>
-        <a href={copy.sourceUrl} target="_blank" rel="noopener">{copy.sourceLabel}<span class="visually-hidden">, opens in a new tab</span></a>
+        <div class="route__sources">
+          <p id="route-profile-note">The elevation chart follows {Math.round(distance).toLocaleString('en-AU')} km of mapped coordinates. The campaign uses a rounded planning distance of {campaign.planningMetric}. {copy.elevationNote}</p>
+          <a href={copy.sourceUrl} target="_blank" rel="noopener">{copy.sourceLabel}<span class="visually-hidden">, opens in a new tab</span></a>
+        </div>
       </div>
     </div>
-  </div>
+  </details>
   <script is:inline type="application/json" data-route-profile set:html={serialized} />
 </section>
 
@@ -159,6 +178,22 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
   .route__place--finish { transform: translate(calc(-100% - 8px), calc(-100% - 14px)); text-align: right; }
   .route__active { width: 11px; height: 11px; background: var(--road); }
   .route__elevation { padding-block: 1.75rem; background: var(--road); color: var(--near); }
+  .terrain { scroll-margin-top: calc(var(--header-h) + .5rem); }
+  .terrain > summary { list-style: none; cursor: pointer; background: #e9dcaa; color: var(--near); }
+  .terrain > summary::-webkit-details-marker { display: none; }
+  .terrain > summary:focus-visible { outline-offset: -4px; }
+  .terrain__summary { display: flex; align-items: center; gap: clamp(1rem, 3vw, 3rem); padding-block: clamp(1.25rem, 3vw, 2.25rem); }
+  .terrain__copy { flex: 1; display: grid; gap: .3rem; }
+  .terrain__copy strong { font: 400 clamp(2.4rem, 4.7vw, 4rem)/1 var(--font-display); text-transform: uppercase; }
+  .terrain__copy > span { color: var(--terrain); font-size: 1rem; }
+  .terrain__preview { width: min(23vw, 17rem); height: 3.5rem; }
+  .terrain__preview polygon { fill: #bfbd87; }
+  .terrain__preview polyline { stroke: var(--terrain); stroke-width: 2; }
+  .terrain__toggle { display: grid; flex: 0 0 2.75rem; height: 2.75rem; place-items: center; background: var(--terrain); color: white; }
+  .terrain__toggle::before { content: '+'; font: 400 1.75rem/1 var(--font-body); }
+  .terrain[open] .terrain__toggle::before { content: '−'; }
+  .terrain summary:hover .terrain__toggle { background: var(--near); }
+  @media (max-width: 38rem) { .terrain__preview { display: none; } }
   .route__profile-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1.5rem; }
   .route h3 { font: 400 clamp(2rem, 3vw, 2.5rem)/1.1 var(--font-display); margin: 0; }
   .route__profile-heading p { margin: 0; font-size: .875rem; color: var(--on-light-2); }

@@ -2,17 +2,19 @@
 import { Image } from 'astro:assets';
 import topBlokesLogo from '../../images/top-blokes-proud-supporter-logo.png';
 import { topBlokes, links, ui } from '../../data/campaign';
+import FundraisingProgress from './FundraisingProgress.astro';
+import CapableOfMoreModal from './CapableOfMoreModal.astro';
 ---
 
 <section id="top-blokes" class="tb surface-dark" aria-labelledby="tb-title">
   <div class="wrap">
     <div class="tb__layout">
-      <div class="tb__story">
+      <div id="carry-the-mission" class="tb__story">
         <p class="eyebrow">{topBlokes.eyebrow}</p>
         <h2 id="tb-title" class="editorial-title">{topBlokes.heading}</h2>
         <h3 id="donation-question">Does my donation pay for the run or for mentoring?</h3>
-        <p>Donations made through the <a href={links.fundraising}>campaign’s Raisely page</a> go directly to Top Blokes Foundation. They support mentoring where boys and young men can talk with a youth worker, build confidence and practise handling things like peer pressure.</p>
-        <a class="text-link" href={links.topBlokes}>{topBlokes.aboutLabel} <span aria-hidden="true">↗</span></a>
+        <p>When you donate through Raisely, your money goes directly to Top Blokes Foundation. It supports mentoring for boys and young men.</p>
+        <FundraisingProgress />
       </div>
 
       <aside class="tb-impact panel-light" aria-labelledby="tb-impact-title">
@@ -28,10 +30,15 @@ import { topBlokes, links, ui } from '../../data/campaign';
           format="png"
           loading="lazy"
         />
-        <a class="text-link tb-impact__progress" href="#fundraising">View fundraising progress</a>
+        <a class="text-link tb-impact__link" href={links.topBlokes}>{topBlokes.aboutLabel}</a>
       </aside>
     </div>
 
+    <details id="get-involved-from-home" class="tb__faq">
+      <summary>Can I get involved from home?</summary>
+      <p>Yes. Pick a distance that means something to you and walk, run, swim or ride it. You can set up your own fundraising page and invite your mates to back you.</p>
+      <CapableOfMoreModal />
+    </details>
     <details class="tb__evidence">
       <summary>Research and support</summary>
       <div class="tb__evidence-content">
@@ -114,14 +121,18 @@ import { topBlokes, links, ui } from '../../data/campaign';
     margin: 1.75rem 0 0;
   }
 
-  .tb-impact__progress {
+  .tb-impact__link {
     margin-top: 1.4rem;
     color: var(--terrain);
   }
 
-  .tb__evidence { max-width: 65rem; margin-top: 2.5rem; }
-  .tb__evidence summary { width: fit-content; padding-block: .5rem; color: var(--on-dark-1); font-size: .9375rem; cursor: pointer; }
-  .tb__evidence summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .tb__story, .tb__faq { scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .tb__faq { margin-top: 2rem; }
+  .tb__faq, .tb__evidence { border-top: 1px solid #495748; }
+  .tb__faq summary, .tb__evidence summary { padding-block: .75rem; color: var(--road); font-weight: 600; cursor: pointer; }
+  .tb__faq summary:hover, .tb__evidence summary:hover { color: var(--gold); }
+  .tb__faq p { max-width: 62ch; }
+  .tb__faq[open] { padding-bottom: 1rem; }
   .tb__evidence-content { padding-top: 1rem; }
   .tb__evidence dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 0 0 1.5rem; }
   .tb__evidence dt { font-size: 1.125rem; font-weight: 600; }

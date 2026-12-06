@@ -406,6 +406,7 @@ export const partnership = {
   heading: 'Partner with the campaign',
   body: "If your business or community group would like to support the run, I'd love to hear from you.",
   email: lachieEmail,
+  emailSubject: 'The Long Road Home partnership enquiry',
   buttonLabel: 'Email Lachie',
 } as const;
 
@@ -425,7 +426,7 @@ export const links = {
   lachlanStuart: 'https://www.lachlanstuart.com.au/',
   instagram: 'https://www.instagram.com/lachlanstuart',
   strava: 'https://www.strava.com/clubs/capable-of-more',
-  partnerEmail: `mailto:${partnership.email}`,
+  partnerEmail: `mailto:${partnership.email}?subject=${encodeURIComponent(partnership.emailSubject)}`,
   /**
    * The Raisely campaign homepage for The Long Road Home, confirmed by Lachlan
    * on 16 September 2026 as the single external donation destination. Top Blokes

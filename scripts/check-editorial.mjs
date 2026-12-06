@@ -68,7 +68,7 @@ for (const [route, html] of pages) {
 }
 
 const home = pages.get('/');
-const sectionOrder = ['hero', 'why', 'top-blokes', 'follow', 'the-run', 'plan', 'proposed-route', 'track-record', 'team', 'partners', 'carry-the-mission'];
+const sectionOrder = ['hero', 'why', 'top-blokes', 'follow', 'the-run', 'plan', 'proposed-route', 'track-record', 'team', 'partners'];
 for (let index = 1; index < sectionOrder.length; index += 1) {
   const previous = sectionOrder[index - 1];
   const current = sectionOrder[index];
@@ -101,7 +101,10 @@ assert(home.includes('$162,802 raised for Mental Awareness Foundation'), '2025 t
 assert(home.includes('$500,000') && home.includes('Top Blokes Foundation'), 'Current fundraising goal remains separate');
 assert(home.includes('100 km a day') && home.includes('No rest days planned'), 'Daily plan remains explicit');
 assert(home.includes('Towns and updates') && home.includes('Get town announcements by email'), 'Route visitors can follow town announcements');
-assert(home.includes('A bloke reached out') && home.indexOf('data-progress-total') < home.indexOf('id="why"'), 'Opening contains the fundraising total before the personal story');
+assert(home.includes('A bloke reached out') && home.includes('data-hero-total') && home.indexOf('data-hero-total') < home.indexOf('id="why"'), 'Opening links the fundraising total to the impact section');
+const impact = home.slice(home.indexOf('id="top-blokes"'), home.indexOf('id="follow"'));
+assert(impact.includes('id="fundraising"') && impact.includes('data-progress-total') && impact.includes('data-analytics="impact-donate"'), 'The impact chapter pairs the live fundraising total with the donation action');
+assert(impact.includes('id="get-involved-from-home"') && !home.includes('data-final-call'), 'The at-home challenge remains available without a duplicate closing appeal');
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
 const sitemapURLs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]).sort();
 const canonicals = [...pages.values()].map(html => html.match(/<link rel="canonical" href="([^"]+)"/)[1]).sort();
@@ -140,7 +143,8 @@ for (const [route, count] of [['/', 1], ['/partners', 2]]) {
   assert.equal(partnerButtons.length, count, route + ': partnership enquiry links are present');
   for (const [, attributes, label] of partnerButtons) {
     assert.equal(label.trim(), 'Email Lachie');
-    assert(attributes.includes('href="mailto:lachie@themanthatcanproject.com"'), 'Partnership enquiries go directly to Lachie');
+    const href = attributes.match(/\bhref="([^"]+)"/)?.[1];
+    assert.equal(href, 'mailto:lachie@themanthatcanproject.com?subject=The%20Long%20Road%20Home%20partnership%20enquiry', route + ': partnership email opens with the approved recipient and subject');
   }
 }
 

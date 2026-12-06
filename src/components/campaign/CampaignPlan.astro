@@ -5,37 +5,29 @@ const plan = [
   {
     label: 'Daily commitment',
     value: campaign.dailyGoalMetric,
-    detail: 'The daily distance is a goal. Conditions, safety and the crew strategy will guide each day.',
+    detail: 'Conditions and safety guide how far I run each day.',
   },
   {
     label: 'Schedule',
     value: campaign.schedule,
-    detail: 'The intention is to keep moving every day from the west coast to the east coast.',
+    detail: 'I plan to run every day from the west coast to the east coast.',
   },
   {
     label: 'Moving base',
     value: 'Support vehicle and crew',
-    detail: 'The vehicle carries the crew and creates a practical base for food, recovery and life on the road.',
+    detail: 'The vehicle carries the crew and gives us a place to eat and recover.',
   },
   {
     label: 'Daily strategy',
     value: 'Medical, nutrition and logistics',
-    detail: 'The team will manage conditioning, recovery, fuelling and the practical decisions behind each day.',
+    detail: 'The crew helps me manage injuries, plan meals and adjust the day’s effort.',
   },
 ] as const;
 ---
 
 <section id="plan" class="plan-draft surface-light" aria-labelledby="plan-title">
   <div class="wrap wrap--wide">
-    <header class="plan-draft__header">
-      <div>
-        <p class="eyebrow">The plan</p>
-        <h2 id="plan-title">How the crossing works.</h2>
-      </div>
-      <div class="plan-draft__introduction">
-        <p>The run happens on foot. The crew and vehicle make it possible to keep showing up, recover and make the next safe decision.</p>
-      </div>
-    </header>
+    <h2 id="plan-title">How the crossing works</h2>
 
     <ol
       class="plan-draft__grid"
@@ -54,8 +46,7 @@ const plan = [
     </ol>
 
     <p class="plan-draft__next">
-      See the terrain and find town updates on the map.
-      <a href="#proposed-route">Explore the route</a>
+      <a href="#proposed-route">See the route and town updates</a>
     </p>
   </div>
 </section>
@@ -69,35 +60,13 @@ const plan = [
       #f4f2eb;
   }
 
-  .plan-draft::after {
-    position: absolute;
-    inset: auto -5rem -6rem auto;
-    width: 30rem;
-    height: 15rem;
-    border: 1px solid rgba(41, 74, 10, .16);
-    content: '';
-    pointer-events: none;
-    transform: rotate(-7deg);
-  }
-
-  .plan-draft__header {
-    display: grid;
-    grid-template-columns: minmax(20rem, .85fr) minmax(0, 1.15fr);
-    gap: 2rem clamp(3rem, 8vw, 8rem);
-    align-items: end;
-  }
-
   .plan-draft h2 {
-    max-width: 10ch;
     margin: 0;
+    text-wrap: balance;
     font: 400 clamp(3.5rem, 5.6vw, 6rem)/.88 var(--font-display);
     letter-spacing: -.015em;
     text-transform: uppercase;
   }
-
-  .plan-draft__introduction { max-width: 40rem; }
-  .plan-draft__introduction p { color: var(--on-light-2); font-size: 1.0625rem; }
-  .plan-draft__introduction p:last-child { margin-bottom: 0; }
 
   .plan-draft__grid {
     position: relative;
@@ -105,7 +74,7 @@ const plan = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
-    margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+    margin: clamp(1.25rem, 2.5vw, 2rem) 0 0;
     padding: 1px;
     background: rgba(41, 74, 10, .22);
     list-style: none;
@@ -165,13 +134,11 @@ const plan = [
   }
 
   @media (max-width: 68rem) {
-    .plan-draft__header { grid-template-columns: 1fr; }
-    .plan-draft__introduction { max-width: 48rem; }
     .plan-draft__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   @media (max-width: 38rem) {
-    .plan-draft h2 { font-size: clamp(3.15rem, 15vw, 4.8rem); }
+    .plan-draft h2 { font-size: clamp(2.65rem, 9vw, 3.4rem); }
     .plan-draft__grid {
       grid-template-columns: none;
       grid-auto-flow: column;

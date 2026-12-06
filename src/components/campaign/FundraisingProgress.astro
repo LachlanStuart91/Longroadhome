@@ -1,5 +1,7 @@
 ---
 import { campaign, links } from '../../data/campaign';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
 
 // Verified public Raisely aggregate. The timestamp stays with the fallback
 // for static HTML, network outages and clients with JavaScript disabled.
@@ -8,18 +10,26 @@ const snapshotDate = new Intl.DateTimeFormat('en-AU', {
   timeZone: 'Australia/Brisbane', day: 'numeric', month: 'long', year: 'numeric',
 }).format(new Date(snapshot.updatedAt));
 ---
-<div class="campaign-progress" data-campaign-progress data-state="snapshot">
-  <p class="amount"><a href={links.fundraising} data-progress-total>${snapshot.raisedAUD.toLocaleString('en-AU')}</a> raised of <strong data-progress-goal>{campaign.fundraisingTarget}</strong> for <span class="beneficiary">{campaign.beneficiary}</span></p>
-  <div class="meter" data-progress-meter hidden>
-    <progress data-progress-bar max="100" value="0" aria-label="Progress towards the Top Blokes fundraising goal"></progress>
-    <span><b data-progress-percentage></b> funded</span>
+{compact ? (
+  <a class="progress-summary" href="#fundraising">
+    <strong data-hero-total>${snapshot.raisedAUD.toLocaleString('en-AU')}</strong> raised for {campaign.beneficiary}
+  </a>
+) : (
+  <div id="fundraising" class="campaign-progress" data-campaign-progress data-state="snapshot">
+    <p class="amount"><strong data-progress-total>${snapshot.raisedAUD.toLocaleString('en-AU')}</strong> raised of <strong data-progress-goal>{campaign.fundraisingTarget}</strong></p>
+    <div class="meter" data-progress-meter hidden>
+      <progress data-progress-bar max="100" value="0" aria-label="Progress towards the Top Blokes fundraising goal"></progress>
+      <span><b data-progress-percentage></b> funded</span>
+    </div>
+    <p class="checked">Raisely · Verified <time data-progress-time datetime={snapshot.updatedAt}>{snapshotDate}</time> · AUD</p>
+    <p class="status" role="status" data-progress-status></p>
+    <a class="btn btn--gold" href={links.fundraising} data-analytics="impact-donate">Donate to Top Blokes</a>
   </div>
-  <p class="checked">Verified <time data-progress-time datetime={snapshot.updatedAt}>{snapshotDate}</time> · AUD</p>
-  <p class="status" role="status" data-progress-status></p>
-</div>
+)}
 <script>
   document.querySelectorAll<HTMLElement>('[data-campaign-progress]').forEach(root => {
-    const total = root.querySelector<HTMLAnchorElement>('[data-progress-total]')!;
+    const total = root.querySelector<HTMLElement>('[data-progress-total]')!;
+    const heroTotal = document.querySelector<HTMLElement>('[data-hero-total]');
     const goal = root.querySelector<HTMLElement>('[data-progress-goal]')!;
     const meter = root.querySelector<HTMLElement>('[data-progress-meter]')!;
     const percentage = root.querySelector<HTMLElement>('[data-progress-percentage]')!;
@@ -59,7 +69,7 @@ const snapshotDate = new Intl.DateTimeFormat('en-AU', {
         const goalText = money.format(data.goalCents / 100);
 
         total.textContent = totalText;
-        total.setAttribute('aria-label', `${totalText} raised. View the campaign on Raisely.`);
+        if (heroTotal) heroTotal.textContent = totalText;
         goal.textContent = goalText;
         percentage.textContent = percent.format(ratio);
         progress.value = safeProgress;
@@ -100,16 +110,18 @@ const snapshotDate = new Intl.DateTimeFormat('en-AU', {
 </script>
 
 <style>
-  .campaign-progress { border-top: 1px solid #495748; padding-top: .8rem; }
+  .progress-summary { display: inline-block; color: var(--road); text-underline-offset: .22em; }
+  .progress-summary strong { color: var(--gold); }
+  .campaign-progress { border-top: 1px solid #495748; margin-top: 1.25rem; padding-top: 1.1rem; scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .campaign-progress .btn { margin-top: 1rem; }
   .amount { margin: 0; color: var(--road); font-size: clamp(.95rem,1.3vw,1.18rem); line-height: 1.45; }
-  .amount a { color: var(--gold); font-weight: 600; text-underline-offset: .18em; }
-  .beneficiary { white-space: nowrap; }
+  .amount [data-progress-total] { display: inline-block; color: var(--gold); font: 400 clamp(2.4rem, 4vw, 3.5rem)/1 var(--font-display); vertical-align: -.08em; }
   .meter { display: flex; align-items: center; gap: .7rem; margin: .35rem 0; }
   .meter[hidden] { display: none; }
   .meter span, .checked, .status { font-size: .75rem; color: var(--on-dark-2); }
   .checked, .status { margin: .25rem 0 0; }
   .status:empty { display: none; }
-  progress { height: .42rem; width: min(14rem,60%); appearance: none; background: #36463a; border: 0; border-radius: 1rem; overflow: hidden; }
+  progress { height: .55rem; width: min(21rem,65%); appearance: none; background: #36463a; border: 0; border-radius: 1rem; overflow: hidden; }
   progress::-webkit-progress-bar { background: #36463a; }
   progress::-webkit-progress-value { background: var(--gold); }
   progress::-moz-progress-bar { background: var(--gold); }

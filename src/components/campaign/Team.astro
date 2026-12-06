@@ -6,16 +6,16 @@ import { campaignTeam } from '../../data/campaign-team';
 <section id="team" class="team-draft surface-dark" aria-labelledby="team-draft-title">
   <div class="wrap wrap--wide">
     <header class="team-draft__intro">
-      <div>
-        <p class="eyebrow">The crew</p>
-        <h2 id="team-draft-title">No one crosses Australia alone.</h2>
-      </div>
-      <p>Five of us, Lachlan included. Meet the people carrying the physical, practical and personal weight of the journey.</p>
+      <h2 id="team-draft-title">Meet the crew</h2>
+      <p>No one crosses Australia alone. Get to know the people behind the run.</p>
     </header>
 
+    <nav class="crew-jumps" aria-label="Choose a crew member">
+      {campaignTeam.map(member => <a href={`#card-${member.id}`}>{member.firstName}</a>)}
+    </nav>
     <div class="team-draft__grid" role="list" aria-label="Campaign crew">
       {campaignTeam.map(member => (
-        <article class="crew-card" role="listitem" data-member={member.id} aria-labelledby={`crew-${member.id}`}>
+        <article class="crew-card" id={`card-${member.id}`} tabindex="-1" role="listitem" data-member={member.id} aria-labelledby={`crew-${member.id}`}>
           <div
             class="crew-card__portrait"
             style={`--portrait-position:${member.cardPosition ?? '50% 50%'};--portrait-scale:${member.cardScale ?? 1}`}
@@ -36,7 +36,7 @@ import { campaignTeam } from '../../data/campaign-team';
             {member.roleDetail && <p class="crew-card__role-detail">{member.roleDetail}</p>}
             <p class="crew-card__intro">{member.introduction}</p>
             <a class="crew-card__link" href={member.profilePath} data-analytics="team-profile">
-              Meet {member.firstName}
+              Read {member.firstName}’s profile
             </a>
           </div>
         </article>
@@ -48,6 +48,22 @@ import { campaignTeam } from '../../data/campaign-team';
     </div>
   </div>
 </section>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('#team .team-draft__grid');
+  if (grid && 'IntersectionObserver' in window) {
+    const links = document.querySelectorAll<HTMLAnchorElement>('.crew-jumps a');
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.find(entry => entry.intersectionRatio >= .6);
+      if (!visible) return;
+      for (const link of links) {
+        if (link.hash === '#' + visible.target.id) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }, { root: grid, threshold: .6 });
+    for (const card of grid.children) observer.observe(card);
+  }
+</script>
 
 <style>
   .team-draft {
@@ -72,20 +88,21 @@ import { campaignTeam } from '../../data/campaign-team';
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr);
-    gap: 2rem 6rem;
+    gap: .7rem 4rem;
     align-items: end;
-    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    margin-bottom: clamp(1.4rem, 3vw, 2.5rem);
   }
 
   .team-draft h2 {
-    max-width: 13ch;
     margin: 0;
     font: 400 clamp(3.5rem, 6.8vw, 7rem)/.9 var(--font-display);
     letter-spacing: -.015em;
     text-transform: uppercase;
   }
 
-  .team-draft__intro > p { color: var(--on-dark-2); }
+  .team-draft__intro > p { margin: 0; max-width: 34ch; color: var(--road); font-size: 1.125rem; }
+  .crew-jumps { display: none; }
+  .crew-card { scroll-margin-top: calc(var(--header-h) + .75rem); }
 
   .team-draft__grid {
     position: relative;
@@ -169,13 +186,13 @@ import { campaignTeam } from '../../data/campaign-team';
     min-height: 2.75rem;
     align-items: center;
     padding-block: .4rem;
-    color: var(--road);
+    color: var(--gold);
     font-size: 1rem;
     font-weight: 600;
     text-underline-offset: .28em;
   }
 
-  .crew-card__link:hover { color: var(--gold); }
+  .crew-card__link:hover { color: var(--road); }
 
   .team-draft__waiting {
     position: relative;
@@ -212,6 +229,10 @@ import { campaignTeam } from '../../data/campaign-team';
   }
 
   @media (max-width: 47.5rem) {
+    .crew-jumps { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+    .crew-jumps a { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .9rem; border: 1px solid #69795e; color: var(--road); text-decoration: none; font-weight: 600; }
+    .crew-jumps a:is(:hover, :focus-visible) { border-color: var(--gold); color: var(--gold); }
+    .crew-jumps a[aria-current='true'] { background: var(--gold); border-color: var(--gold); color: var(--near); }
     .team-draft { padding-block: 3.75rem; }
     .team-draft__intro,
     .team-draft__waiting { grid-template-columns: 1fr; }

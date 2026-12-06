@@ -3,31 +3,6 @@
 
 <script>
   const enhanceCampaign = () => {
-    const route = document.querySelector<HTMLElement>('.campaign-story #proposed-route');
-    const elevation = route?.querySelector<HTMLElement>(':scope > .route__elevation');
-
-    if (route && elevation && !route.querySelector('[data-route-disclosure]')) {
-      const details = document.createElement('details');
-      details.className = 'route-disclosure surface-light';
-      details.dataset.routeDisclosure = '';
-
-      const summary = document.createElement('summary');
-      const copy = document.createElement('span');
-      const label = document.createElement('strong');
-      const description = document.createElement('span');
-      const control = document.createElement('i');
-
-      copy.className = 'route-disclosure__copy';
-      label.textContent = 'Explore the terrain';
-      description.textContent = 'Open the interactive elevation profile';
-      control.setAttribute('aria-hidden', 'true');
-      copy.append(label, description);
-      summary.append(copy, control);
-      details.append(summary);
-      elevation.before(details);
-      details.append(elevation);
-    }
-
     const name = document.querySelector<HTMLInputElement>('#follow input[name="fields[name]"]');
     const label = name?.labels?.[0];
     if (name && label && !label.textContent?.includes('optional')) {
@@ -56,12 +31,10 @@
   .site-header .mark { display: inline-flex; min-height: 2.75rem; align-items: center; }
 
   .campaign-story .odometer-replay,
-  .campaign-story .tb__evidence summary,
   .campaign-story .campaign-progress__amount {
     min-height: 2.75rem;
   }
 
-  .campaign-story .tb__evidence summary,
   .campaign-story .campaign-progress__amount { display: inline-flex; align-items: center; }
 
   .footer a {
@@ -78,62 +51,6 @@
   .campaign-story .route-stops__content > p,
   .campaign-story .route-stops li strong { font-size: 1rem; }
 
-  .route-disclosure {
-    border: 0;
-    background: var(--road);
-    color: var(--near);
-  }
-
-  .route-disclosure > summary {
-    display: flex;
-    min-height: 5.5rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    max-width: var(--wrap);
-    margin-inline: auto;
-    padding: 1.2rem var(--gutter);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .route-disclosure > summary::-webkit-details-marker { display: none; }
-
-  .route-disclosure__copy { display: grid; gap: .25rem; }
-  .route-disclosure__copy strong {
-    font: 400 clamp(2rem, 3vw, 2.5rem)/1 var(--font-display);
-    text-transform: uppercase;
-  }
-  .route-disclosure__copy span { color: var(--on-light-2); font-size: 1rem; }
-
-  .route-disclosure > summary > i {
-    position: relative;
-    width: 2.75rem;
-    height: 2.75rem;
-    flex: 0 0 auto;
-    border: 1px solid rgba(41, 74, 10, .4);
-  }
-
-  .route-disclosure > summary > i::before,
-  .route-disclosure > summary > i::after {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 1rem;
-    height: 2px;
-    background: var(--terrain);
-    content: '';
-    transform: translate(-50%, -50%);
-  }
-
-  .route-disclosure > summary > i::after { transform: translate(-50%, -50%) rotate(90deg); }
-  .route-disclosure[open] > summary > i::after { transform: translate(-50%, -50%) rotate(0); }
-
-  .route-disclosure .route__elevation {
-    border-top: 1px solid rgba(41, 74, 10, .18);
-  }
-
-  .campaign-story .final-call__other-ways > a,
   .campaign-story .capable-modal__trigger,
   .campaign-story .capable-modal__link,
   .campaign-story .capable-modal__close {
@@ -148,8 +65,4 @@
     min-height: 3rem !important;
   }
 
-  @media (max-width: 38rem) {
-    .route-disclosure > summary { min-height: 5rem; }
-    .route-disclosure__copy strong { font-size: 2rem; }
-  }
 </style>
