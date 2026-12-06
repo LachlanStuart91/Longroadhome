@@ -1,5 +1,6 @@
 ---
 import { newsletter, privacy, links } from '../data/campaign';
+import Photograph from './Photograph.astro';
 ---
 <section id="follow" class="follow surface-light" aria-labelledby="follow-title">
   <div class="wrap follow__layout">
@@ -14,16 +15,25 @@ import { newsletter, privacy, links } from '../data/campaign';
         <p class="follow__helper" role="status" data-newsletter-status>Loading the email signup…</p>
         <button type="button" class="text-link follow__retry" data-newsletter-retry hidden>Reload the signup form</button>
       </div>
-      <div class="ml-embedded" data-form="q8HCNv"></div>
+      <div class="ml-embedded" data-form="q8HCNv" data-submit-label={newsletter.buttonLabel}></div>
       <noscript>
         <p class="follow__helper">The signup form needs JavaScript to load. Turn it on and reload the page to subscribe.</p>
       </noscript>
       <p class="follow__notice">
         {privacy.collectionNotice}{' '}
-        <a href={links.privacy}>{privacy.collectionNoticeLink}</a>{' '}
-        {privacy.collectionNoticeTail}
+        <a href={links.privacy}>{privacy.collectionNoticeLink}</a>
       </p>
     </div>
+    <figure id="email-preview" class="sample-email" aria-labelledby="sample-caption">
+      <figcaption id="sample-caption">Sample email</figcaption>
+      <div class="sample-email__sheet">
+        <div class="sample-email__sender"><span>From</span> Lachie Stuart</div>
+        <h3>Before the first kilometre</h3>
+        <Photograph photo="running-woodland" alt="Lachie running along a tree-lined path during his earlier marathon challenge." sizes="(max-width: 46rem) 90vw, 29rem" />
+        <p>Last time it was 58 marathons in 58 days. This time I’m aiming for 100 km a day. The part I keep thinking about is lacing up again the next morning.</p>
+        <p class="sample-email__signoff">Lachie</p>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -116,11 +126,21 @@ import { newsletter, privacy, links } from '../data/campaign';
     };
 
     const enhanceForm = () => {
+      // The embed prints this stock privacy reference as plain text. The linked
+      // disclosure directly below the form supplies the policy destination.
+      const permissions = embed.querySelector('.privacy-policy p');
+      if (permissions?.textContent?.trim() === 'You can unsubscribe anytime. For more details, review our Privacy Policy.' && !permissions.children.length) {
+        permissions.textContent = 'You can unsubscribe at any time.';
+      }
+      const submit = embed.querySelector<HTMLButtonElement>('button.primary[type="submit"]');
+      if (submit && embed.dataset.submitLabel && submit.textContent?.trim() === 'Subscribe') {
+        submit.textContent = embed.dataset.submitLabel;
+      }
       if (embed.querySelector('input[name="fields[email]"]')) {
         if (loading) loading.hidden = true;
         window.clearTimeout(loadingTimeout);
       }
-      for (const [field, labelText] of [['name', 'Name (optional)'], ['email', 'Email']]) {
+      for (const [field, labelText] of [['name', 'Name (optional)'], ['email', 'Email']] as const) {
         const input = embed.querySelector<HTMLInputElement>(`input[name="fields[${field}]"]`);
         if (!input) continue;
         input.id ||= `journey-${field}`;
@@ -131,6 +151,8 @@ import { newsletter, privacy, links } from '../data/campaign';
           input.before(label);
           input.setAttribute('aria-label', field === 'name' ? 'Name, optional' : labelText);
         }
+        input.autocomplete = field;
+        if (input.labels?.length && input.placeholder.toLowerCase() === field) input.removeAttribute('placeholder');
         if (field === 'email') enhanceEmail(input);
       }
     };
@@ -147,22 +169,29 @@ import { newsletter, privacy, links } from '../data/campaign';
 </script>
 
 <style>
-  .follow { padding-block: var(--editorial-space); background: #d4dbcf; }
+  .follow { padding-block: var(--editorial-space); background: #e4e7da; }
   .follow__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 25rem;
-    gap: clamp(2.5rem, 7vw, 6rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+    grid-template-areas: 'intro sample' 'form sample';
+    gap: 1.45rem clamp(2rem, 7vw, 6rem);
     align-items: start;
   }
-  .follow h2 {
-    margin: 0; max-width: 17ch; font-family: var(--font-support);
-    font-size: clamp(2.25rem, 3.7vw, 3.5rem); font-weight: 600;
-    letter-spacing: -.025em; line-height: 1.12;
-  }
-  .follow header > p:not(.eyebrow) { margin: 1.25rem 0 0; max-width: 32rem; color: var(--on-light-2); }
-  .follow__form { min-height: 20rem; min-width: 0; }
+  header { grid-area: intro; }
+  .follow h2 { max-width: 16ch; margin: 0; font: 400 clamp(3rem, 5vw, 4.9rem)/.95 var(--font-display); text-transform: uppercase; text-wrap: balance; }
+  .follow header > p:not(.eyebrow) { margin: .9rem 0 0; max-width: 44ch; }
+  .follow__form { grid-area: form; min-width: 0; max-width: 30rem; width: 100%; }
+  .sample-email { grid-area: sample; align-self: center; min-width: 0; margin: 0; }
+  .sample-email figcaption { margin: 0 0 .5rem; font: 600 .875rem/1.4 var(--font-support); color: var(--terrain); }
+  .sample-email__sheet { padding: clamp(1rem, 2.4vw, 2rem); border: 1px solid #b9c0b0; border-top: .28rem solid var(--terrain); background: #fffdf8; box-shadow: .4rem .4rem 0 #cbd2c0; }
+  .sample-email__sender { display: flex; gap: .65rem; align-items: baseline; padding-bottom: .7rem; border-bottom: 1px solid var(--hairline-light); font-weight: 600; font-size: .95rem; }
+  .sample-email__sender span { font-weight: 400; color: var(--on-light-2); }
+  .sample-email h3 { margin: 1rem 0 .85rem; font: 600 clamp(1.45rem, 2.35vw, 2.1rem)/1.1 var(--font-support); }
+  .sample-email :global(img) { width: 100%; aspect-ratio: 2.1; height: auto; object-fit: cover; object-position: 50% 72%; }
+  .sample-email p { margin: 1rem 0 0; max-width: 48ch; line-height: 1.55; }
+  .sample-email .sample-email__signoff { margin-top: .7rem; font-weight: 600; }
   .follow__notice {
-    width: 100%; max-width: 400px; margin: 1.25rem auto 0;
+    width: 100%; margin: .7rem 0 0;
     color: var(--on-light-2); font-size: .875rem; line-height: 1.6;
   }
   .follow__notice a { color: var(--terrain); text-underline-offset: .18em; }
@@ -170,20 +199,23 @@ import { newsletter, privacy, links } from '../data/campaign';
   .follow__loading[hidden], .follow__retry[hidden] { display: none; }
   .follow__retry { border: 0; padding-inline: 0; background: transparent; cursor: pointer; text-decoration: underline; }
   .follow__loading { margin-bottom: 1rem; }
-  .follow :global(.ml-form-embedWrapper) { background: transparent !important; }
+  .follow :global(.ml-form-embedWrapper) { width: 100% !important; max-width: none !important; background: transparent !important; }
   .follow :global(.ml-form-embedWrapper .ml-form-embedBody) { padding: 0 !important; }
   .follow :global(.ml-form-embedContent) { display: none; }
   #follow :global(.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input) {
     font-family: var(--font-body); font-size: 1rem !important; border-radius: 2px !important;
   }
   .follow :global(.ml-field-group label) { color: var(--near) !important; }
+  #follow :global(.ml-embedded .ml-form-embedSubmit button.primary) { background: var(--terrain) !important; color: white !important; font: 600 1.05rem/1.4 var(--font-support) !important; }
+  #follow :global(.ml-embedded .ml-form-embedSubmit button.primary:hover) { background: var(--near) !important; }
+  #follow :global(.ml-embedded .privacy-policy p) { font-size: .875rem !important; line-height: 1.5 !important; }
   .follow :global(.ml-field-group .newsletter-error) {
     margin: .5rem 0 0; color: #8a2424;
     font: 400 .875rem/1.5 var(--font-body);
   }
   .follow :global(.newsletter-error:empty) { display: none; }
-  @media (max-width: 56.25rem) {
-    .follow__layout { grid-template-columns: 1fr; gap: 1.75rem; }
-    .follow__form { max-width: 25rem; width: 100%; }
+  @media (max-width: 46rem) {
+    .follow__layout { grid-template-columns: 1fr; grid-template-areas: 'intro' 'form' 'sample'; gap: 1.35rem; }
+    .sample-email { max-width: 30rem; }
   }
 </style>

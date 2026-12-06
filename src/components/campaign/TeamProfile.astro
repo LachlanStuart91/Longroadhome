@@ -28,6 +28,10 @@ const sectionId = (heading: string) => heading
       </nav>
 
       <div class="profile-hero__layout">
+        <div class="profile-hero__heading">
+          <p class="eyebrow">{member.role}</p>
+          <h1>{member.name}</h1>
+        </div>
         <div class="profile-hero__portrait">
           <Image
             src={member.photo}
@@ -40,8 +44,6 @@ const sectionId = (heading: string) => heading
           />
         </div>
         <div class="profile-hero__copy">
-          <p class="eyebrow">{member.role}</p>
-          <h1>{member.name}</h1>
           {member.roleDetail && <p class="profile-hero__role-detail">{member.roleDetail}</p>}
           {member.officialTitle && <p class="profile-hero__official">Official title: {member.officialTitle}</p>}
           <p class="profile-hero__introduction">{member.introduction}</p>
@@ -127,11 +129,16 @@ const sectionId = (heading: string) => heading
   .profile-hero__layout {
     display: grid;
     grid-template-columns: minmax(18rem, .92fr) minmax(0, 1.08fr);
-    gap: clamp(2.5rem, 7vw, 7rem);
-    align-items: center;
+    grid-template-areas: 'photo heading' 'photo bio';
+    gap: 1rem clamp(2.5rem, 7vw, 7rem);
   }
+  .profile-hero__heading { grid-area: heading; align-self: end; }
+  .profile-hero__copy { grid-area: bio; align-self: start; }
+  .profile-hero__copy > :first-child { margin-top: 0; }
 
   .profile-hero__portrait {
+    grid-area: photo;
+    align-self: center;
     position: relative;
     border: 1px solid rgba(248, 195, 2, .66);
     box-shadow: 0 2rem 5rem rgba(0, 0, 0, .28), 0 0 3rem rgba(248, 195, 2, .08);
@@ -190,10 +197,14 @@ const sectionId = (heading: string) => heading
     .profile-hero__layout,
     .profile-story__layout { grid-template-columns: 1fr; }
     .profile-story aside { position: static; }
+    .profile-hero__layout { grid-template-areas: 'heading' 'photo' 'bio'; }
+    .profile-hero h1 { max-width: none; text-wrap: balance; }
+    .profile-hero__portrait :global(img) { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; }
+    .profile-breadcrumb { margin-bottom: 1.35rem; }
   }
 
   @media (max-width: 38rem) {
-    .profile-hero h1 { font-size: clamp(4rem, 22vw, 6rem); }
+    .profile-hero h1 { font-size: clamp(3.4rem, 15vw, 5rem); }
     .profile-next__layout { grid-template-columns: 1fr 1fr; }
     .profile-next__team { grid-column: 1 / -1; grid-row: 1; }
   }

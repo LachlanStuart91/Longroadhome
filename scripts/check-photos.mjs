@@ -26,10 +26,8 @@ for (const [name, photo] of Object.entries(photographs)) {
 for (const page of ['index', 'capable-of-more']) {
   const html = await readFile(`dist/${page}.html`, 'utf8');
   const images = [...html.matchAll(/<img\b[^>]*src="\/images\/web\/[^>]+>/g)].map(match => match[0]);
-  // The campaign story homepage intentionally reuses the approved source set
-  // across the hero, crossing, why and track-record chapters. Count instances,
-  // then validate every instance against the complete responsive source set.
-  assert.equal(images.length, page === 'index' ? 2 : 1);
+  const expectedPhotos = page === 'index' ? ['between-runs', 'running-woodland', 'on-the-road'] : ['running-woodland'];
+  assert.deepEqual(images.map(tag => Object.keys(photographs).find(name => tag.includes(`/web/${name}-`))), expectedPhotos);
   for (const tag of images) {
     const name = Object.keys(photographs).find(name => tag.includes(`/web/${name}-`));
     assert(name);

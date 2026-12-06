@@ -283,16 +283,12 @@ export const references = {
 
 /** Crisis support destinations, checked against each service's own page. */
 export const support = {
-  lifeline: 'https://www.lifeline.org.au/get-help/national-services/lifeline-crisis-support',
-  kidsHelpline: 'https://www.kidshelpline.com.au/about/faqs',
+  services: [
+    { name: 'Lifeline', description: 'Crisis support', website: 'https://www.lifeline.org.au/get-help/national-services/lifeline-crisis-support', number: '13 11 14', telephone: 'tel:131114' },
+    { name: 'Kids Helpline', description: 'Free, confidential counselling for ages 5 to 25', website: 'https://www.kidshelpline.com.au/about/faqs', number: '1800 55 1800', telephone: 'tel:1800551800' },
+  ],
+  emergency: { number: '000', telephone: 'tel:000' },
 } as const;
-
-/**
- * A run of copy that may carry a link. Kept as segments rather than as markup
- * so the sentence stays readable here, the destinations stay in this file, and
- * no HTML can drift into the campaign data.
- */
-export type Segment = { readonly text: string; readonly href?: string };
 
 export const topBlokes = {
   eyebrow: 'Top Blokes Foundation',
@@ -312,41 +308,16 @@ export const topBlokes = {
     {
       qualifier: 'More than',
       figure: '2 in 5',
-      description: 'young men aged 18 to 24 have recently experienced symptoms of depression.',
+      description: 'men aged 18 to 24 reported at least mild symptoms of depression in the two weeks before they were surveyed.',
+      source: { label: 'Ten to Men survey, 2013–14 · Australian Institute of Family Studies', url: references.tenToMen },
     },
     {
       qualifier: 'Almost',
       figure: '3 in 4',
-      description: 'young Australians aged 10 to 24 who died by suicide were male.',
+      description: 'people aged 10 to 24 who died by suicide in Australia between 2006 and 2015 were boys or young men.',
+      source: { label: 'National coronial study, Medical Journal of Australia', url: references.mja },
     },
   ],
-  sourceLine: [
-    { text: 'Sources: Top Blokes Foundation, ' },
-    { text: 'Lift the Load', href: references.liftTheLoad },
-    { text: '; Australian Institute of Family Studies, ' },
-    { text: 'Ten to Men Insights', href: references.tenToMen },
-    { text: ', 2020; ' },
-    { text: 'Medical Journal of Australia', href: references.mja },
-    { text: ', 2021, using national coronial data from 2006 to 2015.' },
-  ] as readonly Segment[],
-  /**
-   * Help seeking sits directly beneath the statistics, where someone affected
-   * by them actually is, rather than at the foot of the section. Wording for
-   * both services was checked against each service's own page.
-   */
-  supportLine: [
-    { text: 'If this content raises anything for you, ' },
-    { text: 'Lifeline', href: support.lifeline },
-    { text: ' is available 24/7 on ' },
-    { text: '13 11 14', href: 'tel:131114' },
-    { text: '. ' },
-    { text: 'Kids Helpline', href: support.kidsHelpline },
-    { text: ' provides free, confidential 24/7 counselling for young people aged 5 to 25 on ' },
-    { text: '1800 55 1800', href: 'tel:1800551800' },
-    { text: '. If you or someone else is in immediate danger, call ' },
-    { text: '000', href: 'tel:000' },
-    { text: '.' },
-  ] as readonly Segment[],
   /** The section finishes on Lachlan's reason, not on an administrative note. */
   reason:
     "I remember how confusing my teenage years could be, and I didn't always have the right people around me. Now I've got a young boy of my own. That's why I'm supporting Top Blokes.",
@@ -447,12 +418,12 @@ export const links = {
 
 export const newsletter = {
   promise:
-    'Follow the journey with weekly updates, announcements, event invitations and ways to get involved.',
+    'Each week I’ll write to you about training for 100 km days and life with the crew. I’ll share town stops as we confirm them, so you can see when we’re heading your way.',
   /** The embed is supplied and sufficient: form q8HCNv, account 2595519. */
-  eyebrow: 'Follow the journey',
-  heading: 'Join my email list.',
-  /** MailerLite renders the fields, button and messages. Nothing here overrides
-   *  what the account is configured to show. */
+  eyebrow: 'A weekly email from Lachie',
+  heading: 'The stories the map can’t tell.',
+  buttonLabel: 'Send me the weekly email',
+  /** MailerLite owns subscription, validation and double opt-in. */
   configuration: pending(
     'MailerLite embed supplied (form q8HCNv, account 2595519). Connection, actual fields, confirmation behaviour and subscriber destination are verified in Stage 7.',
   ),
@@ -479,9 +450,8 @@ export const privacy = {
     'This page explains what happens to your information when you use thelongroadhome.com.au. It is written to be read, not to be waded through.',
   /** Shown beneath the signup form. Must always describe the live form. */
   collectionNotice:
-    'Lachlan Stuart collects your name and email address to send you updates, announcements and invitations for The Long Road Home. MailerLite manages the list and will send you a confirmation email. Your subscription starts only after you confirm it. You can unsubscribe at any time using the link in any email. See the',
+    'I use MailerLite to send these updates and invitations. Check your inbox to confirm your subscription.',
   collectionNoticeLink: 'Privacy Policy',
-  collectionNoticeTail: 'for details.',
 } as const;
 
 export const providerPolicies = {

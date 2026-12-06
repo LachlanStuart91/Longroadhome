@@ -1,7 +1,8 @@
 ---
+import ResearchAndSupport from './ResearchAndSupport.astro';
 import { Image } from 'astro:assets';
 import topBlokesLogo from '../../images/top-blokes-proud-supporter-logo.png';
-import { topBlokes, links, ui } from '../../data/campaign';
+import { topBlokes, links } from '../../data/campaign';
 import FundraisingProgress from './FundraisingProgress.astro';
 import CapableOfMoreModal from './CapableOfMoreModal.astro';
 ---
@@ -39,28 +40,7 @@ import CapableOfMoreModal from './CapableOfMoreModal.astro';
       <p>Yes. Pick a distance that means something to you and walk, run, swim or ride it. You can set up your own fundraising page and invite your mates to back you.</p>
       <CapableOfMoreModal />
     </details>
-    <details class="tb__evidence">
-      <summary>Research and support</summary>
-      <div class="tb__evidence-content">
-        <dl>
-          {topBlokes.evidence.map(item => (
-            <div><dt>{item.qualifier} {item.figure}</dt><dd>{item.description}</dd></div>
-          ))}
-        </dl>
-        <p class="tb__sources">
-          {topBlokes.sourceLine.map(seg => seg.href
-            ? <a href={seg.href} target="_blank" rel="noopener">{seg.text}<span class="visually-hidden">, {ui.newTab}</span></a>
-            : seg.text)}
-        </p>
-        <p class="tb__support">
-          {topBlokes.supportLine.map(seg => !seg.href
-            ? seg.text
-            : seg.href.startsWith('tel:')
-              ? <a href={seg.href}>{seg.text}</a>
-              : <a href={seg.href} target="_blank" rel="noopener">{seg.text}<span class="visually-hidden">, {ui.newTab}</span></a>)}
-        </p>
-      </div>
-    </details>
+    <ResearchAndSupport />
   </div>
 </section>
 
@@ -128,24 +108,14 @@ import CapableOfMoreModal from './CapableOfMoreModal.astro';
 
   .tb__story, .tb__faq { scroll-margin-top: calc(var(--header-h) + 1rem); }
   .tb__faq { margin-top: 2rem; }
-  .tb__faq, .tb__evidence { border-top: 1px solid #495748; }
-  .tb__faq summary, .tb__evidence summary { padding-block: .75rem; color: var(--road); font-weight: 600; cursor: pointer; }
-  .tb__faq summary:hover, .tb__evidence summary:hover { color: var(--gold); }
+  .tb__faq { border-top: 1px solid #495748; }
+  .tb__faq summary { padding-block: .75rem; color: var(--road); font-weight: 600; cursor: pointer; }
+  .tb__faq summary:hover { color: var(--gold); }
   .tb__faq p { max-width: 62ch; }
   .tb__faq[open] { padding-bottom: 1rem; }
-  .tb__evidence-content { padding-top: 1rem; }
-  .tb__evidence dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 0 0 1.5rem; }
-  .tb__evidence dt { font-size: 1.125rem; font-weight: 600; }
-  .tb__evidence dd { margin: .5rem 0 0; color: var(--on-dark-2); }
-  .tb__sources, .tb__support { max-width: none; color: var(--on-dark-2); font-size: .875rem; }
-  .tb__evidence a { color: var(--on-dark-1); text-underline-offset: .2em; }
-  .tb__support a[href^='tel:'] { white-space: nowrap; }
 
   @media (max-width: 56.25rem) {
     .tb__layout { grid-template-columns: 1fr; }
   }
 
-  @media (max-width: 38rem) {
-    .tb__evidence dl { grid-template-columns: 1fr; }
-  }
 </style>

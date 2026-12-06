@@ -1,0 +1,57 @@
+---
+import { topBlokes, support } from '../../data/campaign';
+---
+
+<details class="tb__evidence">
+  <summary>Research and support</summary>
+  <div class="evidence-layout" id="research-and-support">
+    <div class="studies">
+      <h3>What the research found</h3>
+      <ul role="list">
+        {topBlokes.evidence.map(item => (
+          <li>
+            <p><strong>{item.qualifier} {item.figure}</strong> {item.description}</p>
+            <a href={item.source.url}>{item.source.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <aside class="contacts panel-light" aria-labelledby="research-support-title">
+      <h3 id="research-support-title">Need to talk?</h3>
+      <p>These services are available around the clock.</p>
+      <ul role="list">
+        {support.services.map(service => (
+          <li>
+            <a href={service.website}>{service.name}</a>
+            <a class="number" href={service.telephone} aria-label={`Call ${service.name} on ${service.number}`}>{service.number}</a>
+            <small>{service.description}</small>
+          </li>
+        ))}
+      </ul>
+      <p class="emergency">In immediate danger? Call <a class="number" href={support.emergency.telephone}>{support.emergency.number}</a>.</p>
+    </aside>
+  </div>
+</details>
+
+<style>
+  details { border-block: 1px solid #495748; }
+  summary { cursor: pointer; padding-block: .85rem; color: var(--road); font-weight: 600; }
+  summary:hover { color: var(--gold); }
+  .evidence-layout { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(1.5rem,4vw,4rem); align-items: start; padding-block: .85rem 1.75rem; scroll-margin-top: calc(var(--header-h) + 1.25rem); }
+  h3 { margin: 0; font: 600 clamp(1.35rem,2vw,1.65rem)/1.25 var(--font-support); }
+  ul { padding: 0; margin: 0; list-style: none; }
+  .studies li { padding-block: 1rem; }
+  .studies li + li { border-top: 1px solid #405040; }
+  .studies p { margin: 0; max-width: 49ch; line-height: 1.55; color: var(--road); }
+  .studies p strong { color: var(--gold); }
+  .studies a { display: inline-block; margin-top: .35rem; padding-block: .25rem; font-size: .9rem; color: var(--on-dark-2); text-underline-offset: .2em; }
+  .contacts { background: #f1efe6; padding: clamp(1.05rem,2.5vw,1.75rem); color: var(--near); }
+  .contacts > p { margin: .45rem 0 1rem; color: var(--on-light-2); font-size: .9375rem; line-height: 1.5; }
+  .contacts li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: .5rem; border-top: 1px solid var(--hairline-light); padding: .25rem 0 .65rem; }
+  .contacts small { grid-column: 1 / -1; font-size: .875rem; color: var(--on-light-2); }
+  .contacts a { color: var(--terrain); font-weight: 600; text-underline-offset: .2em; }
+  .number { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+  .contacts .emergency { margin: 0; padding-top: .5rem; border-top: 1px solid var(--hairline-light); }
+  @media (max-width: 51rem) { .evidence-layout { grid-template-columns: 1fr; gap: .75rem; } }
+</style>

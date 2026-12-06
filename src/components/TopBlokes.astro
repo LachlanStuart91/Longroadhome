@@ -1,7 +1,8 @@
 ---
+import ResearchAndSupport from './campaign/ResearchAndSupport.astro';
 import { Image } from 'astro:assets';
 import topBlokesLogo from '../images/top-blokes-proud-supporter-logo.png';
-import { topBlokes, links, ui } from '../data/campaign';
+import { topBlokes, links } from '../data/campaign';
 import FundraisingTotal from './FundraisingTotal.astro';
 ---
 <section id="top-blokes" class="tb surface-dark" aria-labelledby="tb-title">
@@ -23,28 +24,7 @@ import FundraisingTotal from './FundraisingTotal.astro';
                widths={[280,560]} sizes="(max-width: 23.75rem) 220px, 280px" format="png" loading="lazy" />
       </section>
     </div>
-    <details class="tb__evidence">
-      <summary>Research and support</summary>
-      <div class="tb__evidence-content">
-        <dl>
-          {topBlokes.evidence.map((item) => (
-            <div><dt>{item.qualifier} {item.figure}</dt><dd>{item.description}</dd></div>
-          ))}
-        </dl>
-        <p class="tb__sources">
-          {topBlokes.sourceLine.map((seg) => seg.href
-            ? <a href={seg.href} target="_blank" rel="noopener">{seg.text}<span class="visually-hidden">, {ui.newTab}</span></a>
-            : seg.text)}
-        </p>
-        <p class="tb__support">
-          {topBlokes.supportLine.map((seg) => !seg.href
-            ? seg.text
-            : seg.href.startsWith('tel:')
-              ? <a href={seg.href}>{seg.text}</a>
-              : <a href={seg.href} target="_blank" rel="noopener">{seg.text}<span class="visually-hidden">, {ui.newTab}</span></a>)}
-        </p>
-      </div>
-    </details>
+    <ResearchAndSupport />
   </div>
 </section>
 <style>
@@ -58,16 +38,5 @@ import FundraisingTotal from './FundraisingTotal.astro';
   .tb__appeal { margin-top: 1.5rem; }
   .tb__donate .btn { display: flex; gap: 1rem; margin-top: .5rem; white-space: normal; }
   .tb__logo { display: block; width: 17.5rem; max-width: 100%; height: auto; margin: 1.5rem auto 0; }
-  .tb__evidence { margin-top: 2.5rem; max-width: 65rem; }
-  .tb__evidence summary { width: fit-content; padding-block: .5rem; color: var(--on-dark-1); font-size: .9375rem; cursor: pointer; }
-  .tb__evidence summary:hover { text-decoration: underline; text-underline-offset: .2em; }
-  .tb__evidence-content { padding-top: 1rem; }
-  .tb__evidence dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 0 0 1.5rem; }
-  .tb__evidence dt { font-weight: 600; font-size: 1.125rem; }
-  .tb__evidence dd { margin: .5rem 0 0; color: var(--on-dark-2); }
-  .tb__sources, .tb__support { max-width: none; color: var(--on-dark-2); font-size: .875rem; }
-  .tb__evidence a { color: var(--on-dark-1); text-underline-offset: .2em; }
-  .tb__support a[href^='tel:'] { white-space: nowrap; }
   @media (max-width: 56.25rem) { .tb__layout { grid-template-columns: 1fr; } }
-  @media (max-width: 38rem) { .tb__evidence dl { grid-template-columns: 1fr; } }
 </style>
