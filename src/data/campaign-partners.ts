@@ -31,6 +31,7 @@ export type CampaignPartner = {
  * wording and destinations. The public partner grid stays absent while empty.
  */
 export type PartnerTier = {
+  readonly id: 'principal' | 'major' | 'support' | 'community';
   readonly label: string;
   readonly memberLabel: string;
   readonly featured?: boolean;
@@ -40,6 +41,7 @@ export type PartnerTier = {
 // Website Partner Logos (Dec 2026) defines the public tiers. Names within each tier are alphabetical.
 export const partnerTiers: readonly PartnerTier[] = [
   {
+    id: 'principal',
     label: 'Principal partner',
     memberLabel: 'Principal partner',
     featured: true,
@@ -48,6 +50,7 @@ export const partnerTiers: readonly PartnerTier[] = [
     ],
   },
   {
+    id: 'major',
     label: 'Major partners',
     memberLabel: 'Major partner',
     partners: [
@@ -58,6 +61,7 @@ export const partnerTiers: readonly PartnerTier[] = [
     ],
   },
   {
+    id: 'support',
     label: 'Support partners',
     memberLabel: 'Support partner',
     partners: [
@@ -72,6 +76,7 @@ export const partnerTiers: readonly PartnerTier[] = [
     ],
   },
   {
+    id: 'community',
     label: 'Community partners',
     memberLabel: 'Community partner',
     partners: [

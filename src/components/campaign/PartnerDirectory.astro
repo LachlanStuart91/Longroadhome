@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { partnerTiers } from '../../data/campaign-partners';
+import '../../styles/partner-tiers.css';
 
 const tiers = partnerTiers.filter(tier => tier.partners.length);
 for (const { partners } of tiers) {
@@ -18,7 +19,7 @@ for (const { partners } of tiers) {
     <ul role="list">
       {tier.partners.map(partner => (
         <li>
-          <a href={partner.url} rel="sponsored">
+          <a data-partner-tier={tier.id} href={partner.url} rel="sponsored">
             <Image src={partner.logo} alt="" widths={[240, 480]} sizes="(max-width: 32rem) 42vw, 220px" loading="lazy" />
             <strong>{partner.creditPrefix && `${partner.creditPrefix} `}{partner.name}<span aria-hidden="true"> ↗</span></strong>
             {partner.contribution && <small>{partner.contribution}</small>}
@@ -34,7 +35,8 @@ for (const { partners } of tiers) {
   h3 { margin: .2rem 0 0; font: 600 1.25rem/1.2 var(--font-support); color: var(--terrain); }
   ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; margin: 0; padding: 0; list-style: none; }
   li:only-child { grid-column: span 2; }
-  a { display: grid; grid-template-rows: 1fr auto; align-items: center; gap: .75rem; height: 100%; box-sizing: border-box; padding: 1rem; border: 1px solid var(--hairline-light); color: var(--near); background: #fff; text-decoration: none; }
+  a { display: grid; grid-template-rows: 1fr auto; align-items: center; gap: .75rem; height: 100%; box-sizing: border-box; padding: 1rem; border: 1px solid var(--hairline-light); border-top: var(--partner-edge-width, 1px) solid var(--partner-edge, var(--hairline-light)); color: var(--near); background: var(--partner-surface, white); text-decoration: none; }
+  a[data-partner-tier='principal'] { border-inline-start: 3px solid var(--gold); }
   a:hover strong, a:focus-visible strong { text-decoration: underline; text-underline-offset: .2em; }
   img { display: block; justify-self: center; width: 100%; max-width: 14rem; height: 4.25rem; object-fit: contain; }
   li:only-child img { max-width: 18rem; height: 5.5rem; }

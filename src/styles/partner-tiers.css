@@ -1,0 +1,18 @@
+/* Both the rotating strip and directory use the same tier treatments. */
+[data-partner-tier='major'] {
+  --partner-surface: color-mix(in srgb, var(--gold) 28%, white);
+  --partner-edge: var(--heritage);
+  --partner-edge-width: 4px;
+}
+
+[data-partner-tier='support'] {
+  --partner-surface: color-mix(in srgb, var(--aus) 19%, white);
+  --partner-edge: var(--aus);
+  --partner-edge-width: 2px;
+}
+
+[data-partner-tier='community'] {
+  --partner-surface: color-mix(in srgb, var(--road) 65%, white);
+  --partner-edge: var(--hairline-light);
+  --partner-edge-width: 1px;
+}
