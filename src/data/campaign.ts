@@ -399,16 +399,14 @@ export const trackRecord = {
 
 /* -------------------------------------------------------- partnership */
 
+const lachieEmail = 'lachie@themanthatcanproject.com';
+
 export const partnership = {
   eyebrow: 'Partnership',
   heading: 'Partner with the campaign',
-  body: [
-    "If your business would like to support the run, I'd love to hear from you.",
-    'Talk to Jason at Front Office Agency about getting involved.',
-  ],
-  /** Jason's email is the ONLY sponsorship contact. No phone number, no
-   *  packages, no sponsor levels, no deliverables. */
-  buttonLabel: 'Email Jason Greenhalgh',
+  body: "If your business or community group would like to support the run, I'd love to hear from you.",
+  email: lachieEmail,
+  buttonLabel: 'Email Lachie',
 } as const;
 
 /*
@@ -427,7 +425,7 @@ export const links = {
   lachlanStuart: 'https://www.lachlanstuart.com.au/',
   instagram: 'https://www.instagram.com/lachlanstuart',
   strava: 'https://www.strava.com/clubs/capable-of-more',
-  partnerEmail: 'mailto:jason@FrontOfficeAgency.com.au',
+  partnerEmail: `mailto:${partnership.email}`,
   /**
    * The Raisely campaign homepage for The Long Road Home, confirmed by Lachlan
    * on 16 September 2026 as the single external donation destination. Top Blokes
@@ -442,12 +440,6 @@ export const links = {
   challengeSignup: 'https://the-long-road-home.raiselysite.com/signup',
   communityChallenge: '/capable-of-more',
   privacy: '/privacy',
-} as const;
-
-export const partner = {
-  name: 'Jason Greenhalgh',
-  organisation: 'Front Office Agency',
-  email: 'jason@FrontOfficeAgency.com.au',
 } as const;
 
 /* ------------------------------------------------------------ newsletter */
@@ -479,9 +471,9 @@ export const privacy = {
   heading: 'Privacy',
   description:
     'How The Long Road Home handles your information, who else is involved, and how to unsubscribe or ask about your details.',
-  updated: 'Last updated 23 October 2026',
+  updated: 'Last updated 6 December 2026',
   owner: 'Lachlan Stuart',
-  contactEmail: 'lachie@themanthatcanproject.com',
+  contactEmail: lachieEmail,
   intro:
     'This page explains what happens to your information when you use thelongroadhome.com.au. It is written to be read, not to be waded through.',
   /** Shown beneath the signup form. Must always describe the live form. */

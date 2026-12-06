@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { privacy, providerPolicies, partner, links } from '../data/campaign';
+import { privacy, providerPolicies, partnership, links } from '../data/campaign';
 
 /**
  * The privacy page. Deliberately NOT a legal template: it describes only what
@@ -143,10 +143,9 @@ import { privacy, providerPolicies, partner, links } from '../data/campaign';
 
       <h2>Partnership enquiries</h2>
       <p>
-        The partnership button opens your own email application with a message addressed to
-        {' '}{partner.name} at {partner.organisation}. There is no enquiry form on this
-        website and no enquiry database behind it. Whatever you write goes from your email
-        account to his, the same as any other email you send.
+        The “Email Lachie” button opens your email app. When you send your message,
+        it goes directly to me at <a href={links.partnerEmail}>{partnership.email}</a>.
+        This website does not collect or store your enquiry.
       </p>
 
       <h2>Websites I link to</h2>

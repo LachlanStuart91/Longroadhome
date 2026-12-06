@@ -1,15 +1,15 @@
 ---
-import { partnership, partner, links } from '../data/campaign';
+import { partnership, links } from '../data/campaign';
 ---
 <section id="partner" class="partner surface-light" aria-labelledby="partner-title">
   <div class="wrap partner__layout">
     <div>
       <h2 id="partner-title">Interested in supporting the run?</h2>
-      <p>{partnership.body[0]} {partnership.body[1]}</p>
+      <p>{partnership.body}</p>
     </div>
     <div>
       <a class="text-link" href={links.partnerEmail}>{partnership.buttonLabel} <span aria-hidden="true">↗</span></a>
-      <p class="partner__contact">{partner.organisation}</p>
+      <p class="partner__contact">{partnership.email}</p>
     </div>
   </div>
 </section>

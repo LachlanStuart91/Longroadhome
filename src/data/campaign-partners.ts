@@ -92,8 +92,7 @@ export const campaignPartnership = {
   eyebrow: 'Campaign partnerships',
   heading: 'Partner with The Long Road Home',
   introduction:
-    'Help Lachie and the crew take on the crossing from Western Australia to Queensland.',
+    'Help me and the crew take on the crossing from Western Australia to Queensland.',
   pageIntroduction:
-    'Tell Jason what your organisation could contribute, where you operate and who he should contact.',
-  contactLabel: 'Talk to Jason',
+    'Tell me a little about your organisation and how you’d like to help.',
 } as const;

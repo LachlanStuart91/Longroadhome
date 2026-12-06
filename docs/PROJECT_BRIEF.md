@@ -31,7 +31,7 @@ identity.
 1. **Donate:** reach the approved Raisely campaign for Top Blokes Foundation.
 2. **Participate:** start a Capable of More challenge through Raisely.
 3. **Follow:** join the MailerLite email list.
-4. **Partner:** contact Jason Greenhalgh at Front Office Agency.
+4. **Partner:** email Lachie directly at lachie@themanthatcanproject.com.
 
 These paths serve different visitor intent. The website should not force every
 visitor into one funnel, but each page must make its primary action obvious.

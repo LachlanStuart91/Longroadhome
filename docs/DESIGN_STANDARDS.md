@@ -77,7 +77,7 @@ difference between campaign-scale statements and explanatory copy.
 ## Calls to action
 
 - One visually dominant action per decision area.
-- Use clear labels: Donate, Start my challenge, Join my email list, Email Jason.
+- Use clear labels: Donate, Start my challenge, Join my email list, Email Lachie.
 - Primary actions use Signal Gold on dark surfaces or Near Black on gold.
 - Secondary actions should be visibly subordinate but still meet touch-target
   and contrast requirements.

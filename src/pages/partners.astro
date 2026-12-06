@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { campaign, links, partner } from '../data/campaign';
+import { campaign, links, partnership } from '../data/campaign';
 import { campaignPartnership as copy, partnerTiers } from '../data/campaign-partners';
 import PartnerDirectory from '../components/campaign/PartnerDirectory.astro';
 ---
@@ -22,8 +22,8 @@ import PartnerDirectory from '../components/campaign/PartnerDirectory.astro';
         <div>
           <p class="partner-page__lead">{copy.introduction}</p>
           <p>{copy.pageIntroduction}</p>
-          <a class="btn btn--gold" href={links.partnerEmail} data-analytics="partnership-email">{copy.contactLabel}</a>
-          <span class="partner-page__contact">{partner.name}, {partner.organisation}</span>
+          <a class="btn btn--gold" href={links.partnerEmail} data-analytics="partnership-email">{partnership.buttonLabel}</a>
+          <span class="partner-page__contact">{partnership.email}</span>
         </div>
       </div>
     </header>
@@ -57,10 +57,10 @@ import PartnerDirectory from '../components/campaign/PartnerDirectory.astro';
         <div>
           <p class="eyebrow">Start the conversation</p>
           <h2 id="partner-close-title">Interested in supporting the run?</h2>
-          <p>Jason Greenhalgh at Front Office Agency handles campaign partnerships. To give directly to Top Blokes Foundation, <a href={links.fundraising}>visit the fundraising page</a>.</p>
+          <p>{partnership.body} To give directly to Top Blokes Foundation, <a href={links.fundraising}>visit the fundraising page</a>.</p>
         </div>
         <div>
-          <a class="btn btn--dark" href={links.partnerEmail} data-analytics="partnership-email">Email Jason Greenhalgh</a>
+          <a class="btn btn--dark" href={links.partnerEmail} data-analytics="partnership-email">{partnership.buttonLabel}</a>
           <a class="partner-page__back" href="/#partners">Back to the campaign</a>
         </div>
       </div>
