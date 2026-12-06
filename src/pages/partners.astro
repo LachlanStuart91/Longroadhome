@@ -1,11 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { campaign, links, partner } from '../data/campaign';
-import { campaignPartnership as copy } from '../data/campaign-partners';
+import { campaignPartnership as copy, partnerTiers } from '../data/campaign-partners';
+import PartnerDirectory from '../components/campaign/PartnerDirectory.astro';
 ---
 
 <Base
   title="Campaign Partnerships | The Long Road Home"
+  socialTitle="Partner with The Long Road Home"
+  socialDescription={copy.introduction}
   description="Support The Long Road Home campaign and help Lachlan Stuart’s run across Australia raise funds for Top Blokes Foundation."
 >
 
@@ -40,26 +43,21 @@ import { campaignPartnership as copy } from '../data/campaign-partners';
       </div>
     </section>
 
-    <section class="partner-page__principles surface-dark" aria-labelledby="partner-principles-title">
-      <div class="wrap wrap--wide partner-page__principles-layout">
-        <div>
-          <p class="eyebrow">The approach</p>
-          <h2 id="partner-principles-title">Contribution before decoration.</h2>
+    {partnerTiers.some(tier => tier.partners.length) && (
+      <section class="partner-page__directory surface-light" aria-labelledby="partner-directory-title">
+        <div class="wrap wrap--wide">
+          <h2 id="partner-directory-title">Our support partners</h2>
+          <PartnerDirectory />
         </div>
-        <div class="partner-page__principle-grid">
-          <article><h3>A clear role</h3><p>Every confirmed partner should be connected to the part of the journey they genuinely help make possible.</p></article>
-          <article><h3>A useful story</h3><p>Partners should be introduced through contribution and shared purpose, rather than a wall of unexplained logos.</p></article>
-          <article><h3>Credible alignment</h3><p>Every public description, logo and destination should be confirmed before it appears on the campaign website.</p></article>
-        </div>
-      </div>
-    </section>
+      </section>
+    )}
 
     <section class="partner-page__close surface-light" aria-labelledby="partner-close-title">
       <div class="wrap partner-page__close-layout">
         <div>
           <p class="eyebrow">Start the conversation</p>
           <h2 id="partner-close-title">Interested in supporting the run?</h2>
-          <p>If your business would like to support The Long Road Home, Jason can talk through what a credible partnership could look like.</p>
+          <p>Jason Greenhalgh at Front Office Agency handles campaign partnerships. To give directly to Top Blokes Foundation, <a href={links.fundraising}>visit the fundraising page</a>.</p>
         </div>
         <div>
           <a class="btn btn--dark" href={links.partnerEmail} data-analytics="partnership-email">Email Jason Greenhalgh</a>
@@ -71,6 +69,9 @@ import { campaignPartnership as copy } from '../data/campaign-partners';
 </Base>
 
 <style>
+  .partner-page__directory { padding-block: clamp(3rem, 6vw, 5rem); }
+  .partner-page .partner-page__directory h2 { max-width: 18ch; margin-bottom: 2rem; scroll-margin-top: calc(var(--header-h) + .75rem); }
+  .partner-page__close p a { color: inherit; }
   .partner-page__hero { padding-block: clamp(4.5rem, 8vw, 8rem); background: radial-gradient(circle at 80% 20%, rgba(84,135,30,.22), transparent 26rem), var(--forest); }
   .partner-page__hero-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(20rem, .8fr); gap: 3rem 7rem; align-items: end; }
   .partner-page h1 { max-width: 9ch; margin: 0; font: 400 clamp(4.5rem, 8.5vw, 9rem)/.84 var(--font-display); text-transform: uppercase; }
@@ -87,12 +88,6 @@ import { campaignPartnership as copy } from '../data/campaign-partners';
   .partner-page__mission dt { color: var(--terrain); font: 400 clamp(2.5rem, 5vw, 4.5rem)/.9 var(--font-display); }
   .partner-page__mission dd { margin: .6rem 0 0; color: var(--on-light-2); font-size: .875rem; }
 
-  .partner-page__principles { padding-block: clamp(4.5rem, 8vw, 8rem); background: var(--near); }
-  .partner-page__principles-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 3rem 7rem; }
-  .partner-page__principle-grid { display: grid; gap: 1rem; }
-  .partner-page__principle-grid article { padding: 1.5rem; border: 1px solid rgba(230,227,218,.2); }
-  .partner-page__principle-grid h3 { margin: 0; font: 600 1.5rem/1.15 var(--font-support); }
-  .partner-page__principle-grid p { margin: .7rem 0 0; color: var(--on-dark-2); font-size: .9375rem; }
 
   .partner-page__close { padding-block: clamp(4rem, 7vw, 7rem); background: var(--gold); }
   .partner-page__close-layout { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem 7rem; align-items: end; }
@@ -104,7 +99,6 @@ import { campaignPartnership as copy } from '../data/campaign-partners';
   @media (max-width: 56.25rem) {
     .partner-page__hero-layout,
     .partner-page__mission-layout,
-    .partner-page__principles-layout,
     .partner-page__close-layout { grid-template-columns: 1fr; }
   }
 
