@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { links, partnership } from '../../data/campaign';
 import { campaignPartnership as copy, partnerTiers } from '../../data/campaign-partners';
 import '../../styles/partner-tiers.css';
 
@@ -40,9 +41,12 @@ const rotating = partners.filter(partner => !partner.featured);
     {partners.length ? (
       <div class="partners-footer">
         <button type="button" hidden data-partner-pause aria-controls="partner-strip" aria-label="Pause partner logos">Pause</button>
-        <a class="directory-link" href="/partners#partner-directory-title" data-analytics="partnership-page">
-          See all {partners.length} partners <span aria-hidden="true">→</span>
-        </a>
+        <div class="partner-actions">
+          <a class="directory-link" href="/partners#partner-directory-title" data-analytics="partnership-page">
+            See all {partners.length} partners <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--outline btn--small" href={links.partnerEmail} data-analytics="partnership-email">{partnership.buttonLabel}</a>
+        </div>
       </div>
     ) : (
       <a class="btn btn--dark" href="/partners" data-analytics="partnership-page">Become a campaign partner</a>
@@ -76,14 +80,16 @@ const rotating = partners.filter(partner => !partner.featured);
   .name { align-self: end; font: 600 .95rem/1.25 var(--font-support); overflow-wrap: anywhere; }
   .partner-card:focus-visible { outline-offset: -4px; }
   .partner-card:is(:hover, :focus-visible) .name, .principal:is(:hover, :focus-visible) .eyebrow { text-decoration: underline; text-underline-offset: .2em; }
-  .partners-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .7rem; }
+  .partners-footer { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .7rem; }
+  .partner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; margin-inline-start: auto; }
+  .partner-actions .btn { min-height: 44px; }
   button, .directory-link { min-height: 44px; display: inline-flex; align-items: center; gap: .55rem; color: var(--terrain); }
   button { padding: .4rem .65rem; background: transparent; border: 1px solid var(--hairline-light); font: 600 .9rem/1 var(--font-support); cursor: pointer; }
   button[hidden] { display: none; }
   button::before { content: ''; width: .55rem; height: .7rem; box-sizing: border-box; border-inline: 3px solid; }
   button[data-paused]::before { width: 0; height: 0; border: solid transparent; border-width: .36rem 0 .36rem .55rem; border-left-color: currentColor; }
-  .directory-link { margin-left: auto; font-weight: 600; text-underline-offset: .23em; }
-  .partners-draft .btn { margin-top: 1rem; }
+  .directory-link { font-weight: 600; text-underline-offset: .23em; }
+  .wrap > .btn { margin-top: 1rem; }
   @media (max-width: 38rem) {
     .partners-heading { display: grid; }
     .principal { justify-content: space-between; gap: .65rem; padding: .65rem .85rem; }

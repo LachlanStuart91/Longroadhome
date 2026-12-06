@@ -135,11 +135,13 @@ assert(home.includes('data-progress-meter hidden') && home.includes('data-progre
 assert(/58 marathons\.<\/span><span[^>]*>58 states\.<\/span><span[^>]*>58 days\./.test(home), 'Approved track-record headline is retained');
 assert(home.includes('Name (optional)') && home.includes('Name, optional'), 'Newsletter name is explicitly optional');
 assert(home.includes('<dialog') && home.includes('data-capable-close'), 'Capable of More uses a native dialog');
-const partnerButtons = [...pages.get('/partners').matchAll(/<a\b([^>]*\bdata-analytics="partnership-email"[^>]*)>([^<]*)<\/a>/g)];
-assert.equal(partnerButtons.length, 2, 'Partnership enquiries are available at the top and bottom of the directory');
-for (const [, attributes, label] of partnerButtons) {
-  assert.equal(label.trim(), 'Email Lachie');
-  assert(attributes.includes('href="mailto:lachie@themanthatcanproject.com"'), 'Partnership enquiries go directly to Lachie');
+for (const [route, count] of [['/', 1], ['/partners', 2]]) {
+  const partnerButtons = [...pages.get(route).matchAll(/<a\b([^>]*\bdata-analytics="partnership-email"[^>]*)>([^<]*)<\/a>/g)];
+  assert.equal(partnerButtons.length, count, route + ': partnership enquiry links are present');
+  for (const [, attributes, label] of partnerButtons) {
+    assert.equal(label.trim(), 'Email Lachie');
+    assert(attributes.includes('href="mailto:lachie@themanthatcanproject.com"'), 'Partnership enquiries go directly to Lachie');
+  }
 }
 
 const challenge = pages.get('/capable-of-more');
