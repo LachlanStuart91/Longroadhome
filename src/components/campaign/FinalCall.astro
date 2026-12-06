@@ -40,7 +40,8 @@ import CapableOfMoreModal from './CapableOfMoreModal.astro';
         <a class="btn btn--gold" href={links.fundraising} data-analytics="final-donate">Donate to Top Blokes</a>
         <p class="final-call__destination">You'll continue to Raisely to complete your donation.</p>
         <div class="final-call__other-ways" aria-label="Other ways to get involved">
-          <p>Other ways to carry it forward</p>
+          <h3 id="get-involved-from-home">Can I get involved from home?</h3>
+          <p>Yes. Pick a distance that means something to you and walk, run, swim or ride it. You can set up your own fundraising page and invite your mates to back you.</p>
           <CapableOfMoreModal />
           <a href="/partners">Partner with the campaign</a>
           <a href="#follow">Get email updates</a>
@@ -298,13 +299,14 @@ import CapableOfMoreModal from './CapableOfMoreModal.astro';
     border-top: 1px solid rgba(230, 227, 218, .18);
   }
 
-  .final-call__other-ways > p {
-    margin: 0 0 .35rem;
-    color: var(--gold);
-    font: 600 .8rem/1.3 var(--font-support);
-    letter-spacing: .1em;
-    text-transform: uppercase;
+  .final-call__other-ways h3 {
+    margin: 0 0 .4rem;
+    scroll-margin-top: 6rem;
+    color: var(--road);
+    font: 600 1.3rem/1.35 var(--font-support);
   }
+
+  .final-call__other-ways > p { margin: 0 0 .4rem; color: var(--on-dark-2); font-size: .95rem; line-height: 1.65; }
 
   .final-call__other-ways > a {
     width: fit-content;

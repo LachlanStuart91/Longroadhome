@@ -10,15 +10,15 @@ import { topBlokes, links, ui } from '../../data/campaign';
       <div class="tb__story">
         <p class="eyebrow">{topBlokes.eyebrow}</p>
         <h2 id="tb-title" class="editorial-title">{topBlokes.heading}</h2>
-        <p class="tb__reason">Donations go directly to Top Blokes Foundation through the campaign’s Raisely page.</p>
-        <p>{topBlokes.programBody}</p>
+        <h3 id="donation-question">Does my donation pay for the run or for mentoring?</h3>
+        <p>Donations made through the <a href={links.fundraising}>campaign’s Raisely page</a> go directly to Top Blokes Foundation. They support mentoring where boys and young men can talk with a youth worker, build confidence and practise handling things like peer pressure.</p>
         <a class="text-link" href={links.topBlokes}>{topBlokes.aboutLabel} <span aria-hidden="true">↗</span></a>
       </div>
 
       <aside class="tb-impact panel-light" aria-labelledby="tb-impact-title">
         <p class="tb-impact__label">Campaign beneficiary</p>
         <h3 id="tb-impact-title">Long-term mentoring that stays with young men.</h3>
-        <p>Boys practise handling peer pressure, asking for help and making decisions with someone in their corner.</p>
+        <p>{topBlokes.programBody}</p>
         <Image
           class="tb-impact__logo"
           src={topBlokesLogo}
@@ -62,7 +62,9 @@ import { topBlokes, links, ui } from '../../data/campaign';
   .tb__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 5rem); align-items: start; }
   .tb__story > p { color: var(--on-dark-2); }
   .tb__story .eyebrow { color: var(--gold); }
-  .tb__reason { margin-top: 1.75rem; font-size: 1.125rem; }
+  .tb__story h3 { margin: 1.5rem 0 .55rem; scroll-margin-top: 6rem; color: var(--road); font: 600 1.3rem/1.35 var(--font-support); }
+  .tb__story h3 + p { margin-top: 0; }
+  .tb__story p a { color: var(--road); text-underline-offset: .18em; }
 
   .tb-impact {
     position: relative;
