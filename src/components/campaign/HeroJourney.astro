@@ -8,7 +8,6 @@ import FundraisingProgress from './FundraisingProgress.astro';
 <section id="hero" class="journey surface-dark" aria-labelledby="journey-title">
   <div class="wrap wrap--wide opening">
     <div class="opening__intro">
-      <p class="eyebrow">{campaign.participant}</p>
       <div class="opening__scene">
         <Image src={portrait} alt={hero.imageAlt} widths={[240, 480, 720]}
           sizes="(max-width: 46rem) 45vw, 18rem" format="webp" loading="eager" fetchpriority="high" />
@@ -32,6 +31,7 @@ import FundraisingProgress from './FundraisingProgress.astro';
       </h1>
 
       </div>
+      <p class="opening__subtitle">Lachie’s run across Australia</p>
       <p class="opening__purpose">{hero.purpose}</p>
     </div>
     <div class="opening__support">
@@ -49,11 +49,11 @@ import FundraisingProgress from './FundraisingProgress.astro';
   .journey { background: radial-gradient(ellipse at 77% 40%, #142c19, transparent 56%), var(--forest); }
   .opening { display: grid; grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); grid-template-areas: 'intro map' 'support map'; gap: 1.3rem clamp(2rem,5vw,5rem); padding-block: clamp(2.5rem,5vw,5rem); align-items: center; }
   .opening__intro { grid-area: intro; align-self: end; }
-  .opening__intro > p:first-child { margin: 0 0 .6rem; }
+  .opening__subtitle { margin: .85rem 0 0; color: var(--gold); font: 600 clamp(1.2rem, 1.8vw, 1.6rem)/1.25 var(--font-support); }
   .opening__scene { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(10rem,18vw,16rem); }
   .opening__scene img { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 52%; height: 100%; object-fit: cover; object-position: 50% 26%; mask-image: linear-gradient(90deg, transparent, black 40%); }
   .opening__scene::before { content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: linear-gradient(0deg,var(--forest),transparent 18%); }
-  .opening__purpose { margin: 1rem 0 0; max-width: 39ch; font-size: clamp(1.05rem,1.55vw,1.4rem); line-height: 1.45; }
+  .opening__purpose { margin: .45rem 0 0; max-width: 39ch; font-size: clamp(1.05rem,1.55vw,1.4rem); line-height: 1.45; }
   .opening__support { grid-area: support; align-self: start; scroll-margin-top: 6rem; }
   .opening__actions { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem 1.1rem; margin-top: .8rem; }
   .opening__actions .text-link { font-size: .9rem; }

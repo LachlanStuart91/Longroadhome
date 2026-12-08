@@ -7,7 +7,7 @@ const dateFormat = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Brisb
   <div class="wrap journal__layout">
     <header>
       <p class="eyebrow">On YouTube</p>
-      <h2 id="journal-title">The road<br /><em>journal.</em></h2>
+      <h2 id="journal-title">The Road<br />{' '}<em>Journal</em></h2>
       <p class="journal__intro">Come training with me. Meet the crew. See what it takes to get to the start line and run across Australia.</p>
       <div class="journal__links">
         <a class="journal__subscribe" href={channelUrl + '?sub_confirmation=1'}>Subscribe on YouTube</a>
@@ -121,7 +121,6 @@ const dateFormat = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Brisb
     .journal__layout { grid-template-columns: 1fr; gap: 1.6rem; }
     h2 { font-size: clamp(3rem,10.5vw,4.2rem); }
     h2 br { display: none; }
-    h2 em::before { content: ' '; }
     .journal__intro { max-width: 52ch; margin: .75rem 0 1rem; }
   }
 </style>

@@ -20,17 +20,17 @@ const revealedCount = team.members.filter(member => member.status === 'revealed'
           {member.status === 'revealed' ? (
             <article aria-labelledby={`team-name-${member.id}`}>
               <div class="member__top">
-                <div class="member__portrait">
+                {member.photo && <div class="member__portrait">
                   <Image
                     src={member.photo}
-                    alt={member.photoAlt}
+                    alt={member.photoAlt ?? ''}
                     widths={[320, 560, 840]}
                     sizes="(max-width: 38rem) 100vw, (max-width: 56.25rem) 42vw, 250px"
                     format="webp"
                     loading="lazy"
                     decoding="async"
                   />
-                </div>
+                </div>}
                 <div class="member__copy">
                   <p class="member__role">{member.role}</p>
                   <h3 id={`team-name-${member.id}`}>{member.name}</h3>

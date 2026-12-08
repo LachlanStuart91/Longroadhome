@@ -32,8 +32,8 @@ const profileSchema = {
     '@type': 'Person',
     name: member.name,
     description: `${member.role}. ${member.introduction}`,
-    image: new URL(member.photo.src, Astro.site).href,
-    sameAs: member.socials.map(social => social.url),
+    image: member.photo ? new URL(member.photo.src, Astro.site).href : undefined,
+    sameAs: member.socials.filter(social => !social.organisation).map(social => social.url),
   },
 };
 ---

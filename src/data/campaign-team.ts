@@ -13,8 +13,8 @@ export type CampaignTeamMember = {
   readonly officialTitle?: string;
   readonly introduction: string;
   readonly story: RevealedTeamMember['story'];
-  readonly photo: ImageMetadata;
-  readonly photoAlt: string;
+  readonly photo?: ImageMetadata;
+  readonly photoAlt?: string;
   readonly cardPhoto?: ImageMetadata;
   readonly cardPhotoAlt?: string;
   readonly cardPosition?: string;
@@ -51,7 +51,8 @@ export const campaignTeam: readonly CampaignTeamMember[] = team.members
       : undefined,
     cardPosition: member.id === 'lachlan-stuart'
       ? '62% 48%'
-      : member.id === 'paul-peglar' ? '50% 48%' : '50% 42%',
+      : member.id === 'paul-peglar' ? '50% 48%'
+      : member.id === 'liam-sheppard' ? '50% 16%' : '50% 42%',
     cardScale: 1,
     detailPhoto: member.detailPhoto,
     detailPhotoAlt: member.detailPhotoAlt,
@@ -63,6 +64,4 @@ export const campaignTeam: readonly CampaignTeamMember[] = team.members
 export const getCampaignTeamMember = (id: string) =>
   campaignTeam.find(member => member.id === id);
 
-if (campaignTeam.length !== 3 || new Set(campaignTeam.map(member => member.id)).size !== 3) {
-  throw new Error('The campaign requires three unique revealed team profiles.');
-}
+export const remainingCrewCount = team.members.length - campaignTeam.length;

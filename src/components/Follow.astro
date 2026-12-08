@@ -5,7 +5,6 @@ import Photograph from './Photograph.astro';
 <section id="follow" class="follow surface-light" aria-labelledby="follow-title">
   <div class="wrap follow__layout">
     <header>
-      <p class="eyebrow">{newsletter.eyebrow}</p>
       <h2 id="follow-title">{newsletter.heading}</h2>
       <p>{newsletter.promise}</p>
     </header>
@@ -33,6 +32,7 @@ import Photograph from './Photograph.astro';
         <p>Last time it was 58 marathons in 58 days. This time I’m aiming for 100 km a day. The part I keep thinking about is lacing up again the next morning.</p>
         <p class="sample-email__signoff">Lachie</p>
       </div>
+      <a class="text-link sample-email__journal" href="#road-journal">Watch the latest episode <span aria-hidden="true">↓</span></a>
     </figure>
   </div>
 </section>
@@ -179,9 +179,10 @@ import Photograph from './Photograph.astro';
   }
   header { grid-area: intro; }
   .follow h2 { max-width: 16ch; margin: 0; font: 400 clamp(3rem, 5vw, 4.9rem)/.95 var(--font-display); text-transform: uppercase; text-wrap: balance; }
-  .follow header > p:not(.eyebrow) { margin: .9rem 0 0; max-width: 44ch; }
+  .follow header > p { margin: .9rem 0 0; max-width: 44ch; }
   .follow__form { grid-area: form; min-width: 0; max-width: 30rem; width: 100%; }
   .sample-email { grid-area: sample; align-self: center; min-width: 0; margin: 0; }
+  .sample-email__journal { margin-top: .85rem; color: var(--terrain); }
   .sample-email figcaption { margin: 0 0 .5rem; font: 600 .875rem/1.4 var(--font-support); color: var(--terrain); }
   .sample-email__sheet { padding: clamp(1rem, 2.4vw, 2rem); border: 1px solid #b9c0b0; border-top: .28rem solid var(--terrain); background: #fffdf8; box-shadow: .4rem .4rem 0 #cbd2c0; }
   .sample-email__sender { display: flex; gap: .65rem; align-items: baseline; padding-bottom: .7rem; border-bottom: 1px solid var(--hairline-light); font-weight: 600; font-size: .95rem; }

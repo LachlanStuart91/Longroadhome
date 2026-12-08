@@ -3,10 +3,6 @@ import { campaign } from '../../data/campaign';
 import { coursePath, landPath, start, finish, mapWidth, mapHeight } from '../../lib/route-map';
 
 const digits = [...campaign.planningMetric.split(' ')[0].replaceAll(',', '')];
-const reels = digits.map((digit, index) => {
-  const steps = [2, 3, 3, 4][index] * 10 + Number(digit);
-  return { steps, values: Array.from({ length: steps + 1 }, (_, step) => step % 10) };
-});
 ---
 <figure class="course" data-opening-map aria-labelledby="course-title">
   <figcaption>
@@ -26,12 +22,12 @@ const reels = digits.map((digit, index) => {
       <span class="course__label">Route distance</span>
       <span class="visually-hidden">{campaign.planningDistance}</span>
       <span class="meter" aria-hidden="true">
-        {reels.map((reel, index) => (
+        {digits.map((digit, index) => (
           <>
-            {index === 1 && <span class="meter__comma">,</span>}
-            <span class="meter__window"><span class="meter__reel" style={`--steps:${reel.steps};--duration:${.88 + index * .16}s`}>
-              {reel.values.map(value => <b>{value}</b>)}
-            </span></span>
+            {index > 0 && (digits.length - index) % 3 === 0 && <span class="meter__comma">,</span>}
+            <span class="meter__window">
+              <span class="meter__digit" data-roll-digit={index > 0 ? digit : undefined} style={`--delay:${index * 140}ms`}>{digit}</span>
+            </span>
           </>
         ))}
         <small>km</small>
@@ -94,8 +90,7 @@ const reels = digits.map((digit, index) => {
   .meter { display: flex; align-items: baseline; gap: .05em; font: 400 clamp(1.7rem,2.8vw,2.8rem)/1 var(--font-display); }
   .meter__window { position: relative; height: 1.07em; width: .59em; overflow: hidden; border: 1px solid #566452; border-radius: 2px; background: #101b14; }
   .meter__window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,#0006, transparent 33%, transparent 48%,#000a 50%,transparent 52%,transparent 75%,#0005); }
-  .meter__reel { display: block; transform: translateY(calc(var(--steps) * -1em)); }
-  .meter__reel b { display: block; height: 1em; line-height: 1; text-align: center; font-weight: 400; }
+  .meter__digit { display: grid; place-items: center; height: 100%; position: relative; }
   .meter small { margin-left: .18em; color: var(--on-dark-2); font-size: .55em; }
   .course__coasts, .course__start { font-size: .875rem; line-height: 1.4; margin: .65rem 0 0; }
   .course__coasts span { white-space: nowrap; }
@@ -107,9 +102,16 @@ const reels = digits.map((digit, index) => {
     button, [data-course-dot] { display: none; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .playing .meter__reel { animation: roll var(--duration) steps(var(--steps), end) .32s both; }
+    .playing .meter__digit[data-roll-digit] { animation: roll .6s cubic-bezier(.35,0,.2,1) var(--delay); }
+    .playing .meter__digit[data-roll-digit]::after {
+      content: attr(data-roll-digit);
+      position: absolute;
+      inset: 100% 0 -100%;
+      display: grid;
+      place-items: center;
+    }
   }
-  @keyframes roll { from { transform: translateY(0); } to { transform: translateY(calc(var(--steps) * -1em)); } }
+  @keyframes roll { from { transform: translateY(0); } to { transform: translateY(-100%); } }
   @media (max-width: 46rem) {
     .course { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); padding: .55rem .85rem .65rem; column-gap: .65rem; }
     figcaption, .course__coasts, .course__footer { grid-column: 1 / -1; }

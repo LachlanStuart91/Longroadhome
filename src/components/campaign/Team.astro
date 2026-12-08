@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { campaignTeam } from '../../data/campaign-team';
+import { campaignTeam, remainingCrewCount } from '../../data/campaign-team';
 ---
 
 <section id="team" class="team-draft surface-dark" aria-labelledby="team-draft-title">
@@ -14,38 +14,41 @@ import { campaignTeam } from '../../data/campaign-team';
       {campaignTeam.map(member => <a href={`#card-${member.id}`}>{member.firstName}</a>)}
     </nav>
     <div class="team-draft__grid" role="list" aria-label="Campaign crew">
-      {campaignTeam.map(member => (
-        <article class="crew-card" id={`card-${member.id}`} tabindex="-1" role="listitem" data-member={member.id} aria-labelledby={`crew-${member.id}`}>
-          <div
-            class="crew-card__portrait"
-            style={`--portrait-position:${member.cardPosition ?? '50% 50%'};--portrait-scale:${member.cardScale ?? 1}`}
-          >
-            <Image
-              src={member.cardPhoto ?? member.photo}
-              alt={member.cardPhotoAlt ?? member.photoAlt}
-              widths={[480, 800, 1080]}
-              sizes="(max-width: 47.5rem) calc(100vw - 2.5rem), (max-width: 64rem) 43vw, 420px"
-              format="webp"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div class="crew-card__body">
-            <p class="crew-card__role">{member.role}</p>
-            <h3 id={`crew-${member.id}`}>{member.name}</h3>
-            {member.roleDetail && <p class="crew-card__role-detail">{member.roleDetail}</p>}
-            <p class="crew-card__intro">{member.introduction}</p>
-            <a class="crew-card__link" href={member.profilePath} data-analytics="team-profile">
-              Read {member.firstName}’s profile
-            </a>
-          </div>
-        </article>
-      ))}
+      {campaignTeam.map(member => {
+        const portrait = member.cardPhoto ?? member.photo;
+        return (
+          <article class="crew-card" id={`card-${member.id}`} tabindex="-1" role="listitem" data-member={member.id} aria-labelledby={`crew-${member.id}`}>
+            <div
+              class="crew-card__portrait"
+              style={`--portrait-position:${member.cardPosition ?? '50% 50%'};--portrait-scale:${member.cardScale ?? 1}`}
+            >
+              {portrait ? <Image
+                src={portrait}
+                alt={member.cardPhotoAlt ?? member.photoAlt ?? ''}
+                widths={[480, 800, 1080]}
+                sizes="(max-width: 47.5rem) calc(100vw - 2.5rem), (max-width: 64rem) 43vw, 420px"
+                format="webp"
+                loading="lazy"
+                decoding="async"
+              /> : <span class="crew-card__initials" aria-hidden="true">{member.name.split(' ').map(part => part[0]).join('')}</span>}
+            </div>
+            <div class="crew-card__body">
+              <p class="crew-card__role">{member.role}</p>
+              <h3 id={`crew-${member.id}`}>{member.name}</h3>
+              {member.roleDetail && <p class="crew-card__role-detail">{member.roleDetail}</p>}
+              <p class="crew-card__intro">{member.introduction}</p>
+              <a class="crew-card__link" href={member.profilePath} data-analytics="team-profile">
+                Read {member.firstName}’s profile
+              </a>
+            </div>
+          </article>
+        );
+      })}
     </div>
 
-    <div class="team-draft__waiting" aria-label="Two team members to be announced">
-      <div><span>The crew is still growing</span><strong>Two more team members will be announced.</strong></div>
-    </div>
+    {remainingCrewCount > 0 && <div class="team-draft__waiting">
+      <div><span>The crew is still growing</span><strong>{remainingCrewCount === 1 ? 'One more team member will be announced.' : `${remainingCrewCount} more team members will be announced.`}</strong></div>
+    </div>}
   </div>
 </section>
 
@@ -107,7 +110,7 @@ import { campaignTeam } from '../../data/campaign-team';
   .team-draft__grid {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.25rem;
     align-items: stretch;
   }
@@ -160,6 +163,7 @@ import { campaignTeam } from '../../data/campaign-team';
     transform: scale(var(--portrait-scale));
     transform-origin: var(--portrait-position);
   }
+  .crew-card__initials { display: grid; height: 100%; place-items: center; color: var(--gold); font: 400 clamp(3.5rem, 7vw, 6rem)/1 var(--font-display); }
   .crew-card__body { display: flex; flex: 1; flex-direction: column; padding: 1.4rem; }
 
   .crew-card__role {
@@ -221,11 +225,6 @@ import { campaignTeam } from '../../data/campaign-team';
 
   @media (max-width: 64rem) {
     .team-draft__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .crew-card:last-child {
-      grid-column: 1 / -1;
-      width: calc((100% - 1.25rem) / 2);
-      justify-self: center;
-    }
   }
 
   @media (max-width: 47.5rem) {
@@ -249,8 +248,7 @@ import { campaignTeam } from '../../data/campaign-team';
       scroll-snap-type: inline mandatory;
       scrollbar-color: var(--gold) rgba(230, 227, 218, .14);
     }
-    .crew-card,
-    .crew-card:last-child { grid-column: auto; width: auto; justify-self: stretch; scroll-snap-align: start; }
+    .crew-card { grid-column: auto; width: auto; justify-self: stretch; scroll-snap-align: start; }
     .team-draft h2 { font-size: clamp(3.35rem, 17vw, 5.25rem); }
   }
 </style>

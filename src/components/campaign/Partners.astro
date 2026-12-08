@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { links, partnership } from '../../data/campaign';
-import { campaignPartnership as copy, partnerTiers } from '../../data/campaign-partners';
+import { partnerTiers } from '../../data/campaign-partners';
 import '../../styles/partner-tiers.css';
 
 const partners = partnerTiers.flatMap(tier =>
@@ -14,10 +14,7 @@ const rotating = partners.filter(partner => !partner.featured);
 <section id="partners" class="partners-draft surface-light" aria-labelledby="partners-title">
   <div class="wrap wrap--wide">
     <header class="partners-heading">
-      <div>
-        <p class="eyebrow">{copy.eyebrow}</p>
-        <h2 id="partners-title">{partners.length ? 'Backing the crossing.' : 'Help carry the mission across Australia.'}</h2>
-      </div>
+      <h2 id="partners-title">{partners.length ? 'Our partners' : 'Become a partner'}</h2>
       {featured.map(partner => (
         <a class="principal" href={partner.url} rel="sponsored">
           <span class="eyebrow">{partner.tier}<span aria-hidden="true"> ↗</span></span>

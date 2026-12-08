@@ -19,14 +19,6 @@ import Follow from '../components/Follow.astro';
 
 import { meta, campaign, links } from '../data/campaign';
 
-const storyNavigation = [
-  { label: 'The run', href: '#hero' },
-  { label: 'Why it matters', href: '#why' },
-  { label: 'Support the run', href: '#top-blokes' },
-  { label: 'The route', href: '#proposed-route' },
-  { label: 'The crew', href: '#team' },
-] as const;
-
 const siteId = new URL('#website', Astro.site).href;
 const personId = new URL('#lachlan-stuart', Astro.site).href;
 const identitySchema = {
@@ -51,7 +43,7 @@ const identitySchema = {
 };
 ---
 
-<Base navigation={storyNavigation}>
+<Base>
   <script type="application/ld+json" is:inline set:html={JSON.stringify(identitySchema)} />
   <ReadingProgress />
   <CampaignExperience />

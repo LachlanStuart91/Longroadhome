@@ -114,7 +114,7 @@ export const event = {
 
 export const hero = {
   purpose:
-    'I’m running across Australia so more boys can get the kind of support someone once gave me.',
+    'I’m doing this so more boys can get the kind of support someone once gave me.',
   fundraising:
     `That’s why I’m raising ${campaign.fundraisingTarget} for the ${campaign.beneficiary}.`,
   connectorActive: 'It starts with lunch in Brisbane on 22 October 2026.',
@@ -167,12 +167,10 @@ export const challenge = {
 } as const;
 
 export const proposedRoute = {
-  eyebrow: 'The route',
-  heading: 'Across Australia.',
-  headingAccent: 'On foot.',
+  heading: 'Route map',
   note: 'The map follows my course from the west coast to the east coast.',
-  elevationHeading: 'The ups and downs.',
-  elevationDescription: 'Elevation along the route',
+  elevationHeading: 'Elevation along the route',
+  elevationDescription: 'Height above sea level, in metres',
   elevationNote: 'Elevation is estimated from the route file. This overview is not for navigation.',
   exploreLabel: 'Explore the route',
   sourceLabel: 'Coastline: Natural Earth',
@@ -418,10 +416,9 @@ export const links = {
 
 export const newsletter = {
   promise:
-    'Each week I’ll write to you about training for 100 km days and life with the crew. I’ll share town stops as we confirm them, so you can see when we’re heading your way.',
+    'Each week I’ll send you the stories the map can’t tell, from training for 100 km days to life with the crew. I’ll share town stops as we confirm them, so you can see when we’re heading your way.',
   /** The embed is supplied and sufficient: form q8HCNv, account 2595519. */
-  eyebrow: 'A weekly email from Lachie',
-  heading: 'The stories the map can’t tell.',
+  heading: 'Get my weekly email',
   buttonLabel: 'Send me the weekly email',
   /** MailerLite owns subscription, validation and double opt-in. */
   configuration: pending(
@@ -501,12 +498,11 @@ export const meta = {
 export type NavItem = { readonly label: string; readonly href: string };
 
 export const navigation: readonly NavItem[] = [
-  { label: 'The Run', href: '#the-run' },
-  { label: 'Capable of More', href: links.communityChallenge },
-  { label: 'My Story', href: '#why' },
-  { label: 'The team', href: '#team' },
-  { label: 'Top Blokes', href: '#top-blokes' },
-  { label: 'Email updates', href: '#follow' },
+  { label: 'The run', href: '#hero' },
+  { label: 'Why it matters', href: '#why' },
+  { label: 'Where donations go', href: '#top-blokes' },
+  { label: 'The route', href: '#proposed-route' },
+  { label: 'Meet the crew', href: '#team' },
 ];
 
 /** Navigation with the event anchor removed, for the post-event state. */

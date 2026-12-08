@@ -24,8 +24,7 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
 <section id="proposed-route" class="route surface-dark" aria-labelledby="route-title" data-route>
   <div class="wrap route__overview">
     <header class="route__intro">
-      <p class="eyebrow">{copy.eyebrow}</p>
-      <h2 id="route-title" class="display">{copy.heading}<br /><span>{copy.headingAccent}</span></h2>
+      <h2 id="route-title" class="display">{copy.heading}</h2>
       <dl class="route__places">
         <div><dt>From</dt><dd>{campaign.startPlace}, WA</dd></div>
         <div><dt>To</dt><dd>{campaign.finishPlace}, QLD</dd></div>
@@ -55,7 +54,7 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
     <summary>
       <span class="wrap terrain__summary">
         <span class="terrain__copy">
-          <strong>Explore the terrain</strong>
+          <strong>See the hills along the route</strong>
           <span>Trace the climbs and descents from WA to Queensland.</span>
         </span>
         <svg class="terrain__preview" viewBox={`0 0 1000 ${profileHeight}`} preserveAspectRatio="none" aria-hidden="true">
@@ -157,7 +156,6 @@ const serialized = JSON.stringify({ points: profileData, distance, minElevation,
   .route { --route-land: #1b3422; padding-top: clamp(2.5rem, 4vw, 4rem); }
   .route__overview { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 1rem 3rem; align-items: center; padding-bottom: clamp(2rem, 3vw, 3rem); }
   .route h2 { font-size: clamp(3.5rem, 5.5vw, 5.5rem); line-height: .94; }
-  .route h2 span { color: var(--gold); }
   .route__places { font-size: .9375rem; margin: 1.5rem 0; }
   .route__places div { display: flex; align-items: baseline; gap: .75rem; }
   .route__places dt { width: 3ch; color: var(--gold); font-weight: 600; }

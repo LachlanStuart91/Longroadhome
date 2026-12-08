@@ -27,22 +27,22 @@ const sectionId = (heading: string) => heading
         <span aria-current="page">{member.name}</span>
       </nav>
 
-      <div class="profile-hero__layout">
+      <div class:list={['profile-hero__layout', { 'profile-hero__layout--text': !member.photo }]}>
         <div class="profile-hero__heading">
           <p class="eyebrow">{member.role}</p>
           <h1>{member.name}</h1>
         </div>
-        <div class="profile-hero__portrait">
+        {member.photo && <div class="profile-hero__portrait">
           <Image
             src={member.photo}
-            alt={member.photoAlt}
+            alt={member.photoAlt ?? ''}
             widths={[480, 720, 960]}
             sizes="(max-width: 56.25rem) calc(100vw - 2.5rem), 42vw"
             format="webp"
             loading="eager"
             decoding="async"
           />
-        </div>
+        </div>}
         <div class="profile-hero__copy">
           {member.roleDetail && <p class="profile-hero__role-detail">{member.roleDetail}</p>}
           {member.officialTitle && <p class="profile-hero__official">Official title: {member.officialTitle}</p>}
@@ -202,6 +202,8 @@ const sectionId = (heading: string) => heading
     .profile-hero__portrait :global(img) { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; }
     .profile-breadcrumb { margin-bottom: 1.35rem; }
   }
+
+  .profile-hero__layout--text { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'heading' 'bio'; max-width: 65ch; }
 
   @media (max-width: 38rem) {
     .profile-hero h1 { font-size: clamp(3.4rem, 15vw, 5rem); }

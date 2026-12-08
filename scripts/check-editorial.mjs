@@ -25,6 +25,7 @@ const pageFiles = new Map([
   ['/privacy', 'dist/privacy.html'],
   ['/team/lachlan-stuart', 'dist/team/lachlan-stuart.html'],
   ['/team/kelly-stewart', 'dist/team/kelly-stewart.html'],
+  ['/team/liam-sheppard', 'dist/team/liam-sheppard.html'],
   ['/team/paul-peglar', 'dist/team/paul-peglar.html'],
 ]);
 const pages = new Map([...pageFiles].map(([route, file]) => [route, readFileSync(file, 'utf8')]));
@@ -68,6 +69,12 @@ for (const [route, html] of pages) {
 }
 
 const home = pages.get('/');
+const heroDigits = [...home.matchAll(/<span\b([^>]*\bclass="meter__digit"[^>]*)>(\d)<\/span>/g)];
+assert.equal(heroDigits.map(([, , digit]) => digit).join(''), '4380', 'Visible hero distance is 4,380 km');
+for (const [index, [, attributes, digit]] of heroDigits.entries()) {
+  const rollingDigit = attributes.match(/\bdata-roll-digit="(\d)"/)?.[1];
+  assert.equal(rollingDigit, index === 0 ? undefined : digit, 'Hero wheels keep the correct digit during replay');
+}
 const sectionOrder = ['hero', 'why', 'top-blokes', 'follow', 'the-run', 'plan', 'proposed-route', 'track-record', 'team', 'partners'];
 for (let index = 1; index < sectionOrder.length; index += 1) {
   const previous = sectionOrder[index - 1];
@@ -79,12 +86,16 @@ const teamStart = home.indexOf('id="team"');
 const teamEnd = home.indexOf('id="partners"');
 const team = home.slice(teamStart, teamEnd);
 assert(teamStart >= 0 && teamEnd > teamStart, 'Homepage has the team chapter');
-assert.equal((team.match(/data-member=/g) || []).length, 3, 'Lachlan, Kelly and Paul have cards');
-assert.equal((team.match(/<img\b/g) || []).length, 3, 'Three approved team portraits render');
-for (const member of ['Lachlan Stuart', 'Dr Kelly Stewart', 'Paul Peglar']) assert(team.includes(member), member + ' appears in the crew');
-for (const slug of ['lachlan-stuart', 'kelly-stewart', 'paul-peglar']) assert(team.includes('href="/team/' + slug + '"'), slug + ' profile is linked');
-assert(team.includes('Two more team members will be announced.'), 'Two unreleased team places remain honest');
+assert.equal((team.match(/data-member=/g) || []).length, 4, 'All four revealed crew members have cards');
+assert.equal((team.match(/<img\b/g) || []).length, 4, 'All four crew portraits render');
+for (const member of ['Lachlan Stuart', 'Dr Kelly Stewart', 'Paul Peglar', 'Liam Sheppard']) assert(team.includes(member), member + ' appears in the crew');
+for (const slug of ['lachlan-stuart', 'kelly-stewart', 'paul-peglar', 'liam-sheppard']) assert(team.includes('href="/team/' + slug + '"'), slug + ' profile is linked');
+assert(team.includes('One more team member will be announced.'), 'One unreleased crew place remains');
 assert(!/href="#"|<form\b/.test(team), 'Crew chapter has no fake links or data collection');
+
+const liam = pages.get('/team/liam-sheppard');
+assert(liam.includes('somewhere near Adelaide') && liam.includes('day one to day 58'), 'Liam’s profile includes both crossings');
+assert(liam.includes('href="https://www.instagram.com/prodigywildfire/"'), 'Liam links to the company Instagram');
 
 const kelly = pages.get('/team/kelly-stewart');
 assert(kelly.includes('Advanced Sports Dietitian') && kelly.includes('fifth Australian Grand Prix'), 'Kelly profile includes approved role and life detail');

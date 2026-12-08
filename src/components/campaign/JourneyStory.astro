@@ -1,4 +1,5 @@
 ---
+import { campaign } from '../../data/campaign';
 import VideoMessage from '../VideoMessage.astro';
 import RouteMapDepth from './RouteMapDepth.astro';
 import RouteElevation from './RouteElevation.astro';
@@ -13,13 +14,9 @@ import RouteElevation from './RouteElevation.astro';
 >
   <div class="wrap wrap--wide story-draft__layout">
     <div class="story-draft__copy">
-      <p class="eyebrow" data-route-reveal>The crossing</p>
-      <h2 id="story-draft-title" data-route-reveal>
-        <span class="story-draft__headline-line">Same beach name.</span>
-        <span class="story-draft__headline-accent">A continent<br />between them.</span>
-      </h2>
+      <h2 id="story-draft-title" data-route-reveal>The Crossing</h2>
       <p class="story-draft__lead" data-route-reveal>
-        Scarborough Beach, Western Australia to Scarborough Beach, Queensland.
+        I’ll start at {campaign.startPlace} in {campaign.startRegion} and finish at {campaign.finishPlace} in {campaign.finishRegion}.
       </p>
       <p class="story-draft__body" data-route-reveal>
         The support vehicle carries the crew. I cover the distance on foot.
@@ -30,10 +27,7 @@ import RouteElevation from './RouteElevation.astro';
       <div class="story-draft__frame">
         <VideoMessage />
       </div>
-      <div class="story-draft__caption">
-        <span>From Lachlan</span>
-        <p>The challenge, the purpose and why this road matters.</p>
-      </div>
+      <p class="story-draft__caption">Watch me explain the run in two minutes.</p>
     </div>
   </div>
 </section>
@@ -82,15 +76,6 @@ import RouteElevation from './RouteElevation.astro';
     background: linear-gradient(90deg, transparent, rgba(2, 7, 4, .22));
   }
 
-  .story-draft::after {
-    content: 'WEST  /  EAST';
-    position: absolute;
-    inset: auto auto 1.3rem max(var(--gutter), calc((100vw - 86rem) / 2 + var(--gutter)));
-    color: rgba(2, 7, 4, .22);
-    font: 600 .75rem/1 var(--font-support);
-    letter-spacing: .26em;
-  }
-
   .story-draft__layout {
     display: grid;
     grid-template-columns: minmax(25rem, .9fr) minmax(0, 1.1fr);
@@ -101,16 +86,12 @@ import RouteElevation from './RouteElevation.astro';
   .story-draft__copy { max-width: 43rem; }
 
   .story-draft h2 {
-    max-width: 15ch;
+    text-wrap: balance;
     margin: 0;
-    font: 400 clamp(3.55rem, 5.25vw, 5.85rem)/.88 var(--font-display);
+    font: 600 clamp(3.55rem, 5.25vw, 5.85rem)/1.04 var(--font-support);
     letter-spacing: -.02em;
     text-transform: uppercase;
   }
-
-  .story-draft h2 span { display: block; }
-  .story-draft__headline-line { white-space: nowrap; }
-  .story-draft h2 .story-draft__headline-accent { color: var(--terrain); }
 
   .story-draft__lead {
     max-width: 35rem;
@@ -156,22 +137,7 @@ import RouteElevation from './RouteElevation.astro';
     border-bottom: .28rem solid var(--gold);
   }
 
-  .story-draft__caption {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: .8rem 1rem;
-    align-items: baseline;
-    margin-top: 1rem;
-  }
-
-  .story-draft__caption span {
-    color: var(--terrain);
-    font: 600 .875rem/1.2 var(--font-support);
-    letter-spacing: .13em;
-    text-transform: uppercase;
-  }
-
-  .story-draft__caption p { margin: 0; color: var(--on-light-2); font-size: .875rem; }
+  .story-draft__caption { margin: .75rem 0 0; color: var(--on-light-2); font-size: .875rem; }
 
   .story-draft--motion [data-route-reveal] {
     opacity: 0;
@@ -191,17 +157,13 @@ import RouteElevation from './RouteElevation.astro';
   @media (max-width: 68rem) {
     .story-draft__layout { grid-template-columns: 1fr; }
     .story-draft__copy { max-width: 48rem; }
-    .story-draft h2 { max-width: 15ch; }
     .story-draft__film { max-width: 52rem; }
   }
 
   @media (max-width: 38rem) {
     .story-draft { padding-block: 4rem; }
-    .story-draft h2 { max-width: 10ch; font-size: clamp(3.15rem, 16.5vw, 5rem); }
-    .story-draft__headline-line { white-space: normal; }
+    .story-draft h2 { font-size: clamp(2.8rem, 12vw, 4.5rem); }
     .story-draft__layout { gap: 2.8rem; }
-    .story-draft__caption { grid-template-columns: 1fr; gap: .35rem; }
-    .story-draft::after { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {

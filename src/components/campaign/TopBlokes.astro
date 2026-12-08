@@ -19,8 +19,7 @@ import CapableOfMoreModal from './CapableOfMoreModal.astro';
       </div>
 
       <aside class="tb-impact panel-light" aria-labelledby="tb-impact-title">
-        <p class="tb-impact__label">Campaign beneficiary</p>
-        <h3 id="tb-impact-title">Long-term mentoring that stays with young men.</h3>
+        <h3 id="tb-impact-title">Long-term mentoring for boys and young men</h3>
         <p>{topBlokes.programBody}</p>
         <Image
           class="tb-impact__logo"
@@ -71,14 +70,6 @@ import CapableOfMoreModal from './CapableOfMoreModal.astro';
     background: linear-gradient(var(--gold), var(--terrain));
   }
 
-  .tb-impact__label {
-    margin: 0 0 .75rem;
-    color: var(--terrain) !important;
-    font: 600 .875rem/1.35 var(--font-support);
-    letter-spacing: .12em;
-    text-transform: uppercase;
-  }
-
   .tb-impact h3 {
     max-width: 17ch;
     margin: 0;
@@ -86,7 +77,7 @@ import CapableOfMoreModal from './CapableOfMoreModal.astro';
     font: 600 clamp(1.75rem, 3.2vw, 2.7rem)/1.08 var(--font-support);
   }
 
-  .tb-impact > p:not(.tb-impact__label) {
+  .tb-impact > p {
     max-width: 35rem;
     margin: 1rem 0 0;
     color: var(--on-light-2);

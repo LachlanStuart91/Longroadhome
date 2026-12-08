@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import lachlanPortrait from '../images/hero-lachlan-stuart-brisbane.jpg';
 import kellyPortrait from '../images/kelly-stewart-portrait.png';
 import kellyMotorsport from '../images/kelly-stewart-motorsport.jpeg';
+import liamPortrait from '../images/liam-sheppard.webp';
 import paulPortrait from '../images/paul-peglar.webp';
 import { campaign, hero, links, why } from './campaign';
 
@@ -20,12 +21,12 @@ export type TeamMember =
       readonly role: string;
       readonly introduction: string;
       readonly story: readonly TeamStorySection[];
-      readonly photo: ImageMetadata;
-      readonly photoAlt: string;
+      readonly photo?: ImageMetadata;
+      readonly photoAlt?: string;
       readonly detailPhoto?: ImageMetadata;
       readonly detailPhotoAlt?: string;
       readonly detailCaption?: string;
-      readonly socials: readonly { readonly label: string; readonly url: string }[];
+      readonly socials: readonly { readonly label: string; readonly url: string; readonly organisation?: boolean }[];
     };
 
 /** Public, approved content only. Keep questionnaire answers and unreleased
@@ -140,7 +141,45 @@ export const team: {
       photoAlt: 'Paul Peglar standing with his arms folded against a purple background.',
       socials: [],
     },
-    { id: 'team-04', status: 'unannounced' },
+    {
+      id: 'liam-sheppard',
+      status: 'revealed',
+      name: 'Liam Sheppard',
+      firstName: 'Liam',
+      role: 'Support crew',
+      introduction:
+        'I’m helping bring Lachie home over the last three weeks of The Long Road Home. I’ll join him somewhere near Adelaide and do what I can to keep morale up through to the finish.',
+      story: [
+        {
+          heading: 'About Liam',
+          paragraphs: [
+            'I’m the COO of Prodigy Wildfire Solutions, so I spend most of my working week on job sites or travelling between Australia and the US.',
+            'Outside work, I’m usually training, swimming, out on a run or playing golf. I’m married to Emma, who’s part of the crew too.',
+          ],
+        },
+        {
+          heading: 'Why I’m on board',
+          paragraphs: [
+            'I was by Lachie’s side for all 58 marathons in 58 days. I was the only person there from day one to day 58.',
+            'I’m really disappointed I can’t do the whole run this time. I can’t take that much time away from work, but I’ll be there to help bring him home.',
+          ],
+        },
+        {
+          heading: 'What it means to me',
+          paragraphs: [
+            'It’s a chance to back a mate and help get the mental health message into towns that don’t usually hear it. I’m most looking forward to seeing him run into Scarborough at the end.',
+          ],
+        },
+      ],
+      // Portrait source: https://prodigywildfire.com/about (leadership section).
+      photo: liamPortrait,
+      photoAlt: 'Liam Sheppard smiling in a Prodigy polo shirt.',
+      socials: [{
+        label: 'Prodigy Wildfire Solutions on Instagram (@prodigywildfire)',
+        url: 'https://www.instagram.com/prodigywildfire/',
+        organisation: true,
+      }],
+    },
     { id: 'team-05', status: 'unannounced' },
   ],
 };
@@ -151,8 +190,11 @@ if (team.members.length !== 5 || new Set(team.members.map(member => member.id)).
 
 for (const member of team.members) {
   if (member.status !== 'revealed') continue;
-  if (![member.name, member.firstName, member.role, member.introduction, member.photoAlt].every(value => value.trim())) {
+  if (![member.name, member.firstName, member.role, member.introduction].every(value => value.trim())) {
     throw new Error(`Complete the approved profile before revealing ${member.id}.`);
+  }
+  if (Boolean(member.photo) !== Boolean(member.photoAlt?.trim())) {
+    throw new Error(`Keep the portrait and its description together for ${member.id}.`);
   }
   if (!member.story.length || member.story.some(section => !section.heading.trim() || !section.paragraphs.length || section.paragraphs.some(paragraph => !paragraph.trim()))) {
     throw new Error(`Add complete approved story sections before revealing ${member.id}.`);
