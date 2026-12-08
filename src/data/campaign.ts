@@ -440,7 +440,7 @@ export const privacy = {
   heading: 'Privacy',
   description:
     'How The Long Road Home handles your information, who else is involved, and how to unsubscribe or ask about your details.',
-  updated: 'Last updated 6 December 2026',
+  updated: 'Last updated 9 December 2026',
   owner: 'Lachlan Stuart',
   contactEmail: lachieEmail,
   intro:

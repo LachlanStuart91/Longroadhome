@@ -72,7 +72,6 @@ import Photograph from './Photograph.astro';
 
       const group = input.closest('.ml-field-group');
       // Reflect the provider's existing required rule in native validation.
-      // Name remains optional; do not change the provider's submission handler.
       input.required = input.getAttribute('aria-required') === 'true'
         || !!group?.classList.contains('ml-validate-required');
 
@@ -136,25 +135,24 @@ import Photograph from './Photograph.astro';
       if (submit && embed.dataset.submitLabel && submit.textContent?.trim() === 'Subscribe') {
         submit.textContent = embed.dataset.submitLabel;
       }
-      if (embed.querySelector('input[name="fields[email]"]')) {
-        if (loading) loading.hidden = true;
-        window.clearTimeout(loadingTimeout);
+      // MailerLite injects a separate row for each subscriber field.
+      const nameInput = embed.querySelector('input[name="fields[name]"]');
+      if (nameInput) (nameInput.closest('.ml-form-fieldRow') ?? nameInput).remove();
+
+      const email = embed.querySelector<HTMLInputElement>('input[name="fields[email]"]');
+      if (!email) return;
+      if (loading) loading.hidden = true;
+      window.clearTimeout(loadingTimeout);
+      email.id ||= 'journey-email';
+      if (!email.labels?.length) {
+        const label = document.createElement('label');
+        label.htmlFor = email.id;
+        label.textContent = 'Email';
+        email.before(label);
       }
-      for (const [field, labelText] of [['name', 'Name (optional)'], ['email', 'Email']] as const) {
-        const input = embed.querySelector<HTMLInputElement>(`input[name="fields[${field}]"]`);
-        if (!input) continue;
-        input.id ||= `journey-${field}`;
-        if (!input.labels?.length) {
-          const label = document.createElement('label');
-          label.htmlFor = input.id;
-          label.textContent = labelText;
-          input.before(label);
-          input.setAttribute('aria-label', field === 'name' ? 'Name, optional' : labelText);
-        }
-        input.autocomplete = field;
-        if (input.labels?.length && input.placeholder.toLowerCase() === field) input.removeAttribute('placeholder');
-        if (field === 'email') enhanceEmail(input);
-      }
+      email.autocomplete = 'email';
+      if (email.placeholder.toLowerCase() === 'email') email.removeAttribute('placeholder');
+      enhanceEmail(email);
     };
     enhanceForm();
     const observer = new MutationObserver(enhanceForm);
@@ -202,6 +200,7 @@ import Photograph from './Photograph.astro';
   .follow__loading { margin-bottom: 1rem; }
   .follow :global(.ml-form-embedWrapper) { width: 100% !important; max-width: none !important; background: transparent !important; }
   .follow :global(.ml-form-embedWrapper .ml-form-embedBody) { padding: 0 !important; }
+  .follow :global(.ml-field-name) { display: none !important; }
   .follow :global(.ml-form-embedContent) { display: none; }
   #follow :global(.ml-embedded .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input) {
     font-family: var(--font-body); font-size: 1rem !important; border-radius: 2px !important;

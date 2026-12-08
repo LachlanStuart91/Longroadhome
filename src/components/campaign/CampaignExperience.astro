@@ -1,22 +1,3 @@
----
----
-
-<script>
-  const enhanceCampaign = () => {
-    const name = document.querySelector<HTMLInputElement>('#follow input[name="fields[name]"]');
-    const label = name?.labels?.[0];
-    if (name && label && !label.textContent?.includes('optional')) {
-      label.textContent = 'Name (optional)';
-      name.setAttribute('aria-label', 'Name, optional');
-    }
-  };
-
-  enhanceCampaign();
-  const observer = new MutationObserver(enhanceCampaign);
-  observer.observe(document.body, { childList: true, subtree: true });
-  window.addEventListener('pagehide', () => observer.disconnect(), { once: true });
-</script>
-
 <style is:global>
   .campaign-story .text-link,
   .campaign-story .crew-card__link,

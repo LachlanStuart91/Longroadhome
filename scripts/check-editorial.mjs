@@ -147,7 +147,8 @@ assert.equal((home.match(/<[^>]+data-campaign-progress(?:\s|>)/g) || []).length,
 assert(home.includes('data-campaign-reading-progress'), 'Reading progress uses a separate selector');
 assert(home.includes('data-progress-meter hidden') && home.includes('data-progress-percentage'), 'Progress waits for a verified total');
 assert(/58 marathons\.<\/span><span[^>]*>58 states\.<\/span><span[^>]*>58 days\./.test(home), 'Approved track-record headline is retained');
-assert(home.includes('Name (optional)') && home.includes('Name, optional'), 'Newsletter name is explicitly optional');
+assert(!/Name \(optional\)|Name, optional/i.test(home), 'Newsletter no longer asks for a name');
+assert(pages.get('/privacy').includes('The signup form asks only for your email address.'), 'Privacy notice describes email-only signup');
 assert(home.includes('<dialog') && home.includes('data-capable-close'), 'Capable of More uses a native dialog');
 for (const [route, count] of [['/', 1], ['/partners', 2]]) {
   const partnerButtons = [...pages.get(route).matchAll(/<a\b([^>]*\bdata-analytics="partnership-email"[^>]*)>([^<]*)<\/a>/g)];
