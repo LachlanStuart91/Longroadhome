@@ -1,10 +1,10 @@
 import type { ImageMetadata } from 'astro';
-import lachlanPortrait from '../images/hero-lachlan-stuart-brisbane.jpg';
+import lachlanPortrait from '../images/lachie-stuart-blue-cap.webp';
 import kellyPortrait from '../images/kelly-stewart-portrait.png';
 import kellyMotorsport from '../images/kelly-stewart-motorsport.jpeg';
 import liamPortrait from '../images/liam-sheppard.webp';
 import paulPortrait from '../images/paul-peglar.webp';
-import { campaign, hero, links, why } from './campaign';
+import { campaign, links, why } from './campaign';
 
 type TeamStorySection = {
   readonly heading: string;
@@ -57,7 +57,7 @@ export const team: {
         },
       ],
       photo: lachlanPortrait,
-      photoAlt: hero.imageAlt,
+      photoAlt: 'Lachie Stuart smiling in a blue cap and black T-shirt.',
       socials: [{ label: 'Instagram', url: links.instagram }],
     },
     {

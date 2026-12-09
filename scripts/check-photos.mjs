@@ -26,7 +26,7 @@ for (const [name, photo] of Object.entries(photographs)) {
 for (const page of ['index', 'capable-of-more']) {
   const html = await readFile(`dist/${page}.html`, 'utf8');
   const images = [...html.matchAll(/<img\b[^>]*src="\/images\/web\/[^>]+>/g)].map(match => match[0]);
-  const expectedPhotos = page === 'index' ? ['between-runs', 'running-woodland', 'on-the-road'] : ['running-woodland'];
+  const expectedPhotos = page === 'index' ? ['between-runs', 'running-woodland'] : ['running-woodland'];
   assert.deepEqual(images.map(tag => Object.keys(photographs).find(name => tag.includes(`/web/${name}-`))), expectedPhotos);
   for (const tag of images) {
     const name = Object.keys(photographs).find(name => tag.includes(`/web/${name}-`));
@@ -39,6 +39,8 @@ for (const page of ['index', 'capable-of-more']) {
     .filter(tag => tag.includes('loading="eager"') && tag.includes('fetchpriority="high"'));
   assert.equal(highPriority.length, 1, page + ': one priority photograph');
   if (page === 'index') {
+    const track = html.match(/<section id="track-record"[^]*?<\/section>/)?.[0];
+    assert(track?.includes('hero-lachlan-stuart-brisbane') && track.includes('srcset='), '58 marathons section uses the responsive Brisbane running shot');
     assert(highPriority[0].includes('hero-lachlan-stuart-brisbane') && highPriority[0].includes('srcset='), 'Opening uses the responsive Brisbane portrait');
   }
   const woodlandSource = page === 'index'

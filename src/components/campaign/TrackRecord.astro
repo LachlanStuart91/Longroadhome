@@ -1,6 +1,7 @@
 ---
-import { trackRecord, links } from '../../data/campaign';
-import Photograph from '../Photograph.astro';
+import { hero, trackRecord, links } from '../../data/campaign';
+import { Image } from 'astro:assets';
+import runningPortrait from '../../images/hero-lachlan-stuart-brisbane.jpg';
 ---
 
 <section id="track-record" class="track surface-light" aria-labelledby="track-title">
@@ -18,62 +19,41 @@ import Photograph from '../Photograph.astro';
     </div>
 
     <figure class="documentary">
-      <Photograph
-        photo="on-the-road"
-        alt="Lachlan beside the camper, with a dog looking through its door window."
-        sizes="(max-width: 47.5rem) calc(100vw - 2.5rem), (max-width: 75rem) calc(100vw - 5rem), 70rem"
+      <Image
+        src={runningPortrait}
+        alt={hero.imageAlt}
+        widths={[480, 720, 960, 1200]}
+        sizes="(max-width: 48rem) min(100vw - 2.5rem, 32rem), (max-width: 75rem) 42vw, 32rem"
+        format="webp"
+        loading="lazy"
       />
-      <figcaption>Life around the running.</figcaption>
+      <figcaption>Lachie on a run in Brisbane.</figcaption>
     </figure>
   </div>
 </section>
 
 <style>
   .track { padding-block: var(--editorial-space); }
-  .track__layout { display: flex; flex-direction: column; gap: 2.5rem; }
-
-  .track__copy {
+  .track__layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 1fr);
-    column-gap: clamp(2.5rem, 6vw, 5rem);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
   }
-
   .track h2 {
-    grid-column: 1;
-    grid-row: 1 / 5;
-    margin: 0;
-    font: 400 clamp(3.35rem, 5.3vw, 5.75rem)/.9 var(--font-display);
+    margin: 0 0 1.5rem;
+    font: 400 clamp(2.5rem, 6vw, 5.75rem)/.95 var(--font-display);
     letter-spacing: -.015em;
     text-transform: uppercase;
   }
-
-  .track h2 span {
-    display: block;
-    white-space: nowrap;
-  }
-
-  .track__copy > p,
-  .track__copy > a { grid-column: 2; }
-  .track .documentary { width: 100%; }
-  .track__copy p { color: var(--on-light-2); }
-  .track__result { color: var(--terrain) !important; font-weight: 600; }
+  .track h2 span { display: block; white-space: nowrap; }
+  .track .documentary { width: 100%; max-width: 32rem; }
+  .track__copy p { max-width: 53ch; color: var(--on-light-2); }
+  .track__copy .track__result { color: var(--terrain); font-weight: 600; }
   .track__earlier { font-size: .9375rem; }
   .track .text-link { margin-top: .75rem; }
-
-  @media (max-width: 56.25rem) {
-    .track__copy { display: block; max-width: 46rem; }
-    .track h2 {
-      margin-bottom: 1.5rem;
-      font-size: clamp(3rem, 9vw, 4.75rem);
-    }
-  }
-
-  @media (max-width: 38rem) {
-    .track h2 { font-size: clamp(2.65rem, 12.5vw, 3.35rem); }
-  }
-
-  @media (max-width: 21.25rem) {
-    .track h2 { font-size: 2.45rem; }
+  @media (max-width: 48rem) {
+    .track__layout { grid-template-columns: minmax(0, 1fr); }
+    .track h2 { font-size: clamp(2.45rem, 12vw, 4.75rem); }
   }
 </style>
