@@ -11,21 +11,21 @@ import FundraisingProgress from './FundraisingProgress.astro';
       <div class="opening__scene">
         <Image src={portrait} alt={hero.imageAlt} widths={[240, 480, 720]}
           sizes="(max-width: 46rem) 45vw, 18rem" format="webp" loading="eager" fetchpriority="high" />
-      <h1 id="journey-title" class="journey__title" aria-label="The Long Road Home">
+      <h1 id="journey-title" class="journey__title" aria-label={campaign.name}>
         <span class="journey__title-row">
           <span class="journey__title-token journey__title-token--run">
-            <span class="journey__title-final" aria-hidden="true">The Long</span>
-            <span class="journey__title-window" aria-hidden="true">The Long</span>
+            <span class="journey__title-final" aria-hidden="true">Lachie's</span>
+            <span class="journey__title-window" aria-hidden="true">Lachie's</span>
           </span>
         </span>
         <span class="journey__title-row journey__title-row--split">
           <span class="journey__title-token journey__title-token--road">
-            <span class="journey__title-final" aria-hidden="true">Road</span>
-            <span class="journey__title-window" aria-hidden="true">Road</span>
+            <span class="journey__title-final" aria-hidden="true">Run Across</span>
+            <span class="journey__title-window" aria-hidden="true">Run Across</span>
           </span>
           <span class="journey__title-token journey__title-token--home">
-            <span class="journey__title-final journey__title-final--gold" aria-hidden="true">Home</span>
-            <span class="journey__title-window" aria-hidden="true">Home</span>
+            <span class="journey__title-final journey__title-final--gold" aria-hidden="true">Australia</span>
+            <span class="journey__title-window" aria-hidden="true">Australia</span>
           </span>
         </span>
       </h1>

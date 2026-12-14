@@ -1,14 +1,15 @@
 ---
-import { Image } from 'astro:assets';
-import wordmark from '../images/wordmark-long-road-home.png';
 import { links, campaign, topBlokes, ui } from '../data/campaign';
 import { channelUrl } from '../../lib/road-journal.js';
 ---
 <footer class="footer surface-dark">
   <div class="wrap footer__main">
     <div>
-      <Image class="footer__mark" src={wordmark} alt="The Long Road Home"
-             width={560} height={280} widths={[280, 560]} sizes="280px" format="png" loading="lazy" />
+      <p class="footer__mark" aria-label={campaign.name}>
+        <span>Lachie's</span>
+        <span>Run Across</span>
+        <strong>Australia</strong>
+      </p>
       <p class="footer__summary">
         {campaign.participant} is running approximately {campaign.planningMetric} from {campaign.start} to {campaign.finish} to raise {campaign.fundraisingTarget} for {campaign.beneficiary}.
         Planned start {campaign.plannedStart}, with a daily goal of {campaign.dailyGoalMetric}.
@@ -43,7 +44,7 @@ import { channelUrl } from '../../lib/road-journal.js';
   </div>
 
   <div class="wrap footer__bottom">
-    <span>The Long Road Home · Lachlan Stuart</span>
+    <span>{campaign.name} · Lachlan Stuart</span>
     <span>Brisbane, Australia</span>
   </div>
 </footer>
@@ -55,7 +56,13 @@ import { channelUrl } from '../../lib/road-journal.js';
     grid-template-columns: minmax(0, 1.2fr) minmax(22rem, .8fr);
     gap: clamp(3rem, 10vw, 10rem);
   }
-  .footer__mark { display: block; width: 17.5rem; max-width: 100%; height: auto; }
+  .footer__mark {
+    display: flex; flex-direction: column; align-items: flex-start;
+    width: max-content; max-width: 100%; margin: 0;
+    color: var(--road); font: 400 clamp(2.8rem, 5vw, 4rem)/.82 var(--font-display);
+    letter-spacing: -.01em; text-transform: uppercase;
+  }
+  .footer__mark strong { color: var(--gold); font: inherit; }
   .footer__summary { margin-top: .75rem; max-width: 29rem; color: var(--on-dark-2); font-size: .875rem; }
   .footer__links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
   .footer nav > p {

@@ -25,7 +25,8 @@ const destination = (href: string) => href.startsWith('#') && !onHome ? `/${href
   <div class="bar wrap">
     <a class="mark" href={onHome ? '#top' : '/'}
        aria-label={onHome ? `${campaign.name}, back to top` : `${campaign.name}, home`}>
-      <span class="mark__text">The Long Road <b>Home</b></span>
+      <span class="mark__text mark__text--wide">Lachie's Run <b>Across Australia</b></span>
+      <span class="mark__text mark__text--compact" aria-hidden="true">Lachie's <b>Run</b></span>
     </a>
 
     <nav class="nav-desktop" aria-label="Sections">
@@ -101,6 +102,7 @@ const destination = (href: string) => href.startsWith('#') && !onHome ? `/${href
     white-space: nowrap; display: block;
   }
   .mark__text b { color: var(--gold); font-weight: 400; }
+  .mark__text--compact { display: none; }
 
   .nav-desktop ul { display: flex; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
   .nav-desktop a {
@@ -147,6 +149,13 @@ const destination = (href: string) => href.startsWith('#') && !onHome ? `/${href
   .narrow-only { display: none; }
   @media (max-width: 47.5rem) { .wide-only { display: none; } .narrow-only { display: inline; } }
 
+  /* The full campaign name is intentionally replaced by the short wordmark on
+     phone widths so the Donate and menu controls keep their full touch targets. */
+  @media (max-width: 34rem) {
+    .mark__text--wide { display: none; }
+    .mark__text--compact { display: block; }
+  }
+
   /* Compact phones, below 380px.
      Measured before this rule: the header row needed 368px of content whatever
      the viewport, so at 360px the menu button ran 8px past the right edge and
@@ -161,7 +170,7 @@ const destination = (href: string) => href.startsWith('#') && !onHome ? `/${href
   @media (max-width: 23.75rem) {
     .bar { gap: var(--space-3); padding-inline: 0.75rem; }
     .mark { min-width: 0; }
-    .mark__text { font-size: 1.125rem; letter-spacing: 0.04em; }
+    .mark__text--compact { font-size: 1.125rem; letter-spacing: 0.04em; }
     .bar__actions { gap: var(--space-2); }
     .bar__actions .btn { padding-inline: 0.75rem; letter-spacing: 0.1em; }
     .nav-panel { padding-inline: 0.75rem; }

@@ -90,7 +90,7 @@ export const partnerTiers: readonly PartnerTier[] = [
 
 export const campaignPartnership = {
   eyebrow: 'Campaign partnerships',
-  heading: 'Partner with The Long Road Home',
+  heading: "Partner with Lachie's Run Across Australia",
   introduction:
     'Help me and the crew take on the crossing from Western Australia to Queensland.',
   pageIntroduction:

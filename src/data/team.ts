@@ -74,7 +74,7 @@ export const team: {
           paragraphs: [
             'By day, I am a Senior Lecturer at QUT and work as a Senior Dietitian and DXA Technician at Physique Science.',
             'Outside work, I love watching sport, participating in sport or going to sport, especially motorsport. I have not quite managed to crack the participating part of that one yet.',
-            "I'll be heading to my fifth Australian Grand Prix in Melbourne right in the middle of The Long Road Home, assuming I can work out how to get there from the middle of nowhere and back again.",
+            "I'll be heading to my fifth Australian Grand Prix in Melbourne right in the middle of Lachie's Run Across Australia, assuming I can work out how to get there from the middle of nowhere and back again.",
             'I share my home with my husband, adult daughters and two crazy kittens.',
           ],
         },
@@ -82,7 +82,7 @@ export const team: {
           heading: "Why I'm here",
           paragraphs: [
             'There was zero chance of me saying no. I like adventures, meeting new people and helping others, and this is a great way to combine all three.',
-            "My goal is to make Lachie's life easier over The Long Road Home. I do not want him to have to think about what to eat, when to eat or how much to eat. Bodies and brains need fuel constantly, and if I can alleviate the stress around how to look after both, I will have succeeded.",
+            "My goal is to make Lachie's life easier over Lachie's Run Across Australia. I do not want him to have to think about what to eat, when to eat or how much to eat. Bodies and brains need fuel constantly, and if I can alleviate the stress around how to look after both, I will have succeeded.",
           ],
         },
         {
@@ -148,7 +148,7 @@ export const team: {
       firstName: 'Liam',
       role: 'Support crew',
       introduction:
-        'I’m helping bring Lachie home over the last three weeks of The Long Road Home. I’ll join him somewhere near Adelaide and do what I can to keep morale up through to the finish.',
+        "I’m helping bring Lachie home over the last three weeks of Lachie's Run Across Australia. I’ll join him somewhere near Adelaide and do what I can to keep morale up through to the finish.",
       story: [
         {
           heading: 'About Liam',

@@ -1,5 +1,5 @@
 /**
- * THE LONG ROAD HOME - single source of truth.
+ * LACHIE'S RUN ACROSS AUSTRALIA - single source of truth.
  *
  * Every confirmed fact, approved destination and unresolved value lives here so
  * that factual review happens against one short file rather than by reading
@@ -30,7 +30,7 @@ const finishPlace = 'Scarborough Beach';
 const finishRegion = 'Queensland';
 
 export const campaign = {
-  name: 'The Long Road Home',
+  name: "Lachie's Run Across Australia",
   participant: 'Lachlan Stuart',
   headline: "I'm running home across Australia.",
   supporting:
@@ -71,7 +71,7 @@ export const event = {
   soldOut: true,
   soldOutHeading: 'The Long Lunch is sold out.',
   soldOutMessage: "Thanks to everyone who's booked a seat.",
-  name: 'The Long Road Home Long Lunch',
+  name: "Lachie's Run Across Australia Long Lunch",
   date: 'Thursday 22 October 2026',
   dateShort: 'Thu 22 Oct 2026',
   time: '12:30 pm to 4:00 pm',
@@ -94,7 +94,7 @@ export const event = {
    * never imply that all ticket or all event revenue goes to the charity.
    */
   fundingNote:
-    'Ticket sales support preparation for The Long Road Home. Money raised through the raffle and auction on the day goes to Top Blokes Foundation.',
+    "Ticket sales support preparation for Lachie's Run Across Australia. Money raised through the raffle and auction on the day goes to Top Blokes Foundation.",
   /**
    * Machine readable forms of the values already shown on the page, for the
    * Event structured data. Queensland does not observe daylight saving, so
@@ -148,7 +148,7 @@ export const video = {
   eyebrow: 'Watch',
   intro: 'The short version of what I am taking on, and why.',
   /** The accessible name for the player itself. */
-  label: 'Video: a message from Lachlan Stuart about The Long Road Home',
+  label: "Video: a message from Lachlan Stuart about Lachie's Run Across Australia",
   /** Shown only if the browser cannot play the file at all. */
   fallback: 'Your browser cannot play this video.',
   fallbackLink: 'Download the video',
@@ -181,7 +181,7 @@ export const proposedRoute = {
 
 /**
  * Capable of More is the ongoing community challenge brand. The campaign
- * block is deliberately nested so The Long Road Home can be replaced by a
+ * block is deliberately nested so the campaign name can be replaced by a
  * future campaign without rewriting the evergreen participation journey.
  */
 export const capableOfMore = {
@@ -222,7 +222,7 @@ export const capableOfMore = {
   ],
   currentCampaign: {
     eyebrow: 'Where it starts',
-    heading: 'The Long Road Home',
+    heading: "Lachie's Run Across Australia",
     body:
       `In March 2027, I’m running approximately ${planningMetric} from ${startPlace}, ${startRegion} to ${finishPlace}, ${finishRegion}, with the goal of raising ${campaign.fundraisingTarget} for ${campaign.beneficiary}. ${routeStatus}`,
     invitation: "That’s my challenge. I’m asking you to find yours.",
@@ -234,7 +234,7 @@ export const capableOfMore = {
   cta: 'Start my challenge',
   qrLabel: 'Scan to sign up',
   qrAlt: 'QR code to sign up for The Capable of More Challenge.',
-  pageTitle: 'The Capable of More Challenge | The Long Road Home',
+  pageTitle: "The Capable of More Challenge | Lachie's Run Across Australia",
   pageDescription:
     'Choose a movement goal, create your fundraising page and raise funds for Top Blokes Foundation through The Capable of More Challenge.',
 } as const;
@@ -258,7 +258,7 @@ export const why = {
   /** The paragraphs that follow the opening. body[0] is deliberately absent:
    *  it is composed on the page from `opening` and `question`. */
   body: [
-    "I grew up in Toowoomba. Brisbane has been home since 2014. It's where my wife and our young family are and where I've built my business. The run is planned to finish at Scarborough Beach in Queensland, with the exact point still being finalised. That's the reason it's called The Long Road Home.",
+    "I grew up in Toowoomba. Brisbane has been home since 2014. It's where my wife and our young family are and where I've built my business. The run is planned to finish at Scarborough Beach in Queensland, with the exact point still being finalised. Lachie's Run Across Australia says exactly what this journey is and who is taking it on.",
     "I've got a son who watches what I do far more than he listens to what I say. I can't ask him to chase what he wants if I'm not chasing mine.",
     "I'm not doing this because I have it all worked out. I don't. What I've learned is that you pick something hard, you show up, you stack small wins, and you lean on the people around you when it gets difficult.",
   ],
@@ -335,7 +335,7 @@ export const topBlokes = {
  */
 export const eventArchive = {
   eyebrow: 'Event archive',
-  body: 'The Long Road Home Long Lunch was held on Thursday 22 October 2026 at Felons Barrel Hall in Brisbane. Thank you to everyone who came along and supported the campaign.',
+  body: "Lachie's Run Across Australia Long Lunch was held on Thursday 22 October 2026 at Felons Barrel Hall in Brisbane. Thank you to everyone who came along and supported the campaign.",
   closing: 'The run has a planned start of 22 March 2027.',
 } as const;
 
@@ -375,7 +375,7 @@ export const partnership = {
   heading: 'Partner with the campaign',
   body: "If your business or community group would like to support the run, I'd love to hear from you.",
   email: lachieEmail,
-  emailSubject: 'The Long Road Home partnership enquiry',
+  emailSubject: "Lachie's Run Across Australia partnership enquiry",
   buttonLabel: 'Email Lachie',
 } as const;
 
@@ -397,7 +397,7 @@ export const links = {
   strava: 'https://www.strava.com/clubs/capable-of-more',
   partnerEmail: `mailto:${partnership.email}?subject=${encodeURIComponent(partnership.emailSubject)}`,
   /**
-   * The Raisely campaign homepage for The Long Road Home, confirmed by Lachlan
+   * The Raisely campaign homepage for Lachie's Run Across Australia, confirmed by Lachlan
    * on 16 September 2026 as the single external donation destination. Top Blokes
    * Foundation controls that campaign and receives the donor information. Use
    * this URL exactly for every donation action. No donation form is embedded.
@@ -436,10 +436,10 @@ export const newsletter = {
  * statutory threshold have not been established.
  */
 export const privacy = {
-  title: 'Privacy | The Long Road Home',
+  title: "Privacy | Lachie's Run Across Australia",
   heading: 'Privacy',
   description:
-    'How The Long Road Home handles your information, who else is involved, and how to unsubscribe or ask about your details.',
+    "How Lachie's Run Across Australia handles your information, who else is involved, and how to unsubscribe or ask about your details.",
   updated: 'Last updated 9 December 2026',
   owner: 'Lachlan Stuart',
   contactEmail: lachieEmail,
@@ -472,11 +472,11 @@ export const meta = {
    * project to someone who has not arrived yet. Everything visible on the page
    * stays in Lachlan's first person voice, deliberately.
    */
-  title: "Lachlan Stuart's Run Across Australia | The Long Road Home",
+  title: "Lachie's Run Across Australia | Lachlan Stuart",
   description:
     `Lachlan Stuart's run from ${startPlace}, ${startRegion} to ${finishPlace}, ${finishRegion}. ${planningDistance}. Planned start: ${campaign.plannedStart}. Goal: ${campaign.fundraisingTarget} for ${campaign.beneficiary}.`,
-  siteName: 'The Long Road Home',
-  socialTitle: 'The Long Road Home | Lachlan Stuart',
+  siteName: "Lachie's Run Across Australia",
+  socialTitle: "Lachie's Run Across Australia | Lachlan Stuart",
   socialDescription:
     `${startPlace}, ${startRegion} to ${finishPlace}, ${finishRegion}. ${planningDistance}. Planned start: ${campaign.plannedStart}. Fundraising goal of ${campaign.fundraisingTarget} for ${campaign.beneficiary}.`,
   /**
@@ -490,7 +490,7 @@ export const meta = {
   socialImageWidth: '1200',
   socialImageHeight: '630',
   socialImageAlt:
-    'The Long Road Home. Lachlan Stuart running on a tree lined path in Brisbane.',
+    "Lachie's Run Across Australia. Lachlan Stuart running on a tree lined path in Brisbane.",
 } as const;
 
 /* ------------------------------------------------------- page navigation */

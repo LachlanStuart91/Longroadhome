@@ -156,7 +156,7 @@ for (const [route, count] of [['/', 1], ['/partners', 2]]) {
   for (const [, attributes, label] of partnerButtons) {
     assert.equal(label.trim(), 'Email Lachie');
     const href = attributes.match(/\bhref="([^"]+)"/)?.[1];
-    assert.equal(href, 'mailto:lachie@themanthatcanproject.com?subject=The%20Long%20Road%20Home%20partnership%20enquiry', route + ': partnership email opens with the approved recipient and subject');
+    assert.equal(href, "mailto:lachie@themanthatcanproject.com?subject=Lachie's%20Run%20Across%20Australia%20partnership%20enquiry", route + ': partnership email opens with the approved recipient and subject');
   }
 }
 

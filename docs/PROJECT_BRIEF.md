@@ -1,4 +1,4 @@
-# The Long Road Home website project brief
+# Lachie's Run Across Australia website project brief
 
 **Status:** Baseline audit complete; awaiting approval to prototype
 **Updated:** 17 November 2026
@@ -8,7 +8,7 @@
 
 ## Purpose
 
-The Long Road Home website explains Lachlan Stuart's planned run across
+Lachie's Run Across Australia website explains Lachlan Stuart's planned run across
 Australia, raises funds for Top Blokes Foundation, invites people to undertake
 their own Capable of More challenge, builds an email audience and opens a path
 for campaign partnerships.

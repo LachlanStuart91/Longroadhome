@@ -1,6 +1,6 @@
-# The Long Road Home
+# Lachie's Run Across Australia
 
-Campaign website for The Long Road Home. Static Astro pages with one read-only
+Campaign website for Lachie's Run Across Australia. Static Astro pages with one read-only
 Vercel function for public fundraising totals.
 
 The build produces three public routes:

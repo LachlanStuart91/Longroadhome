@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// The Long Road Home. Static output, no adapter, no server runtime.
+// Lachie's Run Across Australia. Static output, no adapter, no server runtime.
 // Vercel is the intended host and serves the dist/ directory as static files.
 // `site` is the single canonical production origin: canonical tags, og:url,
 // the social image, structured data and the sitemap are all derived from it.
