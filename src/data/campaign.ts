@@ -405,9 +405,9 @@ export const links = {
    * It REPLACES the earlier direct Raisely form URL, which is retired and must
    * not be reintroduced anywhere on the website.
    */
-  fundraising: 'https://the-long-road-home.raiselysite.com/',
+  fundraising: 'https://lachiesrunacrossaustralia.raiselysite.com/',
   /** Registration for The Capable of More Challenge. */
-  challengeSignup: 'https://the-long-road-home.raiselysite.com/signup',
+  challengeSignup: 'https://lachiesrunacrossaustralia.raiselysite.com/signup',
   communityChallenge: '/capable-of-more',
   privacy: '/privacy',
 } as const;

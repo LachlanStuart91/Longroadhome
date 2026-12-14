@@ -133,7 +133,7 @@ assert(home.includes('href="https://www.mja.com.au/journal/2021/214/3/suicide-yo
 assert(!/<iframe\b/i.test(home) && !home.includes('raiselysite.com/embed'), 'Donations use direct Raisely links');
 for (const [route, html] of pages) {
   for (const [, href, label] of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
-    if (/\bdonate\b/i.test(label.replace(/<[^>]*>/g, ''))) assert.equal(href, 'https://the-long-road-home.raiselysite.com/', route + ': donations go to Raisely');
+    if (/\bdonate\b/i.test(label.replace(/<[^>]*>/g, ''))) assert.equal(href, 'https://lachiesrunacrossaustralia.raiselysite.com/', route + ': donations go to Raisely');
   }
   assert(html.includes('href="/#follow"'), route + ': email signup remains in the footer');
 }
