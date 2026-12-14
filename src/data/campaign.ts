@@ -444,7 +444,7 @@ export const privacy = {
   owner: 'Lachlan Stuart',
   contactEmail: lachieEmail,
   intro:
-    'This page explains what happens to your information when you use thelongroadhome.com.au. It is written to be read, not to be waded through.',
+    'This page explains what happens to your information when you use lachiesrunacrossaustralia.com. It is written to be read, not to be waded through.',
   /** Shown beneath the signup form. Must always describe the live form. */
   collectionNotice:
     'I use MailerLite to send these updates and invitations. Check your inbox to confirm your subscription.',
@@ -485,7 +485,7 @@ export const meta = {
    * approved file is published byte for byte. Dimensions are declared because
    * several platforms use them before they have fetched the file.
    */
-  socialImage: '/social-card-the-long-road-home.png?v=4380',
+  socialImage: '/social-card-lachies-run-across-australia.png',
   socialImageType: 'image/png',
   socialImageWidth: '1200',
   socialImageHeight: '630',

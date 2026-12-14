@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 // `site` is the single canonical production origin: canonical tags, og:url,
 // the social image, structured data and the sitemap are all derived from it.
 export default defineConfig({
-  site: 'https://thelongroadhome.com.au',
+  site: 'https://lachiesrunacrossaustralia.com',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },

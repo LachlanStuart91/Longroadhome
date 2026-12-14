@@ -90,23 +90,23 @@ If only the capped public feed is available, the card uses â€œFrom the playlistâ
 
 The site is hosted on Vercel.
 
-The canonical production address is **https://thelongroadhome.com.au/**, the
-non-www apex. `site` in `astro.config.mjs` is set to that origin, and every
+The canonical production address is **https://lachiesrunacrossaustralia.com/**,
+the non-www apex. `site` in `astro.config.mjs` is set to that origin, and every
 canonical tag, `og:url`, social image URL, structured-data URL and sitemap entry
 is derived from it. `public/robots.txt` points to
-`https://thelongroadhome.com.au/sitemap.xml`.
+`https://lachiesrunacrossaustralia.com/sitemap.xml`.
 
 The intended domain configuration, set in Vercel's Domains settings rather than
 in this repository, is:
 
-    thelongroadhome.com.au        Production
-    www.thelongroadhome.com.au    permanent redirect to the apex
-    thelongroadhome.run           permanent redirect to https://thelongroadhome.com.au
-    www.thelongroadhome.run       permanent redirect to https://thelongroadhome.com.au
+    lachiesrunacrossaustralia.com       Production
+    thelongroadhome.com.au              permanent redirect to the new apex
+    www.thelongroadhome.com.au          permanent redirect to the new apex
+    thelongroadhome.run                 permanent redirect to the new apex
+    www.thelongroadhome.run             permanent redirect to the new apex
 
-`thelongroadhome.run` was the original address. It stays owned and connected
-only as a legacy redirect, so existing links and bookmarks keep working. It is
-not a canonical address and the site does not reference it.
+The former Long Road Home domains stay connected only as legacy redirects, so
+existing links and bookmarks keep working. They are not canonical addresses.
 
 Whole-domain redirects live in Vercel's Domains settings, not in `vercel.json`.
 Adding host redirects there as well would risk a redirect loop.

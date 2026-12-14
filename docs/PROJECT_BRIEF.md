@@ -41,7 +41,7 @@ visitor into one funnel, but each page must make its primary action obvious.
 - Astro 7 static site, TypeScript and component-scoped CSS.
 - Three public content routes: `/`, `/capable-of-more` and `/privacy`, plus a
   generated sitemap.
-- Static output hosted on Vercel at `https://thelongroadhome.com.au/`.
+- Static output hosted on Vercel at `https://lachiesrunacrossaustralia.com/`.
 - One read-only Vercel function exposes the aggregate Raisely fundraising
   total. It accepts no visitor data and has explicit validation and caching.
 - `src/data/campaign.ts` is the source of truth for approved campaign facts,
