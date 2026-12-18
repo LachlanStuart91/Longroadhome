@@ -49,7 +49,7 @@ and open `http://127.0.0.1:4322`. Plain Astro preview does not run Vercel functi
 ## Fundraising total
 
 `api/fundraising.js` is a Vercel Node function. It reads only the public campaign
-endpoint at `https://api.raisely.com/v3/campaigns/the-long-road-home` and validates
+endpoint at `https://api.raisely.com/v3/campaigns/lachiesrunacrossaustralia` and validates
 the campaign identity, AUD currency and integer cent values. It returns only
 `raisedCents` (from `grandTotal`), `goalCents`, currency, checked time and the campaign
 link, not donor records.

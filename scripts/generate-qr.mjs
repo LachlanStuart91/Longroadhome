@@ -10,7 +10,7 @@ import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
 import QRCode from 'qrcode';
 
-const signupUrl = 'https://the-long-road-home.raiselysite.com/signup';
+const signupUrl = 'https://lachiesrunacrossaustralia.raiselysite.com/signup';
 const output = 'public/images/capable-of-more-signup-qr.png';
 const checkOnly = process.argv.includes('--check');
 

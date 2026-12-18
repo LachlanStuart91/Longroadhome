@@ -4,7 +4,7 @@ import { campaignTotals, fundraisingResponse, CAMPAIGN_API, CAMPAIGN_URL } from 
 import api from '../api/fundraising.js';
 
 const campaign = {
-  uuid: '1df241b0-c8ce-11f1-a25f-ed988c995bce', path: 'the-long-road-home',
+  uuid: '1df241b0-c8ce-11f1-a25f-ed988c995bce', path: 'lachiesrunacrossaustralia',
   currency: 'AUD', grandTotal: 2000100, goal: 50000000,
   donorRecords: [{ private: 'never returned' }],
 };
