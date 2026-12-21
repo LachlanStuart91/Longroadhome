@@ -3,6 +3,7 @@ import lachlanPortrait from '../images/lachie-stuart-blue-cap.webp';
 import kellyPortrait from '../images/kelly-stewart-portrait.png';
 import kellyMotorsport from '../images/kelly-stewart-motorsport.jpeg';
 import liamPortrait from '../images/liam-sheppard.webp';
+import etiennePortrait from '../images/etienne-ory.jpg';
 import paulPortrait from '../images/paul-peglar.webp';
 import { campaign, links, why } from './campaign';
 
@@ -180,7 +181,45 @@ export const team: {
         organisation: true,
       }],
     },
-    { id: 'team-05', status: 'unannounced' },
+    {
+      id: 'etienne-ory',
+      status: 'revealed',
+      name: 'Étienne Ory',
+      firstName: 'Étienne',
+      role: 'Team member',
+      introduction:
+        'I’ll be bringing my background in psychology, sport and mental health awareness to the team and helping wherever I can along the journey.',
+      story: [
+        {
+          heading: 'About Étienne',
+          paragraphs: [
+            'I’m a French psychologist, but sport has always been a huge part of my life. I’m also a qualified strength and weightlifting coach, a former rugby player and a CrossFit enthusiast.',
+            'I’m married with two young kids, and I love pushing myself through challenges that have a purpose beyond just physical performance.',
+          ],
+        },
+        {
+          heading: 'Why I’m on board',
+          paragraphs: [
+            'After crossing America with Lachie for his 58 in 58 challenge, I didn’t need much convincing! That experience showed me what can happen when people come together around something bigger than themselves.',
+            'When Lachie told me about the run across Australia, it felt like a natural next step.',
+          ],
+        },
+        {
+          heading: 'What it means to me',
+          paragraphs: [
+            'As a psychologist, I see every day how important it is for our mental health to feel connected and have someone to talk to.',
+            'That’s what inspired my own project, The Second Rower. The idea is to row 30 marathons in 30 days across 30 villages in France. With a second rowing machine alongside me, people can join in, share a moment and talk.',
+            'For me, this run is about the people you meet, the conversations you have, the stories you share and the impact you can leave behind. I’m most looking forward to being back on the road with Lachie and a great team, sharing another adventure.',
+          ],
+        },
+      ],
+      photo: etiennePortrait,
+      photoAlt: 'Étienne Ory giving a thumbs-up as he runs along a riverside path.',
+      socials: [{
+        label: 'Instagram (@etienneYor)',
+        url: 'https://www.instagram.com/etienneYor/',
+      }],
+    },
   ],
 };
 

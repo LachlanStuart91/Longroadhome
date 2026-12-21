@@ -26,6 +26,7 @@ const pageFiles = new Map([
   ['/team/lachlan-stuart', 'dist/team/lachlan-stuart.html'],
   ['/team/kelly-stewart', 'dist/team/kelly-stewart.html'],
   ['/team/liam-sheppard', 'dist/team/liam-sheppard.html'],
+  ['/team/etienne-ory', 'dist/team/etienne-ory.html'],
   ['/team/paul-peglar', 'dist/team/paul-peglar.html'],
 ]);
 const pages = new Map([...pageFiles].map(([route, file]) => [route, readFileSync(file, 'utf8')]));
@@ -86,11 +87,14 @@ const teamStart = home.indexOf('id="team"');
 const teamEnd = home.indexOf('id="partners"');
 const team = home.slice(teamStart, teamEnd);
 assert(teamStart >= 0 && teamEnd > teamStart, 'Homepage has the team chapter');
-assert.equal((team.match(/data-member=/g) || []).length, 4, 'All four revealed crew members have cards');
-assert.equal((team.match(/<img\b/g) || []).length, 4, 'All four crew portraits render');
-for (const member of ['Lachlan Stuart', 'Dr Kelly Stewart', 'Paul Peglar', 'Liam Sheppard']) assert(team.includes(member), member + ' appears in the crew');
-for (const slug of ['lachlan-stuart', 'kelly-stewart', 'paul-peglar', 'liam-sheppard']) assert(team.includes('href="/team/' + slug + '"'), slug + ' profile is linked');
-assert(team.includes('One more team member will be announced.'), 'One unreleased crew place remains');
+assert.equal((team.match(/data-member=/g) || []).length, 5, 'All five revealed crew members have cards');
+assert.equal((team.match(/<img\b/g) || []).length, 5, 'All five crew portraits render');
+for (const member of ['Lachlan Stuart', 'Dr Kelly Stewart', 'Paul Peglar', 'Liam Sheppard', 'Étienne Ory']) assert(team.includes(member), member + ' appears in the crew');
+for (const slug of ['lachlan-stuart', 'kelly-stewart', 'paul-peglar', 'liam-sheppard', 'etienne-ory']) assert(team.includes('href="/team/' + slug + '"'), slug + ' profile is linked');
+assert(!team.includes('The crew is still growing'), 'All crew places are filled');
+const etienne = pages.get('/team/etienne-ory');
+assert(etienne.includes('The Second Rower'));
+assert(etienne.includes('href="https://www.instagram.com/etienneYor/"'));
 assert(!/href="#"|<form\b/.test(team), 'Crew chapter has no fake links or data collection');
 
 const liam = pages.get('/team/liam-sheppard');

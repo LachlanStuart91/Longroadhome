@@ -26,7 +26,7 @@ import { campaignTeam, remainingCrewCount } from '../../data/campaign-team';
                 src={portrait}
                 alt={member.cardPhotoAlt ?? member.photoAlt ?? ''}
                 widths={[480, 800, 1080]}
-                sizes="(max-width: 47.5rem) calc(100vw - 2.5rem), (max-width: 64rem) 43vw, 420px"
+                sizes="(max-width: 47.5rem) calc(100vw - 2.5rem), (max-width: 80rem) 31vw, 20vw"
                 format="webp"
                 loading="lazy"
                 decoding="async"
@@ -110,7 +110,7 @@ import { campaignTeam, remainingCrewCount } from '../../data/campaign-team';
   .team-draft__grid {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.25rem;
     align-items: stretch;
   }
@@ -223,8 +223,10 @@ import { campaignTeam, remainingCrewCount } from '../../data/campaign-team';
 
   .team-draft__waiting strong { font-size: 1rem; }
 
-  @media (max-width: 64rem) {
-    .team-draft__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (47.5rem < width <= 80rem) {
+    .team-draft__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .crew-card { grid-column: span 2; }
+    .crew-card:nth-child(4) { grid-column: 2 / span 2; }
   }
 
   @media (max-width: 47.5rem) {
